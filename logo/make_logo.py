@@ -6,6 +6,7 @@ import sys, math, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 N = 2048                                   # working size; saved at half
 rng = np.random.default_rng(7)
+STYLE = sys.argv[4] if len(sys.argv) > 4 else "archcross"     # cross | arch | archcross
 ZOOM = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
 C = int(round(N / ZOOM)); OFF = (C - N) / 2   # canvas is bigger than the picture when pulled back
 
@@ -49,43 +50,62 @@ def poly_mask(pts, blur=0):
 HZ = N * 0.60                              # where wall meets floor
 wall = yy < HZ
 vig = np.clip(1 - (((xx - N * 0.42) / (N * 0.95)) ** 2 + ((yy - N * 0.45) / (N * 0.95)) ** 2), 0, 1)
-tone[:] = np.where(wall, 0.70 + 0.22 * vig, 0.72 + 0.22 * vig)
+tone[:] = np.where(wall, 0.75 + 0.20 * vig, 0.77 + 0.20 * vig)
 ang[:] = np.where(wall, math.radians(57), math.radians(3))
 
-# window, top left, cut through the wall in the shape of a cross
-CXW, VW, HW = N * 0.215, N * 0.046, N * 0.044           # centre line, half-width of the upright, half-height of the arms
-WY0, WY1, YC, AR = N * 0.05, N * 0.44, N * 0.16, N * 0.138   # top, foot, arm height, arm reach
-WX0, WX1 = CXW - AR, CXW + AR
-def crossm(g):
-    return (((np.abs(xx - CXW) < VW + g) & (yy > WY0 - g) & (yy < WY1 + g)) |
-            ((np.abs(yy - YC) < HW + g) & (np.abs(xx - CXW) < AR + g)))
-frame = crossm(32)
-glass = crossm(0)
-tone[frame] = 0.40; ang[frame] = math.radians(90)
-tone[glass] = 1.0
-bars = np.zeros_like(glass)
-sill = (np.abs(xx - CXW) < VW + 110) & (yy > WY1 + 40) & (yy < WY1 + 84)
+# window, top left. Three looks: a cross cut through the wall, an arched window, or an arched window whose panes make a cross
+if STYLE == "cross":
+    CXW, VW, HW = N * 0.215, N * 0.046, N * 0.044
+    WY0, WY1, YC, AR = N * 0.05, N * 0.44, N * 0.16, N * 0.138
+    WX0, WX1 = CXW - AR, CXW + AR
+    def crossm(g):
+        return (((np.abs(xx - CXW) < VW + g) & (yy > WY0 - g) & (yy < WY1 + g)) |
+                ((np.abs(yy - YC) < HW + g) & (np.abs(xx - CXW) < AR + g)))
+    frame = crossm(32); glass = crossm(0)
+    tone[frame] = 0.40; ang[frame] = math.radians(90); tone[glass] = 1.0
+    bars = np.zeros_like(glass)
+    SILL_HALF = VW + 110
+else:
+    WX0, WX1, WY0, WY1 = N * 0.075, N * 0.375, N * 0.06, N * 0.40
+    CXW = (WX0 + WX1) / 2
+    arch = lambda x0, x1, y0, y1: ((xx > x0) & (xx < x1) & (yy > y0 + (x1 - x0) / 2) & (yy < y1)) | ((((xx - (x0 + x1) / 2) ** 2 + (yy - (y0 + (x1 - x0) / 2)) ** 2) < ((x1 - x0) / 2) ** 2) & (yy <= y0 + (x1 - x0) / 2))
+    frame = arch(WX0 - 44, WX1 + 44, WY0 - 44, WY1 + 40)
+    glass = arch(WX0, WX1, WY0, WY1)
+    tone[frame] = 0.40; ang[frame] = math.radians(90); tone[glass] = 1.0
+    if STYLE == "archcross":   # upright through the middle, crossbar high up, like a Latin cross
+        my, bw = WY0 + (WY1 - WY0) * 0.36, 24
+    else:                      # plain four-pane window
+        my, bw = WY0 + (WY1 - WY0) * 0.52, 13
+    bars = glass & ((np.abs(xx - CXW) < bw) | (np.abs(yy - my) < bw))
+    tone[bars] = 0.30
+    SILL_HALF = (WX1 - WX0) / 2 + 80
+sill = (np.abs(xx - CXW) < SILL_HALF) & (yy > WY1 + 40) & (yy < WY1 + 84)
 tone[sill] = 0.72; ang[sill] = 0.0
 
 # shafts of light fanning from the window down to the floor
-beam_pts = [(CXW - VW, WY0 + 40), (WX1, YC - HW), (CXW + VW, WY1), (N * 1.9, N * 1.22), (N * 1.9, N * 1.9), (N * 0.72, N * 1.9)]
+beam_pts = [(WX0 + 10, WY0 + 60), (WX1, WY0 + 40), (WX1, WY1), (N * 1.9, N * 1.22), (N * 1.9, N * 1.9), (N * 0.72, N * 1.9)]
 beam = poly_mask(beam_pts, 46)
 streak = 0.5 + 0.5 * np.sin(((xx - WX1) * math.sin(math.radians(57)) - (yy - WY0) * math.cos(math.radians(57))) / 46.0)
-tone += beam * (0.18 + 0.12 * streak) * (tone < 0.99)
-warm += beam * 0.95
+tone += beam * (0.22 + 0.13 * streak) * (tone < 0.99)
+warm += beam * 1.05
 
 # pool of sunlight on the floor: the window's shape thrown down, with the cross as shadow
 def floor_pt(u, v):                        # u across, v away from viewer, in chair units
     return proj([u, 0, v])[0]
 c0 = floor_pt(0.75, 0.75)
 pool = np.clip(1.25 - (((xx - c0[0]) / (N * 0.52)) ** 2 + ((yy - c0[1]) / (N * 0.20)) ** 2), 0, 1) ** 0.8
-tone = np.where(wall, tone, np.maximum(tone, tone + pool * 0.44))
+tone = np.where(wall, tone, np.maximum(tone, tone + pool * 0.50))
 warm = np.maximum(warm, pool * (~wall) * 1.0)
 
 # glow around the glass
 glow = np.asarray(Image.fromarray((glass * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(110)), np.float32) / 255
-glow = np.clip(glow * 2.2, 0, 1)
-tone += glow * 0.42 * (~glass) * (~bars); warm = np.maximum(warm, glow * 1.2); warm[glass & ~bars] = 1.0
+glow = np.clip(glow * 2.5, 0, 1)
+tone += glow * 0.48 * (~glass) * (~bars); warm = np.maximum(warm, glow * 1.2); warm[glass & ~bars] = 1.0
+
+# keep the window's wood dark and crisp after all that light
+tone[frame & ~glass] = 0.38; ang[frame & ~glass] = math.radians(90)
+tone[bars] = 0.18; ang[bars] = math.radians(90)
+warm[bars] = 0.35
 
 # ---------- chair shadow on the floor ----------
 sh = np.zeros((C, C), np.float32)
