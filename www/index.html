@@ -241,6 +241,18 @@
 .pp-tojesus p{margin:0}
 /* people-css:end */
 .ps-split{display:block;margin:18px 0 6px;font:600 18px var(--read)}
+.grp-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:inherit;font:inherit}
+.grp-cta .txt{flex:1;min-width:0;display:grid;gap:2px}
+.grp-board{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.grp-board li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.grp-board li.me{border-color:var(--brand,#B45309);background:var(--brand-soft,rgba(245,158,11,.1))}
+.grp-board li.wait{opacity:.6}
+.grp-board li b{flex:1;min-width:0}
+.grp-board li span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.grp-pos{width:22px;height:22px;border-radius:11px;display:grid;place-items:center;background:var(--line);font:700 12px var(--ui,system-ui)}
+.grp-pick{display:grid;gap:8px;max-height:46vh;overflow:auto}
+.grp-f{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-weight:600}
+.grp-f input{width:20px;height:20px}
 /* scroll-css:start */
 .vs-card .vs-bar{display:block;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin:2px 0 8px}
 .vs-card .vs-bar i{display:block;height:100%;background:var(--brand,#B45309);border-radius:4px}
@@ -2608,22 +2620,61 @@ async function mpMe(){
   S.mp = {id: r.id, code: r.code, secret, name: r.name}; save(); return S.mp;
 }
 const mpArgs = () => ({p: S.mp.id, s: S.mp.secret});
-const TV = {friends: [], games: [], loaded: false, err: "", play: null, poll: 0, kind: "trivia"};
+const TV = {friends: [], games: [], groups: [], loaded: false, err: "", play: null, poll: 0, kind: "trivia"};
 const KINDS = {
-  trivia: {title: "Bible Trivia", label: "Bible Trivia", big: "10 questions · 15 seconds each", blurb: "Play a friend: you both answer the same questions. Highest score wins, and faster answers score more.", icon: "puzzle"},
-  wordhunt: {title: "Bible Word Hunt", label: "Bible Word Hunt", big: "80 seconds · one letter board", blurb: "Play a friend: you both get the same board. Swipe words, and Bible words score 1.5×. Highest score wins.", icon: "puzzle"}
+  trivia: {title: "Bible Trivia", label: "Bible Trivia", big: "10 questions · 15 seconds each", blurb: "Play a friend or a group: everyone answers the same questions. Highest score wins, and faster answers score more.", icon: "puzzle"},
+  wordhunt: {title: "Bible Word Hunt", label: "Bible Word Hunt", big: "80 seconds · one letter board", blurb: "Play a friend or a group: everyone gets the same board. Swipe words, and Bible words score 1.5×. Highest score wins.", icon: "puzzle"}
 };
 async function mpRefresh(){
   if(!MP_ON) return;
   try{
     await mpMe();
     if(S.name && S.mp.name !== S.name){ rpc("pc_rename", {...mpArgs(), p_name: S.name.slice(0, 30)}).catch(() => {}); S.mp.name = S.name; save(); }
-    const [f, g] = await Promise.all([rpc("pc_friends", mpArgs()), rpc("pc_games", mpArgs())]);
-    TV.friends = f || []; TV.games = g || []; TV.loaded = true; TV.err = "";
+    const [f, g, gg] = await Promise.all([rpc("pc_friends", mpArgs()), rpc("pc_games", mpArgs()), rpc("pc_group_games", mpArgs()).catch(() => null)]);
+    TV.friends = f || []; TV.games = (g || []).filter(x => !String(x.kind).startsWith("g:")); TV.groups = gg || []; TV.loaded = true; TV.err = "";
   }catch(e){ TV.err = "Can’t reach the game server right now. Check your internet."; TV.loaded = true; }
   mpBadge();
 }
-function mpMyTurn(){ return TV.games.filter(g => g.status === "active" && g.turn === (S.mp && S.mp.id)); }
+function mpMyTurn(){ const me = S.mp && S.mp.id; return TV.games.filter(g => g.status === "active" && g.turn === me).concat(TV.groups.filter(g => g.status === "active" && !grpPlayed(g, me))); }
+/* ---------- GROUP GAMES: 3 to 8 people play the same round; highest score wins ---------- */
+const grpKind = k => String(k || "").replace(/^g:/, "");
+const grpPlayed = (g, id) => !!(g.state && g.state.r && g.state.r[id]);
+const grpName = (g, id) => (g.names && g.names[id]) || "Friend";
+const grpOthers = (g, me) => (g.players || []).filter(x => x !== me).map(x => grpName(g, x));
+function grpTitle(g, me){ const o = grpOthers(g, me); return o.length <= 3 ? o.join(", ") : o.slice(0, 2).join(", ") + ` and ${o.length - 2} more`; }
+function grpRank(g){ const r = (g.state && g.state.r) || {}; return Object.keys(r).map(id => ({id, name: grpName(g, id), score: r[id].score || 0, ms: r[id].ms || 0})).sort((a, b) => b.score - a.score || a.ms - b.ms); }
+function grpBoard(g, me){
+  const rk = grpRank(g), wait = (g.players || []).filter(x => !grpPlayed(g, x));
+  return `<ol class="grp-board">${rk.map((x, i) => `<li class="${x.id === me ? "me" : ""}"><span class="grp-pos">${i + 1}</span><b>${esc(x.id === me ? "You" : x.name)}</b><span>${x.score}</span></li>`).join("")}${wait.map(x => `<li class="wait"><span class="grp-pos">·</span><b>${esc(x === me ? "You" : grpName(g, x))}</b><span>${g.status === "done" ? "Didn’t play" : "Still playing"}</span></li>`).join("")}</ol>`;
+}
+function grpResultLine(g, me){
+  if(g.status !== "done"){ const n = (g.players || []).filter(x => grpPlayed(g, x)).length; return `${n} of ${(g.players || []).length} have played`; }
+  return g.winner === me ? "You won!" : g.winner ? `${esc(grpName(g, g.winner))} won` : "It’s a tie";
+}
+function grpPick(){
+  const fr = TV.friends; if(fr.length < 2){ toast("Add at least 2 friends to play as a group", "x"); return; }
+  sheet(`${KINDS[TV.kind].title} with a group`, `<p class="muted small" style="margin-top:0">Pick 2 to 7 friends. Everyone plays the same round when they can. Highest score wins.</p>
+    <div class="grp-pick">${fr.map(f => `<label class="grp-f"><input type="checkbox" value="${f.id}"><span>${esc(f.name)}</span></label>`).join("")}</div>
+    <button class="btn primary block" id="grpGo" disabled style="margin-top:12px">Pick at least 2</button>`, (sh, close) => {
+    const go = $("#grpGo", sh), boxes = [...sh.querySelectorAll("input[type=checkbox]")];
+    const upd = () => { const n = boxes.filter(b => b.checked).length; go.disabled = n < 2 || n > 7; go.textContent = n < 2 ? "Pick at least 2" : n > 7 ? "Up to 7 friends" : `Start with ${n} friends`; };
+    boxes.forEach(b => b.onchange = upd);
+    go.onclick = () => { const ids = boxes.filter(b => b.checked).map(b => b.value); close(); grpNew(ids); };
+  });
+}
+async function grpNew(ids){
+  try{ const kind = TV.kind, st = kind === "wordhunt" ? {seed: (Date.now() % 2147483000) + 7, r: {}} : {qs: pickQs(10, Date.now() % 2147483647), seed: Date.now() % 100000, r: {}};
+    const g = await rpc("pc_new_group", {...mpArgs(), p_friends: ids, p_kind: kind, p_state: st});
+    TV.groups.unshift(g); tvStart(g); }
+  catch(e){ toast(/not friends/.test((e && e.message) || "") ? "Everyone has to be your friend in the app first" : ((e && e.message) || "Couldn’t start the game. Check your internet."), "x"); }
+}
+function grpShow(g){ const me = S.mp && S.mp.id, can = g.status === "active" && g.p1 === me && grpRank(g).length >= 2;
+  sheet(grpTitle(g, me), `<p class="muted small" style="margin-top:0">${esc(KINDS[grpKind(g.kind)].title)} · ${grpResultLine(g, me)}</p>${grpBoard(g, me)}
+    ${g.status === "done" ? `<button class="btn primary block" id="grpAgain" style="margin-top:12px">Play again with this group</button>` : can ? `<button class="btn quiet block" id="grpEnd" style="margin-top:12px">End the game now</button><p class="muted small">Ends it with the scores so far. Anyone who hasn’t played misses this round.</p>` : ""}`, (sh, close) => {
+    const a = $("#grpAgain", sh); if(a) a.onclick = () => { close(); grpNew((g.players || []).filter(x => x !== me)); };
+    const e = $("#grpEnd", sh); if(e) e.onclick = async () => { try{ await rpc("pc_group_end", {...mpArgs(), p_game: g.id}); close(); await mpRefresh(); renderTV(); }catch(err){ toast((err && err.message) || "Couldn’t end the game", "x"); } };
+  });
+}
 function mpBadge(){ const t = document.querySelector('.tab[data-tab="play"]'); if(t) t.classList.toggle("dot", mpMyTurn().length > 0); }
 async function mpAddFriend(code){
   try{ await mpMe(); const f = await rpc("pc_add_friend", {...mpArgs(), p_code: code}); toast(`You and ${f.name} are now friends`); await mpRefresh(); return f; }
@@ -2653,6 +2704,8 @@ function renderTV(){
   const other = g => g.p1 === me ? {id: g.p2, name: g.p2_name} : {id: g.p1, name: g.p1_name};
   const mine = g => g.state && g.state.r && g.state.r[me], theirs = g => g.state && g.state.r && g.state.r[other(g).id];
   const KG = TV.games.filter(g => g.kind === TV.kind);
+  const GG = TV.groups.filter(g => grpKind(g.kind) === TV.kind), gTurn = GG.filter(g => g.status === "active" && !grpPlayed(g, me)), gWait = GG.filter(g => g.status === "active" && grpPlayed(g, me)), gDone = GG.filter(g => g.status === "done").slice(0, 6);
+  const grpRow = (g, k) => `<button class="li" data-gg="${g.id}" data-k="${k}"><div class="txt"><b>${esc(grpTitle(g, me))}</b><span class="sub">${grpResultLine(g, me)}</span></div>${k === "turn" ? `<span class="pill gold">Your turn</span>` : k === "done" ? `<span class="pill ${g.winner === me ? "gold" : ""}">${g.winner === me ? "You won" : g.winner ? esc(grpName(g, g.winner)) + " won" : "Tie"}</span>` : `<span class="muted small">See scores</span>`}</button>`;
   const yourTurn = KG.filter(g => g.status === "active" && g.turn === me);
   const waiting = KG.filter(g => g.status === "active" && g.turn !== me);
   const done = KG.filter(g => g.status === "done").slice(0, 6);
@@ -2667,10 +2720,14 @@ function renderTV(){
       <div class="row-btns"><button class="btn primary" id="tvSolo">Play solo</button>${MP_ON ? `<button class="btn quiet" id="tvInvite" style="color:#fff;border-color:rgba(255,255,255,.35)">${ic("share","sm")} Invite a friend</button>` : ""}</div>
     </section>
     ${!MP_ON ? `<p class="muted small">Playing with friends online is coming in the next update.</p>` : !TV.loaded ? `<p class="muted">Loading your games…</p>` : TV.err ? `<p class="muted">${esc(TV.err)}</p>` : `
-      ${yourTurn.length ? `<div class="label">Your turn</div><div class="list card" style="padding:0">${yourTurn.map(g => gameRow(g, "turn")).join("")}</div>` : ""}
+      ${yourTurn.length || gTurn.length ? `<div class="label">Your turn</div><div class="list card" style="padding:0">${gTurn.map(g => grpRow(g, "turn")).join("")}${yourTurn.map(g => gameRow(g, "turn")).join("")}</div>` : ""}
       <div class="label">Play with a friend</div>
       ${TV.friends.length ? `<div class="list card" style="padding:0">${TV.friends.map(f => `<button class="li" data-tf="${f.id}" data-n="${esc(f.name)}"><div class="txt"><b>${esc(f.name)}</b><span class="sub">Start a new game</span></div><span class="pill gold">Play</span></button>`).join("")}</div>`
         : `<div class="card stack"><b>No friends added yet</b><span class="muted">Tap “Invite a friend” and send the link. When they tap it, you’ll both be friends here, and you can play anytime with one tap.</span></div>`}
+      <div class="label">Play as a group</div>
+      <button class="card grp-cta" id="tvGroup"><div class="txt"><b>Start a group game</b><span class="sub">${TV.friends.length >= 2 ? "3 to 8 people play the same round. Highest score wins." : "Add at least 2 friends first, then play together."}</span></div><span class="pill gold">Group</span></button>
+      ${gWait.length ? `<div class="label">Group games in progress</div><div class="list card" style="padding:0">${gWait.map(g => grpRow(g, "wait")).join("")}</div>` : ""}
+      ${gDone.length ? `<div class="label">Finished group games</div><div class="list card" style="padding:0">${gDone.map(g => grpRow(g, "done")).join("")}</div>` : ""}
       ${waiting.length ? `<div class="label">Waiting on them</div><div class="list card" style="padding:0">${waiting.map(g => gameRow(g, "wait")).join("")}</div>` : ""}
       ${done.length ? `<div class="label">Finished</div><div class="list card" style="padding:0">${done.map(g => gameRow(g, "done")).join("")}</div>` : ""}
       <button class="btn quiet sm" id="tvCode" style="align-self:flex-start">Have a friend’s code?</button>
@@ -2680,6 +2737,8 @@ function renderTV(){
   if($("#tvInvite")) $("#tvInvite").onclick = async () => { try{ await mpMe(); mpInvite(); }catch(e){ toast("Couldn’t reach the game server", "x"); } };
   if($("#tvCode")) $("#tvCode").onclick = () => { const c = prompt("Enter your friend’s 6-letter code"); if(c && c.trim()) mpAddFriend(c.trim()).then(() => renderTV()); };
   pane.querySelectorAll("[data-tf]").forEach(b => b.onclick = () => tvNew(b.dataset.tf));
+  if($("#tvGroup")) $("#tvGroup").onclick = grpPick;
+  pane.querySelectorAll("[data-gg]").forEach(b => b.onclick = () => { const g = TV.groups.find(x => x.id === b.dataset.gg); if(!g) return; if(b.dataset.k === "turn") tvStart(g); else grpShow(g); });
   pane.querySelectorAll("[data-tg]").forEach(b => b.onclick = () => { const g = TV.games.find(x => x.id === b.dataset.tg); if(!g) return;
     if(b.dataset.k === "turn") tvStart(g); else if(b.dataset.k === "done") tvNew(other(g).id); else toast(`Waiting for ${other(g).name} to play`); });
 }
@@ -2690,7 +2749,7 @@ async function tvNew(friendId){
   catch(e){ toast("Couldn’t start the game. Check your internet.", "x"); }
 }
 function tvStart(g){
-  if((g ? g.kind : TV.kind) === "wordhunt") return whStart(g);
+  if(grpKind(g ? g.kind : TV.kind) === "wordhunt") return whStart(g);
   const qs = g ? g.state.qs : pickQs(10, Date.now() % 2147483647), seed = g ? (g.state.seed || 7) : Date.now() % 100000;
   TV.play = {g, qs, seed, i: 0, score: 0, ms: 0, picks: [], t0: 0, answered: false}; renderTV();
 }
@@ -2722,7 +2781,16 @@ function tvAnswer(k){
 async function renderTVDone(pane){
   const P = TV.play, g = P.g, me = S.mp && S.mp.id;
   let result = "", status = "";
-  if(g){
+  if(g && g.players){
+    if(P.kind === "wh") P.ms = -P.words.length;
+    if(!P.sent){ P.sent = true;
+      const res = P.kind === "wh" ? {score: P.score, ms: P.ms, words: P.words} : {score: P.score, ms: P.ms, picks: P.picks};
+      try{ P.final = {g: await rpc("pc_group_play", {...mpArgs(), p_game: g.id, p_result: res})}; }catch(e){ P.final = {err: (e && e.message) || "Couldn’t send your score. Check your internet."}; }
+      mpRefresh().then(() => { if(TV.play === P) renderTVDone(pane); }); }
+    const F = P.final || {}, G = F.g;
+    status = F.err ? esc(F.err) : !G ? "Sending your score…" : G.status === "done" ? (G.winner === me ? "Everyone has played. You won!" : G.winner ? `Everyone has played. ${esc(grpName(G, G.winner))} won.` : "Everyone has played. It’s a tie!") : "Sent! You’ll see who won when everyone has played.";
+    result = G ? `<section class="card stack"><span class="label">Scoreboard</span>${grpBoard(G, me)}</section>${G.status === "done" ? `<button class="btn primary block" id="grpRe">Play again with this group</button>` : ""}` : "";
+  } else if(g){
     if(P.kind === "wh") P.ms = -P.words.length;
     const st = JSON.parse(JSON.stringify(g.state || {})); st.r = st.r || {}; st.r[me] = P.kind === "wh" ? {score: P.score, ms: P.ms, words: P.words} : {score: P.score, ms: P.ms, picks: P.picks};
     const oid = g.p1 === me ? g.p2 : g.p1, oname = g.p1 === me ? g.p2_name : g.p1_name, o = st.r[oid];
@@ -2754,6 +2822,7 @@ async function renderTVDone(pane){
   </div>`;
   $("#tvAgain").onclick = () => { TV.play = null; if(!g) tvStart(null); else renderTV(); };
   if($("#tvRematch")) $("#tvRematch").onclick = () => { const oid = g.p1 === me ? g.p2 : g.p1; TV.play = null; tvNew(oid); };
+  if($("#grpRe")) $("#grpRe").onclick = () => { TV.play = null; grpNew((g.players || []).filter(x => x !== me)); };
 }
 
 /* ---------- BIBLE WORD HUNT ---------- */
