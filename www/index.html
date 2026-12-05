@@ -240,6 +240,7 @@
 .pp-tojesus{display:grid;gap:10px}
 .pp-tojesus p{margin:0}
 /* people-css:end */
+.ps-split{display:block;margin:18px 0 6px;font:600 18px var(--read)}
 /* scroll-css:start */
 .vs-card .vs-bar{display:block;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin:2px 0 8px}
 .vs-card .vs-bar i{display:block;height:100%;background:var(--brand,#B45309);border-radius:4px}
@@ -948,7 +949,7 @@ function trChapter(book, ch){ // the chapter in the chosen Bible; books it lacks
   let k = trCur(); const dr = {verses:BIBLE[book][ch-1], tr:"drb", num:ch};
   let offline = false; if(ONL[k] && !psCh(book, ch).every(n => chHave(k, book, n))){ offline = true; k = "kjv"; }
   const B = TRX[k]; if(!B || !B[book]) return Object.assign(dr, {fallback:true});
-  if(book === "Psalms"){ const h = String(hebPs(ch)), ns = h.split("–").map(Number); const vs = [].concat(...ns.map(n => B.Psalms[n-1] || [])); return vs.length ? {verses:vs, tr:k, num:h, offline} : Object.assign(dr, {fallback:true}); }
+  if(book === "Psalms"){ const h = String(hebPs(ch)), ns = h.split("–").map(Number); const vs = [].concat(...ns.map(n => B.Psalms[n-1] || [])); return vs.length ? {verses:vs, tr:k, num:h, offline, split:ns.length > 1 ? (B.Psalms[ns[0]-1] || []).length : 0} : Object.assign(dr, {fallback:true}); }
   const vs = B[book][ch-1]; return vs ? {verses:vs, tr:k, num:ch, offline} : Object.assign(dr, {fallback:true});
 }
 const _ws = s => new Set((s.toLowerCase().match(/[a-z]{4,}/g) || []).map(w => w.replace(/(eth|est|ed|s)$/, "")));
@@ -2449,7 +2450,7 @@ function renderBible(){
     </div></div>`;
   const q = $("#q");
   q.oninput = () => { query = q.value; drawResults(); };
-  q.onkeydown = e => { if(e.key === "Enter"){ const r = parseRef(q.value); if(r && r.ch){ q.blur(); openChapter(r.book, r.ch, r.v ? IDX[r.book+":"+r.ch+":"+r.v] : null); } } };
+  q.onkeydown = e => { if(e.key === "Enter"){ const r = parseRef(q.value); if(r && r.ch){ q.blur(); goRef(r.book, r.ch, r.v); } } };
   if($("#cont")) $("#cont").onclick = () => openChapter(last.book, last.ch);
   $("#goSaved").onclick = () => { tab = "saved"; sub = null; render(); };
   $("#openScenes").onclick = openScenes;
@@ -2469,7 +2470,7 @@ function drawResults(){
   const rows = [];
   const r = parseRef(q);
   if(r){
-    if(r.ch) rows.push(`<button class="li" data-go="${esc(r.book)}|${r.ch}|${r.v || ""}"><div class="txt"><b>${esc(r.book)} ${r.ch}${r.v ? ":" + r.v : ""}</b><span class="sub">Open ${r.v ? "the verse in its chapter" : "chapter"}</span></div>${ic("chev","chev")}</button>`);
+    if(r.ch) rows.push(`<button class="li" data-go="${esc(r.book)}|${r.ch}|${r.v || ""}"><div class="txt"><b>${esc(bookLabel(r.book))} ${r.ch}${r.v ? ":" + r.v : ""}</b><span class="sub">Open ${r.v ? "the verse in its chapter" : "chapter"}</span></div>${ic("chev","chev")}</button>`);
     else rows.push(`<button class="li" data-bk="${esc(r.book)}"><div class="txt"><b>${esc(r.book)}</b><span class="sub">${BIBLE[r.book].length} chapters</span></div>${ic("chev","chev")}</button>`);
   }
   let hits = [];
@@ -2482,24 +2483,33 @@ function drawResults(){
   box.innerHTML = rows.length
     ? `<div class="stack"><span class="label">${hits.length ? `${hits.length === 40 ? "First 40" : hits.length} verse${hits.length === 1 ? "" : "s"} with “${esc(q)}”` : "Go to"}</span><div class="list">${rows.join("")}</div></div>`
     : `<div class="empty">${ic("search")}<b>Nothing found for “${esc(q)}”</b><span>Try a book name like “Romans 8” or a word like “mercy”.</span></div>`;
-  box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [bk,c,v] = b.dataset.go.split("|"); openChapter(bk, +c, v ? IDX[bk+":"+c+":"+v] : null); });
+  box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const [bk,c,v] = b.dataset.go.split("|"); goRef(bk, +c, v ? +v : null); });
   box.querySelectorAll("[data-bk]").forEach(b => b.onclick = () => { sub = {type:"book", book:b.dataset.bk}; renderBible(); });
   box.querySelectorAll("[data-gi]").forEach(b => b.onclick = () => { const g = +b.dataset.gi; openChapter(ALL[g].book, ALL[g].ch, g); });
+}
+/* Psalms: NIV, ESV, NLT and KJV number the Psalms the Hebrew way (Psalm 23 = Douay-Rheims 22). Tapping or typing a Psalm uses the numbers people know. */
+const PS_EN_N = [6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6];
+const psHeb = () => trCur() !== "drb";
+function psVN(h){ const B = TRX[trCur()]; return (B && B.Psalms && B.Psalms[h-1] && B.Psalms[h-1].length) || PS_EN_N[h-1]; }
+function psHebToVul(h){ for(let c = 1; c <= 150; c++){ const ns = String(hebPs(c)).split("–").map(Number), i = ns.indexOf(h); if(i >= 0) return {c, off: i ? psVN(ns[0]) : 0}; } return {c: h, off: 0}; }
+function goRef(book, ch, v){
+  if(book === "Psalms" && psHeb()){ const m = psHebToVul(ch); return openChapter("Psalms", m.c, v ? IDX["Psalms:" + m.c + ":1"] + m.off + v - 1 : null); }
+  openChapter(book, ch, v ? IDX[book + ":" + ch + ":" + v] : null);
 }
 function renderBook(book){
   bar({back: () => { sub = null; renderBible(); }, title: book});
   const n = BIBLE[book].length;
   view.innerHTML = `<div class="stack"><div class="hello"><h1>${esc(book)}</h1><p>${n} chapter${n > 1 ? "s" : ""} · ${bookRead(book)} read · tap a chapter</p></div>
-    <div class="grid-ch">${BIBLE[book].map((_,i) => `<button class="num ${readSet.has(book+":"+(i+1)) ? "read" : ""}" data-c="${i+1}" aria-label="${esc(book)} chapter ${i+1}${readSet.has(book+":"+(i+1)) ? ", read" : ""}">${i+1}</button>`).join("")}</div></div>`;
+    <div class="grid-ch">${BIBLE[book].map((_,i) => { const rk = book + ":" + (book === "Psalms" && psHeb() ? psHebToVul(i+1).c : i+1), rd = readSet.has(rk); return `<button class="num ${rd ? "read" : ""}" data-c="${i+1}" aria-label="${esc(bookLabel(book))} ${i+1}${rd ? ", read" : ""}">${i+1}</button>`; }).join("")}</div></div>`;
   view.querySelectorAll("[data-c]").forEach(b => b.onclick = () => versePick(book, +b.dataset.c));
 }
 function versePick(book, ch){ // tap a chapter, then jump straight to a verse
-  const nv = BIBLE[book][ch-1].length;
+  const nv = book === "Psalms" && psHeb() ? psVN(ch) : BIBLE[book][ch-1].length;
   sheet(`${bookLabel(book)} ${ch}`, `<button class="btn primary block" id="vpAll">${ic("book","sm")}Read the whole chapter</button>
     <p class="muted small" style="margin:6px 0 0">Or jump to a verse</p>
     <div class="grid-ch grid-v">${Array.from({length: nv}, (_, i) => `<button class="num" data-v="${i+1}" aria-label="Verse ${i+1}">${i+1}</button>`).join("")}</div>`, (sh, close) => {
-    sh.querySelector("#vpAll").onclick = () => { close(); openChapter(book, ch); };
-    sh.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { close(); openChapter(book, ch, IDX[book+":"+ch+":"+b.dataset.v]); });
+    sh.querySelector("#vpAll").onclick = () => { close(); goRef(book, ch); };
+    sh.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { close(); goRef(book, ch, +b.dataset.v); });
   });
 }
 function openChapter(book, ch, hl){
@@ -2525,7 +2535,7 @@ function renderChapter(book, ch, hl){
   view.innerHTML = `<article class="reader">
     <h1>${esc(bookLabel(book))} ${TC.num}</h1><div class="meta">${verses.length} verses · ${esc(TR[TC.tr].short)}${TC.fallback ? ` (this ${trCur() === "drb" ? "" : "book or chapter is not in the " + esc(TR[trCur()].short)})` : ""}${TC.offline && !TC.fallback ? ` (no internet, so this shows the KJV until the ${esc(TR[trCur()].short)} loads)` : ""}${book === "Psalms" && String(hebPs(ch)) !== String(ch) ? (drb ? ` · Psalm ${hebPs(ch)} in newer Bibles` : "") : ""} · tap a verse to ${drb ? "save or " : ""}share</div>
     <div style="margin:10px 0 6px">${trSeg("tr", trCur())}</div>
-    <div class="vtext">${verses.map((t,i) => drb ? `<span class="v ${gi0+i === hl ? "hl" : ""}" data-g="${gi0+i}" id="v${gi0+i}"><sup>${i+1}</sup>${esc(t)}</span> ` : `<span class="v ${gi0+i === hl ? "hl" : ""}" data-i="${i}" id="v${gi0+i}"><sup>${i+1}</sup>${esc(t)}</span> `).join("")}</div>
+    <div class="vtext">${verses.map((t,i) => drb ? `<span class="v ${gi0+i === hl ? "hl" : ""}" data-g="${gi0+i}" id="v${gi0+i}"><sup>${i+1}</sup>${esc(t)}</span> ` : `${TC.split && i === TC.split ? `<h3 class="ps-split">Psalm ${String(TC.num).split("–")[1]}</h3>` : ""}<span class="v ${gi0+i === hl ? "hl" : ""}" data-i="${i}" id="v${gi0+i}"><sup>${TC.split && i >= TC.split ? i - TC.split + 1 : i+1}</sup>${esc(t)}</span> `).join("")}</div>
     ${COPY[TC.tr] && ONL[TC.tr] ? `<p class="muted small" style="margin:14px 0 0">${esc(COPY[TC.tr])}</p>` : ""}
     <div class="reader-foot">
       <button class="btn ${isRead ? "ghost" : "primary"} block" id="markRead">${ic("check","sm")}${isRead ? "Read · tap to undo" : "Mark as read"}</button>
