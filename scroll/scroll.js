@@ -264,6 +264,7 @@ let prSel = "rosary";
 function renderPray(){
   bar(); view.scrollTop = 0;
   if(PR && PR.done){ view.innerHTML = `<div class="stack"><div class="hello"><h1>Amen.</h1><p>${PR.msg || (PR.rosary ? "You prayed the Rosary." : "Prayer time is done.")}${PR.streakLine ? " " + esc(PR.streakLine) : ""}</p></div><button class="btn primary block" id="prDone">Done</button></div>`; $("#prDone").onclick = () => { prStop(); renderPray(); }; return; }
+  if(!PR && STU.on) return renderStudy();
   if(!PR && COM.on){ if(!COM.tm) comStart(); return renderCom(); }
   if(!PR && prAdvOn) return renderAdvent();
   if(PR){
@@ -287,6 +288,7 @@ function renderPray(){
   const ad = advNext(), adn = advDoneCount();
   view.innerHTML = `<div class="stack"><div class="hello"><h1>Pray</h1><p>Sit in your chair. Pick one.</p></div>
     <button class="card pr-opt adv-card" id="prAdv"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("sun")}</div><div style="flex:1;min-width:0"><span class="label">Advent and Christmas</span><h3>Advent prayer plan</h3><p class="muted small" style="margin:2px 0 0">6 weeks, from Fr. Gregg. ${ad ? "Up next: " + esc(ad.lab) + "." : "All 18 sessions done."}</p></div></button>
+    ${studyCardHTML()}
     ${comCardHTML()}
     ${adcHTML()}
     ${Object.keys(PR_LIST).map(k => `<button class="card pr-opt ${k === prSel ? "sel" : ""}" data-p="${k}"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic(PR_LIST[k][2])}</div><div style="flex:1;min-width:0"><h3>${esc(PR_LIST[k][0])}</h3><p class="muted small" style="margin:2px 0 0">${k === "rosary" ? esc(MYST[prMyst()][0]) + " today. " : ""}${esc(PR_LIST[k][1])}</p></div></button>`).join("")}
@@ -295,6 +297,7 @@ function renderPray(){
   view.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { prSel = b.dataset.p; renderPray(); });
   view.querySelectorAll("[data-adc]").forEach(b => b.onclick = () => { const i = +b.dataset.adc; if(todayKey(adcDate(i)) > todayKey()) return; adcOpen = adcOpen === i ? null : i; renderPray(); });
   $("#prCom").onclick = comOpen; comBadge();
+  $("#prStudy").onclick = studyOpen;
   $("#prAdv").onclick = () => { prAdvOn = true; advSel = null; renderPray(); };
   $("#prBegin").onclick = () => { const steps = prSteps(prSel), rosary = prSel === "rosary";
     PR = {key: prSel, steps, i: 0, rosary, paused: false, beads: 0, left: rosary ? 0 : steps[0][2], tm: null, wl: null};
