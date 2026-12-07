@@ -1,12 +1,22 @@
 import json, sys, re, glob, importlib.util
 BOOKS = None
+def study_data():
+    D = json.load(open('scroll/study.json')); M = {}
+    for f in sorted(glob.glob('scroll/study_more_*.py')):
+        spec = importlib.util.spec_from_file_location('sm', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); M.update(m.MORE)
+    for ai, A in enumerate(D):
+        for wi, W in enumerate(A['weeks']):
+            x = M.get(f"{ai+1}-{wi+1}")
+            assert x, ('missing deeper study text', ai+1, wi+1)
+            W['mean'] = [W['mean']] + x['mean']; W['life'] = [W['life']] + x['life']; W['pray'] = x['pray']
+    return D
 p = 'www/index.html'; s = open(p, encoding='utf-8').read()
 # merged chapter notes
 N = {}
 for f in sorted(glob.glob('scroll/notes/n*.py')):
     spec = importlib.util.spec_from_file_location('m', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     for b, arr in m.N.items(): N[b] = arr
-js = (open('scroll/scroll.js').read() + '\n' + open('scroll/community.js').read() + '\nconst STUDY = ' + json.dumps(json.load(open('scroll/study.json')), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/study.js').read()).replace('__CHN__', json.dumps(N, ensure_ascii=False))
+js = (open('scroll/scroll.js').read() + '\n' + open('scroll/community.js').read() + '\nconst STUDY = ' + json.dumps(study_data(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/study.js').read()).replace('__CHN__', json.dumps(N, ensure_ascii=False))
 css = open('scroll/scroll.css').read()
 s = re.sub(re.escape('/* scroll-css:start */') + '.*?' + re.escape('/* scroll-css:end */\n'), '', s, flags=re.S)
 s = re.sub(re.escape('/* scroll-js:start */') + '.*?' + re.escape('/* scroll-js:end */\n'), '', s, flags=re.S)

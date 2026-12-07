@@ -57,10 +57,12 @@ function stArea(back, st){ const A = STUDY[STU.a];
 function stWeek(back, st){ const A = STUDY[STU.a], W = A.weeks[STU.w], V = stVerse(W);
   return `<div class="stack">${back}<div class="hello"><h1>${esc(W.title)}</h1><p>${esc(A.title)} · week ${STU.w + 1} of 6${stDone(STU.a, STU.w) ? " · done" : ""}</p></div>
     <section class="card"><span class="ref">${esc(W.ref)}</span><p class="st-verse">${esc(V.t)}</p><p class="muted small" style="margin:6px 0 0">${esc(V.tr)}</p></section>
-    <section class="card stack"><span class="label">What it means</span><p class="prose" style="margin:0">${esc(W.mean)}</p><span class="label">In your marriage</span><p class="prose" style="margin:0">${esc(W.life)}</p></section>
+    <section class="card stack"><span class="label">What it means</span>${stP(W.mean)}<span class="label">${stS().mode === "group" ? "In your marriages" : "In your marriage"}</span>${stP(W.life)}</section>
+    ${W.pray ? `<section class="card stack"><span class="label">${stS().mode === "solo" ? "A prayer for you" : "A prayer for you two"}</span><p class="prose st-pray" style="margin:0">${esc(W.pray)}</p></section>` : ""}
     <section class="card stack"><span class="label">Ask each other</span><ol class="st-ol">${W.q.map(q => `<li>${esc(q)}</li>`).join("")}</ol><span class="label">This week</span><ul class="st-ul">${W.act.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
     <button class="btn primary block" id="stBegin">Begin together</button><p class="muted small" style="margin:0;text-align:center">About 30 minutes. Every step has a timer you can pause or skip.</p></div>`;
 }
+const stP = x => (Array.isArray(x) ? x : [x]).map((t, i) => `<p class="prose${i ? "" : " st-lead"}" style="margin:0">${esc(t)}</p>`).join("");
 function stPlan(){
   const A = STUDY[STU.a], W = A.weeks[STU.w], N = stNames(), mode = stS().mode, solo = mode === "solo", s = [];
   const who = i => solo ? null : N[i % N.length];
@@ -73,6 +75,7 @@ function stPlan(){
   [["Adoration", "Praise God for who he is."], ["Contrition", "Tell God what you're sorry for."], ["Thanksgiving", "Thank God for your spouse, by name."], ["Supplication", "Ask God for what your marriage needs this week."]]
     .forEach((p, k) => s.push({t: p[0], who: who(k), body: p[1] + (solo ? "" : " Pray out loud. Everyone says Amen."), sec: solo ? 90 : 60, pray: true}));
   s.push({t: "Listening", body: solo ? "Sit quietly. What is God saying to you?" : "Everyone sits quietly together. Listen.", sec: 60, pray: true});
+  if(W.pray) s.push({t: "Closing prayer", who: who(0), closing: true, body: solo ? "Pray it slowly, out loud if you can." : mode === "group" ? "One person reads it out loud. Everyone says Amen." : "Hold hands. One of you reads it out loud. Both say Amen."});
   return s;
 }
 const stFmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
@@ -90,12 +93,13 @@ function stRun(back){
   let mid = "";
   if(p.verse){ const V = stVerse(W); mid = `<section class="card"><span class="ref">${esc(W.ref)}</span><p class="st-verse">${esc(V.t)}</p></section>`; }
   if(p.q) mid = `<section class="card"><p class="st-verse" style="margin:0">${esc(p.q)}</p></section>${solo ? `<p class="muted small" style="margin:0">Think it over or write in your journal. Then ask your spouse this one later.</p>` : `<span class="label">Go around: everyone answers out loud</span><div class="st-chips">${N.map((n, k) => `<span class="st-chip">${stChip(n, k)}${esc(n)}</span>`).join("")}</div><p class="muted small" style="margin:0">The person listening only listens, then says back what they heard.</p>`}`;
+  if(p.closing) mid = `<section class="card"><p class="st-verse st-pray" style="margin:0">${esc(W.pray)}</p></section>`;
   if(p.acts){ const key = stKey(STU.a, STU.w), st = stS(); mid = `<section class="card stack st-acts">${W.act.map((x, i) => `<label class="st-act"><input type="checkbox" data-stact="${key}-${i}" ${st.acts[key + "-" + i] ? "checked" : ""}><span>${esc(x)}</span></label>`).join("")}</section>`; }
   return `<div class="stack">${back}
     <div class="st-bar" aria-label="Step ${STU.i + 1} of ${tot}"><i style="width:${(STU.i + 1) / tot * 100}%"></i></div>
     <div class="hello" style="margin:0"><h1>${esc(p.t)}</h1><p>${esc(W.title)} · step ${STU.i + 1} of ${tot}</p></div>
     ${p.who && N.length > 1 ? `<p class="st-turn">${stChip(p.who, wi)}<b>${esc(p.who)}'s turn</b></p>` : ""}
-    ${mid}${p.body && !p.q ? `<p class="prose" style="margin:0">${esc(p.body)}</p>` : ""}
+    ${mid}${p.body && !p.q ? (Array.isArray(p.body) ? `<div class="stack">${stP(p.body)}</div>` : `<p class="prose" style="margin:0">${esc(p.body)}</p>`) : ""}
     ${p.sec ? `<div class="st-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="stArc" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="${276.5 * (1 - STU.left / STU.per)}"/></svg><div><span id="stClk">${stFmt(STU.left)}</span><small>${p.q ? "to talk" : p.pray ? "to pray" : "quiet"}</small></div></div><p class="muted small" id="stUp" hidden style="text-align:center;margin:0">Time's up. Finish your thought, then tap Next.</p>` : ""}
     <div class="row-btns">${STU.i ? `<button class="btn quiet" id="stPrev" style="flex:1">Back</button>` : ""}${p.sec ? `<button class="btn quiet" id="stPause" style="flex:1">${STU.paused ? "Resume" : "Pause"}</button>` : ""}<button class="btn primary" id="stNext" style="flex:2">${STU.i === tot - 1 ? "Amen. Finish" : "Next"}</button></div></div>`;
 }

@@ -133,3 +133,6 @@
 .st-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:600 32px var(--read);font-variant-numeric:tabular-nums}
 .st-ring small{font:500 12px var(--ui,system-ui);color:var(--ink-3,#64748B)}
 @media (prefers-reduced-motion:reduce){.st-ring .fg{transition:none}}
+
+.st-lead{font-weight:600}
+.st-pray{font-style:italic}
