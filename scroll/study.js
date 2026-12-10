@@ -11,17 +11,17 @@ const stChip = (n, i) => `<span class="st-av" style="background:${ST_COL[i % ST_
 function stVerse(W){ // the week's verse in the chosen Bible; the study's KJV text while it loads or if it can't
   const k = trCur(), B = TRX[k] && TRX[k][W.book], vs = B && B[W.ch - 1];
   if(vs){ const t = vs.slice(W.v1 - 1, W.v2).join(" ").replace(/^[֐-׿]+\s+[A-Z]+\.\s*/, "").trim(); if(t) return {t, tr: TR[k] ? TR[k].name : ""}; }
-  if(ONL[k] && typeof ensureChapter === "function") ensureChapter(k, W.book, W.ch).then(ok => { if(ok && STU.on && tab === "pray") renderStudy(true); });
-  else if(!TRX[k]) loadTr(k).then(() => { if(STU.on && tab === "pray") renderStudy(true); });
+  if(ONL[k] && typeof ensureChapter === "function") ensureChapter(k, W.book, W.ch).then(ok => { if(ok && STU.on && tab === "tog") renderStudy(true); });
+  else if(!TRX[k]) loadTr(k).then(() => { if(STU.on && tab === "tog") renderStudy(true); });
   return {t: W.kjv, tr: "King James Version"};
 }
 function studyCardHTML(){ const nx = stNext(), n = STUDY.reduce((s, A, a) => s + A.weeks.filter((_, w) => stDone(a, w)).length, 0);
   return `<button class="card pr-opt adv-card" id="prStudy"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("book")}</div><div style="flex:1;min-width:0"><span class="label">Bible study</span><h3>Two Become One</h3><p class="muted small" style="margin:2px 0 0">A 36-week study for couples. ${nx ? (n ? `Up next: ${esc(STUDY[nx.a].title)}, week ${nx.w + 1}.` : "Read it together, in person.") : "All 36 weeks done."}</p></div></button>`; }
 function studyOpen(){ STU.on = true; STU.view = "home"; renderStudy(); }
-function studyClose(){ clearInterval(STU.tm); STU.tm = null; if(STU.view === "run" || STU.view === "week"){ STU.view = STU.view === "run" ? "week" : "area"; return renderStudy(); } if(STU.view === "area"){ STU.view = "home"; return renderStudy(); } STU.on = false; renderPray(); }
+function studyClose(){ clearInterval(STU.tm); STU.tm = null; if(STU.view === "run" || STU.view === "week"){ STU.view = STU.view === "run" ? "week" : "area"; return renderStudy(); } if(STU.view === "area"){ STU.view = "home"; return renderStudy(); } STU.on = false; renderTogether(); }
 function renderStudy(keep){
   bar(); const y = view.scrollTop, st = stS(), v = STU.view;
-  const back = `<button class="btn quiet" id="stBack" style="justify-self:start;align-self:flex-start;width:auto;padding-left:14px;padding-right:14px">‹ ${v === "home" ? "Pray" : v === "area" ? "Bible study" : v === "week" ? esc(STUDY[STU.a].title) : "End"}</button>`;
+  const back = `<button class="btn quiet" id="stBack" style="justify-self:start;align-self:flex-start;width:auto;padding-left:14px;padding-right:14px">‹ ${v === "home" ? "Together" : v === "area" ? "Bible study" : v === "week" ? esc(STUDY[STU.a].title) : "End"}</button>`;
   if(v === "home") view.innerHTML = stHome(back, st);
   if(v === "area") view.innerHTML = stArea(back, st);
   if(v === "week") view.innerHTML = stWeek(back, st);
@@ -81,7 +81,7 @@ function stPlan(){
 const stFmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 function stLoad(){ const p = STU.plan[STU.i]; STU.per = p.sec || 0; STU.left = STU.per; STU.paused = false; clearInterval(STU.tm); STU.tm = p.sec ? setInterval(stTick, 1000) : null; }
 function stTick(){
-  if(tab !== "pray" || !STU.on || STU.view !== "run"){ clearInterval(STU.tm); STU.tm = null; return; }
+  if(tab !== "tog" || !STU.on || STU.view !== "run"){ clearInterval(STU.tm); STU.tm = null; return; }
   if(STU.paused || STU.left <= 0) return;
   STU.left--; const c = $("#stClk"); if(c) c.textContent = stFmt(STU.left);
   const a = $("#stArc"); if(a) a.style.strokeDashoffset = 276.5 * (1 - STU.left / STU.per);

@@ -16,14 +16,14 @@ async function comLoad(quiet){
 }
 function comTyping(){ const a = document.activeElement; return !!(a && /TEXTAREA|INPUT/.test(a.tagName) && view.contains(a)); }
 function comStart(){ clearInterval(COM.tm); COM.tm = setInterval(async () => {
-    if(tab !== "pray" || !COM.on){ clearInterval(COM.tm); COM.tm = 0; return; }
+    if(tab !== "tog" || !COM.on){ clearInterval(COM.tm); COM.tm = 0; return; }
     if(document.hidden || comTyping() || document.querySelector(".sheet")) return;
     if(COM.view === "thread" && COM.th){ try{ COM.th = await rpc("pc_c_thread", {...mpArgs(), p_thread: COM.th.id}); }catch(e){ return; } if(!comTyping()) renderCom(true); return; }
     if(COM.view === "wall"){ await comLoad(true); if(!comTyping() && COM.on && COM.view === "wall") renderCom(true); }
   }, 40000); }
 function comOpen(){ COM.on = true; COM.view = "wall"; COM.loaded = false; renderCom(); if(S.comOk) comLoad().then(() => { if(COM.on) renderCom(true); }); comStart(); }
 function comBadge(){ if(!MP_ON || !S.comOk || !S.mp || Date.now() - COM.last < 120000) return; COM.last = Date.now();
-  rpc("pc_c_feed", {...mpArgs(), p_group: null}).then(r => { const u = r.unread || 0; if(u !== COM.unread){ COM.unread = u; if(tab === "pray" && !COM.on && !PR && !prAdvOn) renderPray(); } }).catch(() => {}); }
+  rpc("pc_c_feed", {...mpArgs(), p_group: null}).then(r => { const u = r.unread || 0; if(u !== COM.unread){ COM.unread = u; togBadge(); if(tab === "tog" && !COM.on && !STU.on) renderTogether(); } }).catch(() => {}); }
 function comCardHTML(){ return `<button class="card pr-opt adv-card" id="prCom"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("heart")}</div><div style="flex:1;min-width:0"><span class="label">Community</span><h3>Prayer community</h3><p class="muted small" style="margin:2px 0 0">Ask for prayer. Pray for someone else.</p></div>${COM.unread ? `<span class="com-dot" aria-label="${COM.unread} new notes">${COM.unread}</span>` : ""}</button>`; }
 function comItemHTML(r){
   return `<article class="card com-item ${r.answered ? "ans" : ""}" data-id="${r.id}">
@@ -35,7 +35,7 @@ function comItemHTML(r){
 }
 function renderCom(keep){
   bar(); const y = view.scrollTop;
-  const back = `<button class="btn quiet" id="comBack" style="justify-self:start;align-self:flex-start;width:auto;padding-left:14px;padding-right:14px">‹ ${COM.view === "wall" ? "Pray" : COM.view === "thread" ? "Notes" : "Community"}</button>`;
+  const back = `<button class="btn quiet" id="comBack" style="justify-self:start;align-self:flex-start;width:auto;padding-left:14px;padding-right:14px">‹ ${COM.view === "wall" ? "Together" : COM.view === "thread" ? "Notes" : "Community"}</button>`;
   if(COM.err === "off"){ view.innerHTML = `<div class="stack">${back}<div class="hello"><h1>Prayer community</h1><p>The community works in the PrayerChair app from the App Store or Google Play.</p></div></div>`; $("#comBack").onclick = comClose; return; }
   if(!S.comOk){
     view.innerHTML = `<div class="stack">${back}<div class="hello"><h1>Prayer community</h1><p>Ask for prayer. Pray for someone else. A few rules first.</p></div>
@@ -73,7 +73,7 @@ function renderCom(keep){
     catch(err){ comErr(err); e.target.disabled = false; } };
   const rt = $("#comRetry"); if(rt) rt.onclick = () => { COM.loaded = false; COM.err = ""; renderCom(); comLoad().then(() => renderCom()); };
   $("#comRules").onclick = () => sheet("Community rules", `<ul class="com-rules">${COM_RULES.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="muted small">To report a problem, tap ••• on a request, or write to prayerchairapp@gmail.com.</p>`);
-  if(g){ $("#comShare").onclick = () => shareText(`Join my prayer group “${g.name}” on PrayerChair. Open the app, go to Pray, then Prayer community, tap + Group and enter this code: ${g.code}\n\nprayerchair.app`);
+  if(g){ $("#comShare").onclick = () => shareText(`Join my prayer group “${g.name}” on PrayerChair. Open the app, tap Together, then Prayer community, tap + Group and enter this code: ${g.code}\n\nprayerchair.app`);
     $("#comLeave").onclick = () => sheet("Leave this group?", `<p class="prose">You will stop seeing requests from “${esc(g.name)}”. You can join again with the code.</p><div class="row-btns"><button class="btn primary" id="lvYes" style="flex:1">Leave</button><button class="btn quiet" data-no style="flex:1">Stay</button></div>`, (sh, close) => {
       sh.querySelector("[data-no]").onclick = close;
       $("#lvYes", sh).onclick = async () => { try{ await rpc("pc_c_group_leave", {...mpArgs(), p_group: g.id}); close(); COM.grp = null; await comLoad(); renderCom(); toast("You left the group"); }catch(err){ comErr(err); } }; }); }
@@ -92,7 +92,7 @@ function renderCom(keep){
 }
 function comClose(){ if(COM.view === "thread"){ COM.view = "notes"; COM.th = null; COM.threads = null; renderCom(); rpc("pc_c_threads", mpArgs()).then(t => { COM.threads = t || []; if(COM.on && COM.view === "notes") renderCom(true); }).catch(() => { COM.threads = []; renderCom(true); }); return; }
   if(COM.view === "notes"){ COM.view = "wall"; renderCom(); comLoad(true).then(() => { if(COM.on && COM.view === "wall") renderCom(true); }); return; }
-  COM.on = false; clearInterval(COM.tm); COM.tm = 0; renderPray(); }
+  COM.on = false; clearInterval(COM.tm); COM.tm = 0; renderTogether(); }
 function comMoreSheet(o){
   sheet("Report or block", `<p class="prose" style="margin-top:0">Reporting hides this from you right away and sends it for review. Blocking hides everything from this person, and hides you from them.</p>
     <div class="stack"><button class="btn quiet block" id="cmRep">Report this ${o.note ? "note" : "request"}</button><button class="btn quiet block" id="cmBlk">Block this person</button></div>`, (sh, close) => {

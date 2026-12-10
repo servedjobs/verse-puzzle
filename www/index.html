@@ -497,10 +497,10 @@ input{font:inherit; color:inherit}
 .ib-games b{color:#FBBF24; font-size:15px}
 .ib-games span{font-size:13px; line-height:1.35; color:#CBD5E1}
 .ib-list span{display:flex; gap:10px; align-items:center; font-size:15px}
-.tabbar{flex:none; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); background:var(--surface);
+.tabbar{flex:none; display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); background:var(--surface);
   padding:0 max(0px, env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px, env(safe-area-inset-left,0px))}
 .tab.dot{position:relative}.tab.dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#DC2626;box-shadow:0 0 0 2px var(--card,#fff)}
-.tab{border:0; background:none; height:var(--tab-h); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:var(--ink-4); font-size:11.5px; font-weight:600}
+.tab{border:0; background:none; height:var(--tab-h); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:var(--ink-4); font-size:11px; font-weight:600; padding:0; min-width:0}
 .tab.on{color:var(--brand-text)}
 
 /* ---------- type + cards ---------- */
@@ -753,6 +753,7 @@ html,body,button{touch-action:manipulation}
       <button class="tab" data-tab="today"><svg class="ico" viewBox="0 0 24 24"><use href="#i-sun"/></svg>Daily</button>
       <button class="tab" data-tab="bible"><svg class="ico" viewBox="0 0 24 24"><use href="#i-book"/></svg>Bible</button>
       <button class="tab" data-tab="pray"><svg class="ico" viewBox="0 0 24 24"><use href="#i-hands"/></svg>Pray</button>
+      <button class="tab" data-tab="tog"><svg class="ico" viewBox="0 0 24 24"><use href="#i-people"/></svg>Together</button>
       <button class="tab" data-tab="play"><svg class="ico" viewBox="0 0 24 24"><use href="#i-puzzle"/></svg>Games</button>
     </nav>
   </div>
@@ -780,6 +781,7 @@ html,body,button{touch-action:manipulation}
   <symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M18 14.3a4.5 4.5 0 0 1 3 4.2V20"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
 </svg>
 
@@ -1375,6 +1377,7 @@ function render(){
   if(tab === "today"){ renderToday(); showAlertNote(); }
   else if(tab === "bible") renderBible();
   else if(tab === "pray") renderPray();
+  else if(tab === "tog") renderTogether();
   else if(tab === "saved") renderSaved();
 }
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => { tab = t.dataset.tab; sub = null;
@@ -1925,8 +1928,6 @@ let prSel = "rosary";
 function renderPray(){
   bar(); view.scrollTop = 0;
   if(PR && PR.done){ view.innerHTML = `<div class="stack"><div class="hello"><h1>Amen.</h1><p>${PR.msg || (PR.rosary ? "You prayed the Rosary." : "Prayer time is done.")}${PR.streakLine ? " " + esc(PR.streakLine) : ""}</p></div><button class="btn primary block" id="prDone">Done</button></div>`; $("#prDone").onclick = () => { prStop(); renderPray(); }; return; }
-  if(!PR && STU.on) return renderStudy();
-  if(!PR && COM.on){ if(!COM.tm) comStart(); return renderCom(); }
   if(!PR && prAdvOn) return renderAdvent();
   if(PR){
     const st = PR.steps[PR.i], n = PR.steps.length, timed = !PR.rosary;
@@ -1949,16 +1950,12 @@ function renderPray(){
   const ad = advNext(), adn = advDoneCount();
   view.innerHTML = `<div class="stack"><div class="hello"><h1>Pray</h1><p>Sit in your chair. Pick one.</p></div>
     <button class="card pr-opt adv-card" id="prAdv"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("sun")}</div><div style="flex:1;min-width:0"><span class="label">Advent and Christmas</span><h3>Advent prayer plan</h3><p class="muted small" style="margin:2px 0 0">6 weeks, from Fr. Gregg. ${ad ? "Up next: " + esc(ad.lab) + "." : "All 18 sessions done."}</p></div></button>
-    ${studyCardHTML()}
-    ${comCardHTML()}
     ${adcHTML()}
     ${Object.keys(PR_LIST).map(k => `<button class="card pr-opt ${k === prSel ? "sel" : ""}" data-p="${k}"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic(PR_LIST[k][2])}</div><div style="flex:1;min-width:0"><h3>${esc(PR_LIST[k][0])}</h3><p class="muted small" style="margin:2px 0 0">${k === "rosary" ? esc(MYST[prMyst()][0]) + " today. " : ""}${esc(PR_LIST[k][1])}</p></div></button>`).join("")}
     <button class="btn primary block" id="prBegin">Begin</button>
     <p class="muted small" style="text-align:center;margin:0">Finishing a prayer counts as your day.</p></div>`;
   view.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { prSel = b.dataset.p; renderPray(); });
   view.querySelectorAll("[data-adc]").forEach(b => b.onclick = () => { const i = +b.dataset.adc; if(todayKey(adcDate(i)) > todayKey()) return; adcOpen = adcOpen === i ? null : i; renderPray(); });
-  $("#prCom").onclick = comOpen; comBadge();
-  $("#prStudy").onclick = studyOpen;
   $("#prAdv").onclick = () => { prAdvOn = true; advSel = null; renderPray(); };
   $("#prBegin").onclick = () => { const steps = prSteps(prSel), rosary = prSel === "rosary";
     PR = {key: prSel, steps, i: 0, rosary, paused: false, beads: 0, left: rosary ? 0 : steps[0][2], tm: null, wl: null};
@@ -1993,14 +1990,14 @@ async function comLoad(quiet){
 }
 function comTyping(){ const a = document.activeElement; return !!(a && /TEXTAREA|INPUT/.test(a.tagName) && view.contains(a)); }
 function comStart(){ clearInterval(COM.tm); COM.tm = setInterval(async () => {
-    if(tab !== "pray" || !COM.on){ clearInterval(COM.tm); COM.tm = 0; return; }
+    if(tab !== "tog" || !COM.on){ clearInterval(COM.tm); COM.tm = 0; return; }
     if(document.hidden || comTyping() || document.querySelector(".sheet")) return;
     if(COM.view === "thread" && COM.th){ try{ COM.th = await rpc("pc_c_thread", {...mpArgs(), p_thread: COM.th.id}); }catch(e){ return; } if(!comTyping()) renderCom(true); return; }
     if(COM.view === "wall"){ await comLoad(true); if(!comTyping() && COM.on && COM.view === "wall") renderCom(true); }
   }, 40000); }
 function comOpen(){ COM.on = true; COM.view = "wall"; COM.loaded = false; renderCom(); if(S.comOk) comLoad().then(() => { if(COM.on) renderCom(true); }); comStart(); }
 function comBadge(){ if(!MP_ON || !S.comOk || !S.mp || Date.now() - COM.last < 120000) return; COM.last = Date.now();
-  rpc("pc_c_feed", {...mpArgs(), p_group: null}).then(r => { const u = r.unread || 0; if(u !== COM.unread){ COM.unread = u; if(tab === "pray" && !COM.on && !PR && !prAdvOn) renderPray(); } }).catch(() => {}); }
+  rpc("pc_c_feed", {...mpArgs(), p_group: null}).then(r => { const u = r.unread || 0; if(u !== COM.unread){ COM.unread = u; togBadge(); if(tab === "tog" && !COM.on && !STU.on) renderTogether(); } }).catch(() => {}); }
 function comCardHTML(){ return `<button class="card pr-opt adv-card" id="prCom"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("heart")}</div><div style="flex:1;min-width:0"><span class="label">Community</span><h3>Prayer community</h3><p class="muted small" style="margin:2px 0 0">Ask for prayer. Pray for someone else.</p></div>${COM.unread ? `<span class="com-dot" aria-label="${COM.unread} new notes">${COM.unread}</span>` : ""}</button>`; }
 function comItemHTML(r){
   return `<article class="card com-item ${r.answered ? "ans" : ""}" data-id="${r.id}">
@@ -2012,7 +2009,7 @@ function comItemHTML(r){
 }
 function renderCom(keep){
   bar(); const y = view.scrollTop;
-  const back = `<button class="btn quiet" id="comBack" style="justify-self:start;align-self:flex-start;width:auto;padding-left:14px;padding-right:14px">‹ ${COM.view === "wall" ? "Pray" : COM.view === "thread" ? "Notes" : "Community"}</button>`;
+  const back = `<button class="btn quiet" id="comBack" style="justify-self:start;align-self:flex-start;width:auto;padding-left:14px;padding-right:14px">‹ ${COM.view === "wall" ? "Together" : COM.view === "thread" ? "Notes" : "Community"}</button>`;
   if(COM.err === "off"){ view.innerHTML = `<div class="stack">${back}<div class="hello"><h1>Prayer community</h1><p>The community works in the PrayerChair app from the App Store or Google Play.</p></div></div>`; $("#comBack").onclick = comClose; return; }
   if(!S.comOk){
     view.innerHTML = `<div class="stack">${back}<div class="hello"><h1>Prayer community</h1><p>Ask for prayer. Pray for someone else. A few rules first.</p></div>
@@ -2050,7 +2047,7 @@ function renderCom(keep){
     catch(err){ comErr(err); e.target.disabled = false; } };
   const rt = $("#comRetry"); if(rt) rt.onclick = () => { COM.loaded = false; COM.err = ""; renderCom(); comLoad().then(() => renderCom()); };
   $("#comRules").onclick = () => sheet("Community rules", `<ul class="com-rules">${COM_RULES.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="muted small">To report a problem, tap ••• on a request, or write to prayerchairapp@gmail.com.</p>`);
-  if(g){ $("#comShare").onclick = () => shareText(`Join my prayer group “${g.name}” on PrayerChair. Open the app, go to Pray, then Prayer community, tap + Group and enter this code: ${g.code}\n\nprayerchair.app`);
+  if(g){ $("#comShare").onclick = () => shareText(`Join my prayer group “${g.name}” on PrayerChair. Open the app, tap Together, then Prayer community, tap + Group and enter this code: ${g.code}\n\nprayerchair.app`);
     $("#comLeave").onclick = () => sheet("Leave this group?", `<p class="prose">You will stop seeing requests from “${esc(g.name)}”. You can join again with the code.</p><div class="row-btns"><button class="btn primary" id="lvYes" style="flex:1">Leave</button><button class="btn quiet" data-no style="flex:1">Stay</button></div>`, (sh, close) => {
       sh.querySelector("[data-no]").onclick = close;
       $("#lvYes", sh).onclick = async () => { try{ await rpc("pc_c_group_leave", {...mpArgs(), p_group: g.id}); close(); COM.grp = null; await comLoad(); renderCom(); toast("You left the group"); }catch(err){ comErr(err); } }; }); }
@@ -2069,7 +2066,7 @@ function renderCom(keep){
 }
 function comClose(){ if(COM.view === "thread"){ COM.view = "notes"; COM.th = null; COM.threads = null; renderCom(); rpc("pc_c_threads", mpArgs()).then(t => { COM.threads = t || []; if(COM.on && COM.view === "notes") renderCom(true); }).catch(() => { COM.threads = []; renderCom(true); }); return; }
   if(COM.view === "notes"){ COM.view = "wall"; renderCom(); comLoad(true).then(() => { if(COM.on && COM.view === "wall") renderCom(true); }); return; }
-  COM.on = false; clearInterval(COM.tm); COM.tm = 0; renderPray(); }
+  COM.on = false; clearInterval(COM.tm); COM.tm = 0; renderTogether(); }
 function comMoreSheet(o){
   sheet("Report or block", `<p class="prose" style="margin-top:0">Reporting hides this from you right away and sends it for review. Blocking hides everything from this person, and hides you from them.</p>
     <div class="stack"><button class="btn quiet block" id="cmRep">Report this ${o.note ? "note" : "request"}</button><button class="btn quiet block" id="cmBlk">Block this person</button></div>`, (sh, close) => {
@@ -2133,17 +2130,17 @@ const stChip = (n, i) => `<span class="st-av" style="background:${ST_COL[i % ST_
 function stVerse(W){ // the week's verse in the chosen Bible; the study's KJV text while it loads or if it can't
   const k = trCur(), B = TRX[k] && TRX[k][W.book], vs = B && B[W.ch - 1];
   if(vs){ const t = vs.slice(W.v1 - 1, W.v2).join(" ").replace(/^[֐-׿]+\s+[A-Z]+\.\s*/, "").trim(); if(t) return {t, tr: TR[k] ? TR[k].name : ""}; }
-  if(ONL[k] && typeof ensureChapter === "function") ensureChapter(k, W.book, W.ch).then(ok => { if(ok && STU.on && tab === "pray") renderStudy(true); });
-  else if(!TRX[k]) loadTr(k).then(() => { if(STU.on && tab === "pray") renderStudy(true); });
+  if(ONL[k] && typeof ensureChapter === "function") ensureChapter(k, W.book, W.ch).then(ok => { if(ok && STU.on && tab === "tog") renderStudy(true); });
+  else if(!TRX[k]) loadTr(k).then(() => { if(STU.on && tab === "tog") renderStudy(true); });
   return {t: W.kjv, tr: "King James Version"};
 }
 function studyCardHTML(){ const nx = stNext(), n = STUDY.reduce((s, A, a) => s + A.weeks.filter((_, w) => stDone(a, w)).length, 0);
   return `<button class="card pr-opt adv-card" id="prStudy"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("book")}</div><div style="flex:1;min-width:0"><span class="label">Bible study</span><h3>Two Become One</h3><p class="muted small" style="margin:2px 0 0">A 36-week study for couples. ${nx ? (n ? `Up next: ${esc(STUDY[nx.a].title)}, week ${nx.w + 1}.` : "Read it together, in person.") : "All 36 weeks done."}</p></div></button>`; }
 function studyOpen(){ STU.on = true; STU.view = "home"; renderStudy(); }
-function studyClose(){ clearInterval(STU.tm); STU.tm = null; if(STU.view === "run" || STU.view === "week"){ STU.view = STU.view === "run" ? "week" : "area"; return renderStudy(); } if(STU.view === "area"){ STU.view = "home"; return renderStudy(); } STU.on = false; renderPray(); }
+function studyClose(){ clearInterval(STU.tm); STU.tm = null; if(STU.view === "run" || STU.view === "week"){ STU.view = STU.view === "run" ? "week" : "area"; return renderStudy(); } if(STU.view === "area"){ STU.view = "home"; return renderStudy(); } STU.on = false; renderTogether(); }
 function renderStudy(keep){
   bar(); const y = view.scrollTop, st = stS(), v = STU.view;
-  const back = `<button class="btn quiet" id="stBack" style="justify-self:start;align-self:flex-start;width:auto;padding-left:14px;padding-right:14px">‹ ${v === "home" ? "Pray" : v === "area" ? "Bible study" : v === "week" ? esc(STUDY[STU.a].title) : "End"}</button>`;
+  const back = `<button class="btn quiet" id="stBack" style="justify-self:start;align-self:flex-start;width:auto;padding-left:14px;padding-right:14px">‹ ${v === "home" ? "Together" : v === "area" ? "Bible study" : v === "week" ? esc(STUDY[STU.a].title) : "End"}</button>`;
   if(v === "home") view.innerHTML = stHome(back, st);
   if(v === "area") view.innerHTML = stArea(back, st);
   if(v === "week") view.innerHTML = stWeek(back, st);
@@ -2203,7 +2200,7 @@ function stPlan(){
 const stFmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 function stLoad(){ const p = STU.plan[STU.i]; STU.per = p.sec || 0; STU.left = STU.per; STU.paused = false; clearInterval(STU.tm); STU.tm = p.sec ? setInterval(stTick, 1000) : null; }
 function stTick(){
-  if(tab !== "pray" || !STU.on || STU.view !== "run"){ clearInterval(STU.tm); STU.tm = null; return; }
+  if(tab !== "tog" || !STU.on || STU.view !== "run"){ clearInterval(STU.tm); STU.tm = null; return; }
   if(STU.paused || STU.left <= 0) return;
   STU.left--; const c = $("#stClk"); if(c) c.textContent = stFmt(STU.left);
   const a = $("#stArc"); if(a) a.style.strokeDashoffset = 276.5 * (1 - STU.left / STU.per);
@@ -2248,6 +2245,31 @@ function stBind(){
     if(STU.i >= STU.plan.length - 1){ clearInterval(STU.tm); STU.tm = null; st.done[stKey(STU.a, STU.w)] = Date.now(); save(); try{ completeDay(); }catch(e){} STU.view = "end"; return renderStudy(); }
     STU.i++; stLoad(); renderStudy(); };
   const hm = $("#stHome"); if(hm) hm.onclick = () => { STU.view = "home"; renderStudy(); };
+}
+
+/* ---- Together tab: everything you do with other people ---- */
+function togBadge(){ const t = document.querySelector('.tab[data-tab="tog"]'); if(t) t.classList.toggle("dot", (COM.unread || 0) > 0); }
+function togPlay(kind){ tab = "play"; TV.kind = kind; S.pane = "tv"; save(); render(); }
+function togTurns(kind){ const me = S.mp && S.mp.id; if(!me) return 0;
+  return TV.games.filter(g => g.kind === kind && g.status === "active" && g.turn === me).length + TV.groups.filter(g => grpKind(g.kind) === kind && g.status === "active" && !grpPlayed(g, me)).length; }
+function renderTogether(keep){
+  if(STU.on) return renderStudy(keep);
+  if(COM.on){ if(!COM.tm) comStart(); return renderCom(keep); }
+  bar(); const y = view.scrollTop;
+  const row = (k, sub) => { const n = togTurns(k); return `<button class="li" data-togp="${k}"><div class="txt"><b>${esc(KINDS[k].title)}</b><span class="sub">${sub}</span></div>${n ? `<span class="pill gold">Your turn</span>` : `<span class="pill">Play</span>`}</button>`; };
+  view.innerHTML = `<div class="stack"><div class="hello"><h1>Together</h1><p>With your spouse, your group, or your friends.</p></div>
+    <span class="label">Study together</span>
+    ${studyCardHTML()}
+    <span class="label">Pray for each other</span>
+    ${comCardHTML()}
+    <span class="label">Play together</span>
+    <div class="list card" style="padding:0">${row("trivia", "Play a friend or a group of 3 to 8")}${row("wordhunt", "Same letter board for everyone")}</div>
+    <button class="btn quiet block" id="togInvite">${ic("share", "sm")} Invite a friend to PrayerChair</button></div>`;
+  view.scrollTop = keep ? y : 0;
+  $("#prStudy").onclick = studyOpen; $("#prCom").onclick = comOpen; comBadge(); togBadge();
+  view.querySelectorAll("[data-togp]").forEach(b => b.onclick = () => togPlay(b.dataset.togp));
+  $("#togInvite").onclick = () => shareText(INVITE);
+  if(MP_ON && Date.now() - (renderTogether.t || 0) > 60000){ renderTogether.t = Date.now(); mpRefresh().then(() => { if(tab === "tog" && !STU.on && !COM.on) renderTogether(true); }).catch(() => {}); }
 }
 
 /* scroll-js:end */
