@@ -265,6 +265,7 @@ function renderPray(){
   bar(); view.scrollTop = 0;
   if(PR && PR.done){ view.innerHTML = `<div class="stack"><div class="hello"><h1>Amen.</h1><p>${PR.msg || (PR.rosary ? "You prayed the Rosary." : "Prayer time is done.")}${PR.streakLine ? " " + esc(PR.streakLine) : ""}</p></div><button class="btn primary block" id="prDone">Done</button></div>`; $("#prDone").onclick = () => { prStop(); renderPray(); }; return; }
   if(!PR && prAdvOn) return renderAdvent();
+  if(!PR && prHowOn) return renderHow();
   if(PR){
     const st = PR.steps[PR.i], n = PR.steps.length, timed = !PR.rosary;
     const head = `<div class="hello"><h1>${esc(PR.title || PR_LIST[PR.key][0])}</h1><p>${PR.rosary ? esc(MYST[prMyst()][0]) + " · " : ""}${PR.adv ? esc(PR.adv.lab) + " · " : ""}Step ${PR.i + 1} of ${n}</p></div>`;
@@ -285,6 +286,7 @@ function renderPray(){
   }
   const ad = advNext(), adn = advDoneCount();
   view.innerHTML = `<div class="stack"><div class="hello"><h1>Pray</h1><p>Sit in your chair. Pick one.</p></div>
+    ${prHowCardHTML()}
     <button class="card pr-opt adv-card" id="prAdv"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("sun")}</div><div style="flex:1;min-width:0"><span class="label">Advent and Christmas</span><h3>Advent prayer plan</h3><p class="muted small" style="margin:2px 0 0">6 weeks, from Fr. Gregg. ${ad ? "Up next: " + esc(ad.lab) + "." : "All 18 sessions done."}</p></div></button>
     ${adcHTML()}
     ${Object.keys(PR_LIST).map(k => `<button class="card pr-opt ${k === prSel ? "sel" : ""}" data-p="${k}"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic(PR_LIST[k][2])}</div><div style="flex:1;min-width:0"><h3>${esc(PR_LIST[k][0])}</h3><p class="muted small" style="margin:2px 0 0">${k === "rosary" ? esc(MYST[prMyst()][0]) + " today. " : ""}${esc(PR_LIST[k][1])}</p></div></button>`).join("")}
@@ -293,12 +295,14 @@ function renderPray(){
   view.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { prSel = b.dataset.p; renderPray(); });
   view.querySelectorAll("[data-adc]").forEach(b => b.onclick = () => { const i = +b.dataset.adc; if(todayKey(adcDate(i)) > todayKey()) return; adcOpen = adcOpen === i ? null : i; renderPray(); });
   $("#prAdv").onclick = () => { prAdvOn = true; advSel = null; renderPray(); };
-  $("#prBegin").onclick = () => { const steps = prSteps(prSel), rosary = prSel === "rosary";
-    PR = {key: prSel, steps, i: 0, rosary, paused: false, beads: 0, left: rosary ? 0 : steps[0][2], tm: null, wl: null};
-    try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { if(PR) PR.wl = w; else w.release(); }).catch(() => {}); }catch(e){}
-    if(!rosary){ prBell(); PR.tm = setInterval(prTick, 1000); }
-    renderPray(); };
+  $("#prBegin").onclick = prStart;
+  $("#prHow").onclick = () => { prHowOn = true; renderPray(); };
 }
+function prStart(){ const steps = prSteps(prSel), rosary = prSel === "rosary";
+  PR = {key: prSel, steps, i: 0, rosary, paused: false, beads: 0, left: rosary ? 0 : steps[0][2], tm: null, wl: null};
+  try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w => { if(PR) PR.wl = w; else w.release(); }).catch(() => {}); }catch(e){}
+  if(!rosary){ prBell(); PR.tm = setInterval(prTick, 1000); }
+  renderPray(); }
 function prTick(){ if(!PR || PR.paused || tab !== "pray") return; PR.left--; if(PR.left < 0){ prAdvance(); return; }
   const c = $("#prClk"); if(c) c.textContent = prFmt(PR.left); const a = $("#prArc"); if(a) a.style.strokeDashoffset = 276.5 * (1 - PR.left / PR.steps[PR.i][2]); }
 function prAdvance(){ if(!PR) return; if(!PR.rosary) prBell(); PR.i++; PR.beads = 0;

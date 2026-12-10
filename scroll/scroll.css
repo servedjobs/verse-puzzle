@@ -136,3 +136,7 @@
 
 .st-lead{font-weight:600}
 .st-pray{font-style:italic}
+.how-step{display:flex;gap:12px;align-items:flex-start}.how-step .st-n{flex:none;margin-top:2px}
+.how-acts{border-left:3px solid var(--brand,#B45309);padding-left:12px}
+.how-q summary{font-weight:600;cursor:pointer;padding:4px 0}
+.how-q+.how-q{border-top:1px solid var(--line);padding-top:10px}
