@@ -413,6 +413,20 @@
 .pk-text p{margin:0}.pk-text sup{color:var(--brand,#B45309);font:700 11px var(--sans,inherit);margin-right:4px}
 .pk-more summary{font-weight:600;cursor:pointer}.pk-more[open] summary{margin-bottom:10px}
 .pk-q{gap:14px;font-size:17px}
+.ex-hero{position:relative;height:250px;border-radius:var(--r-lg,18px);overflow:hidden;color:#fff;background:#1a1510;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ex-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:sepia(.3) brightness(.85)}
+.ex-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(10,7,3,.9))}
+.ex-t{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;display:grid;gap:4px}
+.ex-t .label{color:#FBBF24}.ex-t b{font:600 22px/1.18 var(--read)}.ex-t small{font-size:13px;opacity:.9}
+.ex-btns{display:flex;gap:8px;margin-top:8px;align-items:center}
+.ex-play{display:inline-flex;align-items:center;gap:6px;border:0;background:#F59E0B;color:#1a1206;font-weight:700;font-size:14px;border-radius:99px;padding:9px 14px}
+.ex-play svg{width:16px;height:16px}
+.ex-all{border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.25);color:#fff;font-weight:600;font-size:14px;border-radius:99px;padding:8px 14px}
+.ex-row img,.ex-today img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;filter:sepia(.25)}
+.ex-row:first-child{border-top:0}
+.ex-today{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:12px 14px}
+.ex-today .txt{flex:1;min-width:0}.ex-today b{display:block;font-weight:600;font-size:17px}.ex-today .sub{display:block;color:var(--ink-4);font-size:var(--t-sm);margin-top:3px}
+.ex-dot{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#F59E0B;color:#1a1206}.ex-dot svg{width:18px;height:18px}
 
 /* scroll-css:end */
 </style>
@@ -1446,6 +1460,8 @@ function renderToday(){
       ${moreOpen && r.sources && r.sources.length ? `<div class="srcs"><span class="label">Sources</span>${r.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("")}</div>` : ""}
     </section>
 
+    ${storyTodayHTML()}
+
     <section class="card stack">
       <span class="label" style="display:flex; gap:6px; align-items:center">${ic("hands","sm")}Your prayer for today · ${esc(r.prayer.title)}</span>
       ${personalPrayer(r.prayer.text, new Date()).map(x => `<p class="prose" style="font-style:italic">${esc(x)}</p>`).join("")}
@@ -1481,7 +1497,7 @@ function renderToday(){
   if(vg != null){
     $("#saveV").onclick = () => { toggleSave(vg); renderToday(); };
     $("#shareV").onclick = () => shareVerse(vg);
-    $("#readCh").onclick = () => openChapter(ALL[vg].book, ALL[vg].ch, vg);
+    $("#readCh").onclick = () => openChapter(ALL[vg].book, ALL[vg].ch, vg); bindStoryToday();
   }
   if($("#chgStatus")) $("#chgStatus").onclick = () => { S.status = null; save(); renderToday(); };
   view.querySelectorAll("#statusChips .chip").forEach(c => c.onclick = () => { S.status = c.dataset.s; save(); renderToday(); });
@@ -1681,7 +1697,7 @@ function openWatch(s){
     ov.addEventListener("click", ev => { if(ev.target.closest("#swPlay,#swX,.btn")) return; if(a.paused && !a.ended && a.currentTime > 0){ a.play(); raf = requestAnimationFrame(frame); } else if(!a.paused){ a.pause(); cancelAnimationFrame(raf); } });
     ov.querySelector("#swX").onclick = () => closeWatch();
   }); }
-function watchStep(s, d){ const sl = [...document.querySelectorAll(".scn-slide")]; const i = sl.findIndex(e => SCENES[+e.dataset.k] === s); const nx = sl[i + d]; if(!nx || !WN[SCENES[+nx.dataset.k].id]) return; closeWatch(); nx.scrollIntoView(); openWatch(SCENES[+nx.dataset.k]); }
+function watchStep(s, d){ const sl = [...document.querySelectorAll(".scn-slide")]; if(!sl.length){ if(d < 0) return; const q = scQueue().map(k => SCENES[k]).filter(x => x.id !== s.id && WN[x.id]); if(!q.length) return; closeWatch(); playStory(q[0]); return; } const i = sl.findIndex(e => SCENES[+e.dataset.k] === s); const nx = sl[i + d]; if(!nx || !WN[SCENES[+nx.dataset.k].id]) return; closeWatch(); nx.scrollIntoView(); openWatch(SCENES[+nx.dataset.k]); }
 function closeWatch(){ if(!wn) return; wn.stop(); wn.ov.remove(); wn = null; }
 /* scenes-js:end */
 /* scroll-js:start */
@@ -2454,6 +2470,30 @@ function renderPick(keep){
   $("#pkDone").onclick = () => { pkQuiet(); if(!done){ st.done[pkKey()] = Date.now(); const first = completeDay(); save(); toast(first ? "Study done. That counts as your day." : "Study done."); } PK.view = "home"; renderPick(); };
 }
 
+/* ---- Bible tab "Explore": a big Bible stories card, then a list. Plus "Today's Bible story" on Daily ---- */
+function storyToday(){ const k = todayKey(); S.scnDay = S.scnDay || {};
+  if(S.scnDay.d !== k || !SCENES.find(s => s.id === S.scnDay.id)){ const q = scQueue(); S.scnDay = {d: k, id: SCENES[q.length ? q[0] : Math.floor(Math.random() * SCENES.length)].id}; save(); }
+  return SCENES.find(s => s.id === S.scnDay.id); }
+const storyMins = s => WN && WN[s.id] ? Math.max(1, Math.round(WN[s.id].dur / 60)) : 4;
+function playStory(s){ wLoad().then(() => { S.scn = S.scn || {}; const h = S.scn.heard || (S.scn.heard = []); if(!h.includes(s.id)){ h.push(s.id); save(); } openWatch(s); }); }
+function exploreHTML(){ const s = storyToday(), g = (S.vs && S.vs.g) || 0, heard = ((S.scn && S.scn.heard) || []).includes(s.id);
+  const row = (id, img, t, sub) => `<button class="li ex-row" id="${id}"><img src="scenes/${img}.jpg" alt="" loading="lazy"><div class="txt"><b>${t}</b><span class="sub">${sub}</span></div>${ic("chev", "chev")}</button>`;
+  return `<span class="label">Explore</span>
+    <div class="ex-hero"><img src="scenes/${s.id}.jpg" alt=""><div class="ex-t"><span class="label">Bible stories</span><b>Listen to the stories of the Bible and what they mean</b><small>About 4 minutes each. Listen to one a day.</small>
+      <div class="ex-btns"><button class="ex-play" id="exPlay"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>${heard ? "Play another story" : "Play today’s story"}</button><button class="ex-all" id="exAll">See all</button></div></div></div>
+    <div class="list card" style="padding:0">
+      ${row("openSeven", typeof VS_SC === "function" ? VS_SC(g) : "creation-light", "Verse by verse", g > 0 ? "Pick up at " + esc(trV(g).ref) : "Read the whole Bible one verse at a time")}
+      ${row("openPeople", "ruth-naomi", "Bible people", "Who’s who, and how they’re connected")}
+      ${row("openPeopleMap", "jacob-dream", "Who’s who map", "Family lines back to Adam")}
+    </div>`; }
+function bindExplore(){ const s = storyToday(), heard = ((S.scn && S.scn.heard) || []).includes(s.id);
+  const p = $("#exPlay"); if(p) p.onclick = () => { if(heard){ const q = scQueue(); S.scnDay.id = SCENES[q.length ? q[0] : 0].id; save(); } playStory(storyToday()); };
+  const a = $("#exAll"); if(a) a.onclick = openScenes; }
+function storyTodayHTML(){ const s = storyToday(), heard = ((S.scn && S.scn.heard) || []).includes(s.id);
+  return `<span class="label">Today’s Bible story</span>
+    <button class="card ex-today" id="tdStory"><img src="scenes/${s.id}.jpg" alt=""><div class="txt"><b>${esc(s.title)}</b><span class="sub">${heard ? "You listened today · tap to hear it again" : "Listen · " + storyMins(s) + " min"}</span></div><span class="ex-dot"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>`; }
+function bindStoryToday(){ const b = $("#tdStory"); if(b) b.onclick = () => playStory(storyToday()); }
+
 /* scroll-js:end */
 /* people-js:start */
 /* ---------- BIBLE PEOPLE + WHO'S WHO ---------- */
@@ -2816,9 +2856,7 @@ function renderBible(){
   const books = BOOK_ORDER.filter((_,i) => S.testament === "ot" ? i < OT : i >= OT);
   view.innerHTML = `<div class="stack">
     <div class="hello" style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px"><div><h1>Bible</h1><p>${esc(TR[trCur()].name)} · ${ONL[trCur()] ? "needs internet to open a chapter" : "works offline"} · change it in any chapter</p></div><button class="btn quiet sm" id="goSaved" style="flex:none">${ic("bookmark","sm")}Saved${saved.size ? " · " + saved.size : ""}</button></div>
-    ${sevenCardHTML()}
-    ${scenesCardHTML()}
-    ${peopleCardHTML()}
+    ${exploreHTML()}
     ${planCardHTML()}
     <label class="search">${ic("search","sm")}<input id="q" type="search" placeholder="Search “John 3” or a word like “peace”" value="${esc(query)}" autocomplete="off" enterkeyhint="search"></label>
     <div id="results"></div>
@@ -2840,10 +2878,9 @@ function renderBible(){
   q.onkeydown = e => { if(e.key === "Enter"){ const r = parseRef(q.value); if(r && r.ch){ q.blur(); goRef(r.book, r.ch, r.v); } } };
   if($("#cont")) $("#cont").onclick = () => openChapter(last.book, last.ch);
   $("#goSaved").onclick = () => { tab = "saved"; sub = null; render(); };
-  $("#openScenes").onclick = openScenes;
   $("#openPeople").onclick = () => openPeople();
   $("#openPeopleMap").onclick = () => openPeople("who");
-  bindSeven(); bindPlan();
+  bindSeven(); bindExplore(); bindPlan();
   view.querySelectorAll(".chips .chip[data-b]").forEach(c => c.onclick = () => openChapter(c.dataset.b, +c.dataset.c));
   view.querySelectorAll(".segctl button").forEach(b => b.onclick = () => { S.testament = b.dataset.t; save(); renderBible(); });
   view.querySelectorAll("[data-book]").forEach(b => b.onclick = () => { sub = {type:"book", book:b.dataset.book}; renderBible(); view.scrollTop = 0; });
