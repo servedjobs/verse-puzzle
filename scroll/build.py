@@ -10,13 +10,19 @@ def study_data():
             assert x, ('missing deeper study text', ai+1, wi+1)
             W['mean'] = [W['mean']] + x['mean']; W['life'] = [W['life']] + x['life']; W['pray'] = x['pray']
     return D
+def pick_q():
+    spec = importlib.util.spec_from_file_location('pq', 'scroll/pick_q.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    ids = re.findall(r'\{"id": "([a-z0-9-]+)", "title"', open('www/index.html', encoding='utf-8').read().split('const SCENES = ')[1].split('\n')[0])
+    miss = [i for i in ids if i not in m.Q or len(m.Q[i]) != 3]; extra = [i for i in m.Q if i not in ids]
+    assert not miss and not extra, (miss, extra)
+    return m.Q
 p = 'www/index.html'; s = open(p, encoding='utf-8').read()
 # merged chapter notes
 N = {}
 for f in sorted(glob.glob('scroll/notes/n*.py')):
     spec = importlib.util.spec_from_file_location('m', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     for b, arr in m.N.items(): N[b] = arr
-js = (open('scroll/scroll.js').read() + '\n' + open('scroll/community.js').read() + '\nconst STUDY = ' + json.dumps(study_data(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/study.js').read() + '\n' + open('scroll/together.js').read() + '\n' + open('scroll/howto.js').read()).replace('__CHN__', json.dumps(N, ensure_ascii=False))
+js = (open('scroll/scroll.js').read() + '\n' + open('scroll/community.js').read() + '\nconst STUDY = ' + json.dumps(study_data(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/study.js').read() + '\n' + open('scroll/together.js').read() + '\n' + open('scroll/howto.js').read() + '\nconst PICK_Q = ' + json.dumps(pick_q(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/pick.js').read()).replace('__CHN__', json.dumps(N, ensure_ascii=False))
 css = open('scroll/scroll.css').read()
 s = re.sub(re.escape('/* scroll-css:start */') + '.*?' + re.escape('/* scroll-css:end */\n'), '', s, flags=re.S)
 s = re.sub(re.escape('/* scroll-js:start */') + '.*?' + re.escape('/* scroll-js:end */\n'), '', s, flags=re.S)

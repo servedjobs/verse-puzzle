@@ -23,7 +23,7 @@ function comStart(){ clearInterval(COM.tm); COM.tm = setInterval(async () => {
   }, 40000); }
 function comOpen(){ COM.on = true; COM.view = "wall"; COM.loaded = false; renderCom(); if(S.comOk) comLoad().then(() => { if(COM.on) renderCom(true); }); comStart(); }
 function comBadge(){ if(!MP_ON || !S.comOk || !S.mp || Date.now() - COM.last < 120000) return; COM.last = Date.now();
-  rpc("pc_c_feed", {...mpArgs(), p_group: null}).then(r => { const u = r.unread || 0; if(u !== COM.unread){ COM.unread = u; togBadge(); if(tab === "tog" && !COM.on && !STU.on) renderTogether(); } }).catch(() => {}); }
+  rpc("pc_c_feed", {...mpArgs(), p_group: null}).then(r => { const u = r.unread || 0; if(u !== COM.unread){ COM.unread = u; togBadge(); if(tab === "tog" && !COM.on && !STU.on && !PK.on) renderTogether(); } }).catch(() => {}); }
 function comCardHTML(){ return `<button class="card pr-opt adv-card" id="prCom"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("heart")}</div><div style="flex:1;min-width:0"><span class="label">Community</span><h3>Prayer community</h3><p class="muted small" style="margin:2px 0 0">Ask for prayer. Pray for someone else.</p></div>${COM.unread ? `<span class="com-dot" aria-label="${COM.unread} new notes">${COM.unread}</span>` : ""}</button>`; }
 function comItemHTML(r){
   return `<article class="card com-item ${r.answered ? "ans" : ""}" data-id="${r.id}">

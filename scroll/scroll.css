@@ -140,3 +140,20 @@
 .how-acts{border-left:3px solid var(--brand,#B45309);padding-left:12px}
 .how-q summary{font-weight:600;cursor:pointer;padding:4px 0}
 .how-q+.how-q{border-top:1px solid var(--line);padding-top:10px}
+.pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk-tile{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#1a1206;text-align:left}
+.pk-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-tile span{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;display:grid;gap:2px}
+.pk-tile b{font:600 15px/1.2 var(--serif)}.pk-tile small{opacity:.85;font-size:12px}
+.pk-sel{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px var(--sans,inherit);padding:0 12px}
+.pk-ch{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;color:var(--ink-2)}
+.pk-ch.ok{background:var(--good-soft);border-color:var(--good-line);color:var(--good)}
+.pk-hero{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#1a1206;width:100%;display:block}
+.pk-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-hero i{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#F59E0B;color:#1a1206;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.pk-hero i svg{width:30px;height:30px}
+.pk-hero span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:600;text-align:center}
+.pk-text{max-height:340px;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;gap:8px;font:400 calc(17px * var(--rs,1))/1.55 var(--read)}
+.pk-text p{margin:0}.pk-text sup{color:var(--brand,#B45309);font:700 11px var(--sans,inherit);margin-right:4px}
+.pk-more summary{font-weight:600;cursor:pointer}.pk-more[open] summary{margin-bottom:10px}
+.pk-q{gap:14px;font-size:17px}
