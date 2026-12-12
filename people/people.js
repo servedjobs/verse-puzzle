@@ -16,7 +16,7 @@ function pMono(id, cls=""){ const p = PP[id], a = pArt(p); const n = pName(id).r
 function peopleCardHTML(){
   return `<button class="scn-card pp-card" id="openPeople" aria-label="Open Bible People">
     <img src="scenes/last-supper.jpg" alt="" loading="lazy">
-    <span class="scn-card-txt"><span class="label">New · Bible People</span><b>Who’s who in the Bible</b><span class="sub">${Object.keys(PP).length} people in plain English · see how they’re connected</span></span>
+    <span class="scn-card-txt"><span class="label">Bible People</span><b>Who’s who in the Bible</b><span class="sub">${Object.keys(PP).length} people · family lines back to Adam</span></span>
     <span class="scn-play">${ic("user")}</span></button>
   <button class="pp-mapbtn" id="openPeopleMap">${MAPIC}<span><b>Who’s Who map</b><small>Tap anyone to see who they’re connected to</small></span></button>`; }
 const MAPIC = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>`;

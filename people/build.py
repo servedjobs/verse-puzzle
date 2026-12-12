@@ -1,6 +1,6 @@
 import json, sys, re, os
 sys.path.insert(0, os.path.dirname(__file__))
-import full_a, full_b, full_c, full_d, full_e, full_f  # noqa: registers categories in order
+import full_a, full_b, full_c, full_d, full_e, full_f, full_g  # noqa: registers categories in order
 from full_a import CATS
 from relations import EXTRA, REL
 import lineage
@@ -10,6 +10,10 @@ from long_nt import LONG as L3
 from long_ot import LONG as L4
 from long_full import LONG as L0
 LONG = {**L4, **L3, **L2, **L1, **L0}
+for k, v in full_g.LONG.items(): LONG.setdefault(k, v)
+for k in full_g.GONE: EXTRA.pop(k, None)
+_have = {(a, b) for a, r, b in REL} | {(b, a) for a, r, b in REL}
+REL = REL + [x for x in full_g.REL if (x[0], x[2]) not in _have]
 from long_twelve2 import CARDS as LC
 for k, v in LC.items(): LONG.setdefault(k, {})["cards"] = v
 for c in CATS:
@@ -28,11 +32,14 @@ css = open('people/people.css').read()
 js = (open('people/people.js').read().replace('__PCATS__', json.dumps(CATS, ensure_ascii=False))
       .replace('__PEXTRA__', json.dumps(EXTRA, ensure_ascii=False)).replace('__PREL__', json.dumps(REL))
       .replace('__PLIN__', json.dumps(dict(UP=lineage.UP, NAMES=lineage.NAMES, DOWN=lineage.DOWN, JNOTE=lineage.JNOTE), ensure_ascii=False)))
-s = re.sub(re.escape('/* people-css:start */') + '.*?' + re.escape('/* people-css:end */\n'), '', s, flags=re.S)
-s = re.sub(re.escape('/* people-js:start */') + '.*?' + re.escape('/* people-js:end */\n'), '', s, flags=re.S)
-i = s.index('</style>'); s = s[:i] + '/* people-css:start */\n' + css + '/* people-css:end */\n' + s[i:]
+def swap(s, tag, body, fallback):
+    A, B = f'/* {tag}:start */\n', f'/* {tag}:end */\n'
+    if A in s:
+        i = s.index(A) + len(A); j = s.index(B, i); return s[:i] + body + s[j:]
+    return fallback(s, A + body + B)
+s = swap(s, 'people-css', css, lambda s, blk: s.replace('</style>', blk + '</style>', 1))
 anchor = '/* ---------- DECK (today'
-s = s.replace(anchor, '/* people-js:start */\n' + js + '/* people-js:end */\n' + anchor, 1)
+s = swap(s, 'people-js', js, lambda s, blk: s.replace(anchor, blk + anchor, 1))
 if '${peopleCardHTML()}' not in s:
     s = s.replace('    ${scenesCardHTML()}\n', '    ${scenesCardHTML()}\n    ${peopleCardHTML()}\n', 1)
 if 'openPeople").onclick' not in s:
