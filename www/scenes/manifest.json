@@ -493,5 +493,255 @@
   "file": "Dore nwe jeruzalem grt.jpg",
   "w": 750,
   "h": 930
+ },
+ "abraham-call": {
+  "file": "011.Abraham Goes to the Land of Canaan.jpg",
+  "w": 900,
+  "h": 713
+ },
+ "isaac-altar": {
+  "file": "016.The Testing of Abraham's Faith.jpg",
+  "w": 900,
+  "h": 1135
+ },
+ "rebekah-well": {
+  "file": "018.Eliezer and Rebekah at the Well.jpg",
+  "w": 900,
+  "h": 1147
+ },
+ "isaac-blesses": {
+  "file": "020.Isaac Blesses Jacob.jpg",
+  "w": 900,
+  "h": 1152
+ },
+ "jacob-rachel": {
+  "file": "022.Jacob Tends Laban's Flocks and Meets Rachel.jpg",
+  "w": 900,
+  "h": 1134
+ },
+ "pharaoh-dream": {
+  "file": "027.Joseph Interprets Pharaoh's Dream.jpg",
+  "w": 900,
+  "h": 1124
+ },
+ "jacob-egypt": {
+  "file": "029.Jacob Goes to Egypt.jpg",
+  "w": 900,
+  "h": 1160
+ },
+ "water-rock": {
+  "file": "041.Moses Strikes the Rock at Horeb.jpg",
+  "w": 900,
+  "h": 1134
+ },
+ "moses-radiant": {
+  "file": "039.Moses Comes Down from Mount Sinai.jpg",
+  "w": 900,
+  "h": 1143
+ },
+ "spies": {
+  "file": "041B.The Spies Return from the Promised Land.jpg",
+  "w": 900,
+  "h": 1127
+ },
+ "rahab": {
+  "file": "047.Joshua Spares Rahab.jpg",
+  "w": 900,
+  "h": 1141
+ },
+ "deborah-jael": {
+  "file": "052.Jael Kills Sisera.jpg",
+  "w": 900,
+  "h": 1126
+ },
+ "gaza-gates": {
+  "file": "062.Samson Carries away the Gates of Gaza.jpg",
+  "w": 900,
+  "h": 720
+ },
+ "samuel-saul": {
+  "file": "070A.Samuel Blesses Saul.jpg",
+  "w": 900,
+  "h": 1120
+ },
+ "michal-window": {
+  "file": "073.David Escapes through a Window.jpg",
+  "w": 900,
+  "h": 1129
+ },
+ "witch-endor": {
+  "file": "075.Saul and the Witch of Endor.jpg",
+  "w": 900,
+  "h": 1140
+ },
+ "temple-cedars": {
+  "file": "085.Cedars Are Cut Down for the Jerusalem Temple.jpg",
+  "w": 900,
+  "h": 1127
+ },
+ "ezra-reads": {
+  "file": "109.Ezra Reads the Law to the People.jpg",
+  "w": 900,
+  "h": 1137
+ },
+ "mordecai": {
+  "file": "116.The Triumph of Mordecai.jpg",
+  "w": 900,
+  "h": 1134
+ },
+ "job-friends": {
+  "file": "119.Job Speaks with His Friends.jpg",
+  "w": 900,
+  "h": 1113
+ },
+ "dry-bones": {
+  "file": "127.Ezekiel’s Vision of the Valley of Dry Bones.jpg",
+  "w": 900,
+  "h": 1111
+ },
+ "susanna": {
+  "file": "134.The Justification of Susanna.jpg",
+  "w": 900,
+  "h": 1117
+ },
+ "maccabees-mother": {
+  "file": "150.The Courage of a Mother.jpg",
+  "w": 900,
+  "h": 1124
+ },
+ "cyrus": {
+  "file": "104.Cyrus Restores the Vessels of the Temple.jpg",
+  "w": 900,
+  "h": 1134
+ },
+ "tobias": {
+  "file": "110.Tobias and the Angel.jpg",
+  "w": 900,
+  "h": 1132
+ },
+ "magi": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94130756).jpg",
+  "w": 900,
+  "h": 1108
+ },
+ "flight-egypt": {
+  "file": "Dore - Flight into Egypt.jpg",
+  "w": 900,
+  "h": 900
+ },
+ "temptation": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94130939).jpg",
+  "w": 900,
+  "h": 1117
+ },
+ "nazareth-synagogue": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131383).jpg",
+  "w": 900,
+  "h": 1114
+ },
+ "boat-preaching": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131400).jpg",
+  "w": 900,
+  "h": 1119
+ },
+ "leper": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131058).jpg",
+  "w": 900,
+  "h": 930
+ },
+ "healing-sick": {
+  "file": "Jésus guérit les malades, par Gustave Doré.jpg",
+  "w": 398,
+  "h": 500
+ },
+ "good-samaritan": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131438).jpg",
+  "w": 900,
+  "h": 1153
+ },
+ "demoniac-boy": {
+  "file": "DoreJesusHealingtheLunatic.jpg",
+  "w": 559,
+  "h": 700
+ },
+ "lazarus": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131686).jpg",
+  "w": 900,
+  "h": 1116
+ },
+ "temple-cleansing": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131300).jpg",
+  "w": 900,
+  "h": 1115
+ },
+ "widows-mite": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131309).jpg",
+  "w": 900,
+  "h": 1115
+ },
+ "carrying-cross": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131589).jpg",
+  "w": 900,
+  "h": 1101
+ },
+ "descent-cross": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131788).jpg",
+  "w": 900,
+  "h": 1113
+ },
+ "empty-tomb": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131320).jpg",
+  "w": 900,
+  "h": 1102
+ },
+ "emmaus": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131624).jpg",
+  "w": 900,
+  "h": 1104
+ },
+ "pentecost": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131814).jpg",
+  "w": 900,
+  "h": 1100
+ },
+ "lame-man": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131865).jpg",
+  "w": 900,
+  "h": 1130
+ },
+ "damascus": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94131911).jpg",
+  "w": 900,
+  "h": 1110
+ },
+ "paul-ephesus": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94132012).jpg",
+  "w": 900,
+  "h": 1124
+ },
+ "paul-arrest": {
+  "file": "Paul Addresses the Crowd After His Arrest by Gustave Doré.jpg",
+  "w": 519,
+  "h": 647
+ },
+ "shipwreck": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94132116).jpg",
+  "w": 900,
+  "h": 1115
+ },
+ "pale-horse": {
+  "file": "Gustave Dore - Death on the Pale Horse.png",
+  "w": 900,
+  "h": 1123
+ },
+ "michael-dragon": {
+  "file": "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (94132167).jpg",
+  "w": 900,
+  "h": 1120
+ },
+ "last-judgment": {
+  "file": "LastJudgementDoré.jpg",
+  "w": 564,
+  "h": 706
  }
 }
