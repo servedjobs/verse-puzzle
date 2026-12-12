@@ -13,10 +13,12 @@ function exploreHTML(){ const s = storyToday(), g = (S.vs && S.vs.g) || 0, heard
       ${row("openSeven", typeof VS_SC === "function" ? VS_SC(g) : "creation-light", "Verse by verse", g > 0 ? "Pick up at " + esc(trV(g).ref) : "Read the whole Bible one verse at a time")}
       ${row("openPeople", "ruth-naomi", "Bible people", "Who’s who, and how they’re connected")}
       ${row("openPeopleMap", "jacob-dream", "Who’s who map", "Family lines back to Adam")}
+      ${row("openBibleMap", "jordan", "Bible map", "Where Jesus traveled and where every story happened")}
     </div>`; }
 function bindExplore(){ const s = storyToday(), heard = ((S.scn && S.scn.heard) || []).includes(s.id);
   const p = $("#exPlay"); if(p) p.onclick = () => { if(heard){ const q = scQueue(); S.scnDay.id = SCENES[q.length ? q[0] : 0].id; save(); } playStory(storyToday()); };
-  const a = $("#exAll"); if(a) a.onclick = openScenes; }
+  const a = $("#exAll"); if(a) a.onclick = openScenes;
+  const m = $("#openBibleMap"); if(m) m.onclick = () => openBibleMap(); }
 function storyTodayHTML(){ const s = storyToday(), heard = ((S.scn && S.scn.heard) || []).includes(s.id);
   return `<span class="label">Today’s Bible story</span>
     <button class="card ex-today" id="tdStory"><img src="scenes/${s.id}.jpg" alt=""><div class="txt"><b>${esc(s.title)}</b><span class="sub">${heard ? "You listened today · tap to hear it again" : "Listen · " + storyMins(s) + " min"}</span></div><span class="ex-dot"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>`; }

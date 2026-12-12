@@ -117,7 +117,7 @@ function openWatch(s){
     const sh = (i) => W_SHOTS[(i + (s.id.length * 3)) % W_SHOTS.length];
     const ov = document.createElement("div"); ov.className = "overlay scn-w";
     ov.innerHTML = `<div class="sw-art"><img src="scenes/${s.id}.jpg" alt=""></div><div class="sw-grain"></div><div class="sw-vig"></div>
-      <div class="sw-top"><button class="icon-btn" id="swX" aria-label="Close">${ic("x")}</button><span>${esc(s.title)}</span></div>
+      <div class="sw-top"><button class="icon-btn" id="swX" aria-label="Close">${ic("x")}</button><span>${esc(s.title)}</span>${swPlaceHTML(s)}</div>
       <div class="sw-bar"><i id="swBar"></i></div>${swPeopleHTML(n)}<div class="sw-cap" id="swCap"></div>
       <div class="scn-rail sw-rail"><button class="scn-act" id="swPause" aria-label="Pause">${SW_PAUSE}<span>Pause</span></button><button class="scn-act ${saved.has(scG(s)) ? "on" : ""}" id="swSave" aria-label="Save">${ic("heart")}<span>${saved.has(scG(s)) ? "Saved" : "Save"}</span></button><button class="scn-act" id="swShare" aria-label="Share">${ic("share")}<span>Share</span></button><button class="scn-act" id="swSkip" aria-label="Next story">${SW_NEXT}<span>Next</span></button></div>
       <button class="sw-play" id="swPlay" aria-label="Play"><b><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></b><p>Tap to play · sound on</p></button>`;
@@ -152,11 +152,14 @@ function openWatch(s){
     ov.querySelector("#swSave").onclick = ev => { ev.stopPropagation(); const g = scG(s); if(g == null) return; const on = toggleSave(g), b = ov.querySelector("#swSave"); b.classList.toggle("on", on); b.querySelector("span").textContent = on ? "Saved" : "Save"; };
     ov.querySelector("#swShare").onclick = ev => { ev.stopPropagation(); const g = scG(s); if(g != null) shareVerse(g); };
     ov.querySelector("#swSkip").onclick = ev => { ev.stopPropagation(); watchStep(s, 1); };
+    const pl = ov.querySelector("#swPlace"); if(pl) pl.onclick = ev => { ev.stopPropagation(); a.pause(); cancelAnimationFrame(raf); openBibleMap(MAPD.at[s.id], true); };
     ov.querySelectorAll("[data-swp]").forEach(b => b.onclick = ev => { ev.stopPropagation(); a.pause(); cancelAnimationFrame(raf); openPerson(b.dataset.swp); const po = document.getElementById("person"); if(po) po.style.zIndex = 70; });
   }); }
 const SW_PAUSE = `<svg class="ico" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>`;
 const SW_PLAY = `<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
 const SW_NEXT = `<svg class="ico" viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5z" fill="currentColor"/><rect x="16" y="5.5" width="2.6" height="13" rx="1" fill="currentColor"/></svg>`;
+function swPlaceHTML(s){ const p = typeof MAPD !== "undefined" && MAPD.places[MAPD.at[s.id]]; if(!p) return "";
+  return `<button class="sw-place" id="swPlace" aria-label="See where it happened on the map"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>${esc(p[0].replace(/ \(.*\)/, ""))}</button>`; }
 function swPeopleHTML(n){ const c = {}, first = {}; (n.lines || []).join(" ").replace(P_RE, (m, nm, off) => { const id = P_ALIAS[nm]; if(PP[id]){ c[id] = (c[id] || 0) + 1; if(!(id in first)) first[id] = off; } return m; });
   const top = Object.keys(c).sort((x, y) => c[y] - c[x] || first[x] - first[y]).slice(0, 3); if(!top.length) return "";
   return `<div class="sw-ppl"><span>In this story</span>${top.map(id => `<button class="sw-pp" data-swp="${id}">${pMono(id)}<b>${esc(pName(id))}</b></button>`).join("")}</div>`; }

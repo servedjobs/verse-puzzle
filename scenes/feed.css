@@ -100,3 +100,6 @@
 .scn-prog::before{content:""; position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom,0px) + 0px); height:4px; background:rgba(255,255,255,.28); transition:height .15s}
 .scn-prog > i{position:absolute; left:0; bottom:calc(env(safe-area-inset-bottom,0px) + 0px); height:4px; width:0; background:#fff; transition:height .15s}
 .scn-prog.on::before,.scn-prog.on > i{height:8px}
+.sw-top>span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sw-place{margin-left:auto; flex:none; display:flex; align-items:center; gap:5px; max-width:45%; padding:6px 11px 6px 8px; border-radius:99px; border:0; background:rgba(0,0,0,.45); color:#fff; font:600 12.5px var(--ui,system-ui); letter-spacing:0; text-transform:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sw-place svg{width:15px; height:15px; flex:none; color:#FBBF24}

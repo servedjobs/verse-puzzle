@@ -1,3 +1,4 @@
+import sys
 import json, sys, re, glob, importlib.util
 BOOKS = None
 def study_data():
@@ -18,13 +19,20 @@ def pick_q():
     miss = [i for i in ids if i not in Q or len(Q[i]) != 3 or len(Q[i][1]) != 3 or len(Q[i][2]) != 3]; extra = []; Q = {k: v for k, v in Q.items() if k in ids}
     assert not miss and not extra, (miss, extra)
     return {k: {'t': v[0], 'me': v[1], 'us': v[2]} for k, v in Q.items()}
+def map_data():
+    sys.path.insert(0, 'scenes'); import places, scenes as sc
+    at = dict(places.OLD); at.update(sc.PLACE)
+    for k, v in at.items(): assert v in places.PL, (k, v)
+    V = json.load(open('scenes/map_views.json'))
+    return {'places': {k: list(v) for k, v in places.PL.items()}, 'at': at, 'stops': {k: list(v) for k, v in places.STOPS.items()},
+            'jesus': places.JESUS, 'paul': places.PAUL, 'water': places.WATER, 'views': V}
 p = 'www/index.html'; s = open(p, encoding='utf-8').read()
 # merged chapter notes
 N = {}
 for f in sorted(glob.glob('scroll/notes/n*.py')):
     spec = importlib.util.spec_from_file_location('m', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     for b, arr in m.N.items(): N[b] = arr
-js = (open('scroll/scroll.js').read() + '\n' + open('scroll/community.js').read() + '\nconst STUDY = ' + json.dumps(study_data(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/study.js').read() + '\n' + open('scroll/together.js').read() + '\n' + open('scroll/howto.js').read() + '\nconst PICK_Q = ' + json.dumps(pick_q(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/pick.js').read() + '\n' + open('scroll/explore.js').read()).replace('__CHN__', json.dumps(N, ensure_ascii=False))
+js = (open('scroll/scroll.js').read() + '\n' + open('scroll/community.js').read() + '\nconst STUDY = ' + json.dumps(study_data(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/study.js').read() + '\n' + open('scroll/together.js').read() + '\n' + open('scroll/howto.js').read() + '\nconst PICK_Q = ' + json.dumps(pick_q(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/pick.js').read() + '\n' + open('scroll/explore.js').read() + '\nconst MAPD = ' + json.dumps(map_data(), ensure_ascii=False, separators=(',', ':')) + ';\n' + open('scroll/map.js').read()).replace('__CHN__', json.dumps(N, ensure_ascii=False))
 css = open('scroll/scroll.css').read()
 s = re.sub(re.escape('/* scroll-css:start */') + '.*?' + re.escape('/* scroll-css:end */\n'), '', s, flags=re.S)
 s = re.sub(re.escape('/* scroll-js:start */') + '.*?' + re.escape('/* scroll-js:end */\n'), '', s, flags=re.S)
