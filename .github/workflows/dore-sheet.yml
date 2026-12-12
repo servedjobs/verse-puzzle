@@ -1,0 +1,40 @@
+name: Dore contact sheet
+on:
+  push:
+    branches: [prayerchair]
+    paths: [".github/workflows/dore-sheet.yml"]
+permissions:
+  contents: write
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, io, time
+          from PIL import Image, ImageDraw
+          UA={"User-Agent":"PrayerChairSceneFetcher/1.0 (https://prayerchair.app)"}
+          L=[l.split(" :: ",1)[1] for l in open("scenes/dore_list.txt").read().split("\n") if l.startswith('Category:Illustrations from "Nowy Testament')]
+          ims=[]
+          for i,n in enumerate(L):
+              try:
+                  q={"action":"query","titles":"File:"+n,"prop":"imageinfo","iiprop":"url","iiurlwidth":"260","format":"json"}
+                  j=json.loads(urllib.request.urlopen(urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(q),headers=UA)).read())
+                  u=next(iter(j["query"]["pages"].values()))["imageinfo"][0]["thumburl"]
+                  im=Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u,headers=UA)).read())).convert("L"); im.thumbnail((260,340))
+                  ims.append((i,im))
+              except Exception as e: print("ERR",i,e)
+              time.sleep(0.3)
+          cols=8; W=270; H=360; rows=(len(L)+cols-1)//cols
+          for part in range(0, rows, 5):
+              sheet=Image.new("L",(cols*W, min(5,rows-part)*H),255); d=ImageDraw.Draw(sheet)
+              for i,im in ims:
+                  r=i//cols
+                  if not (part<=r<part+5): continue
+                  x=(i%cols)*W; y=(r-part)*H; sheet.paste(im,(x,y+18)); d.text((x+4,y+2),str(i),fill=0)
+              sheet.save(f"scenes/sheet_nt_{part//5}.jpg",quality=70)
+          PY
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add scenes/sheet_nt_*.jpg && git commit -m "Contact sheets [skip ci]" && git push
