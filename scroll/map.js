@@ -24,21 +24,52 @@ function mpDraw(){
   ov.innerHTML = `<div class="deck-top"><button class="icon-btn" id="mpClose" aria-label="Close">${ic("x")}</button><div class="grow"><span class="t">Bible map</span></div></div>
     <div class="mp-seg"><div class="segctl"><button class="${mp.v === "land" ? "on" : ""}" data-v="land">Land of Jesus</button><button class="${mp.v === "world" ? "on" : ""}" data-v="world">Bible world</button></div></div>
     <div class="mp-key"><span><i class="ot"></i>Old Testament</span><span><i class="je"></i>Jesus</span><span><i class="ch"></i>Early church</span>
-      <button class="mp-rt ${mp.routes ? "on" : ""}" id="mpRt"><i></i>${mp.v === "land" ? "Jesus’ travels" : "Paul’s journeys"}</button></div>
+      <button class="mp-rt mp-bd ${S.mpB ? "on" : ""}" id="mpBd"><i></i>Today’s borders</button><button class="mp-rt ${mp.routes ? "on" : ""}" id="mpRt"><i></i>${mp.v === "land" ? "Jesus’ travels" : "Paul’s journeys"}</button></div>
     <div class="mp-wrap" id="mpWrap"><div class="mp-scroll" id="mpScroll"><div class="mp-svgbox" id="mpBox"></div></div>
       <div class="mp-zoom"><button id="mpIn" aria-label="Zoom in">+</button><button id="mpOut" aria-label="Zoom out">−</button></div>
-      <p class="mp-hint">${mp.v === "land" ? "Tap a pin to see the stories that happened there" : "Tap “Land of Israel” to zoom in"}</p></div>
+      <p class="mp-hint">${mp.v === "land" ? "Pinch to zoom. Tap a pin to see its stories." : "Pinch to zoom. Tap “Land of Israel” to go closer."}</p></div>
     <div class="mp-sheet" id="mpSheet" hidden></div>`;
   $("#mpClose").onclick = closeBibleMap;
   ov.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { mp.v = S.mpV = b.dataset.v; save(); mp.z = 1; mp.sel = null; mpDraw(); });
   $("#mpRt").onclick = () => { mp.routes = !mp.routes; mpDraw(); };
+  $("#mpBd").onclick = () => { S.mpB = !S.mpB; save(); $("#mpBd").classList.toggle("on", !!S.mpB); mpRender(); };
   $("#mpIn").onclick = () => mpZoom(mp.z * 1.6); $("#mpOut").onclick = () => mpZoom(mp.z / 1.6);
+  mpGestures($("#mpScroll"));
   mpRender(by, nLand);
   if(mp.v === "world" && mp.z === 1){ const sc = $("#mpScroll"), V2 = mpV("world"); const z = Math.min(2.4, Math.max(1, sc.clientHeight / (sc.clientWidth * V2.H / V2.W) * .92)); if(z > 1.05) mpZoomTo(33.5, 34, z); }
 }
-function mpZoom(z, cx, cy){ const sc = $("#mpScroll"); if(!sc) return; z = Math.max(1, Math.min(6, z));
-  const r = z / mp.z, mx = cx == null ? sc.scrollLeft + sc.clientWidth / 2 : cx, my = cy == null ? sc.scrollTop + sc.clientHeight / 2 : cy;
-  mp.z = z; mpRender(); sc.scrollLeft = mx * r - sc.clientWidth / 2; sc.scrollTop = my * r - sc.clientHeight / 2; }
+function mpZoom(z, cx, cy){ const sc = $("#mpScroll"); if(!sc) return;
+  const vx = cx == null ? sc.clientWidth / 2 : cx - sc.scrollLeft, vy = cy == null ? sc.clientHeight / 2 : cy - sc.scrollTop;
+  mpZoomAt(z, sc.scrollLeft + vx, sc.scrollTop + vy, vx, vy); }
+// keep map point (cx, cy) (in current zoomed px) under screen point (vx, vy) of the scroller
+function mpZoomAt(z, cx, cy, vx, vy){ const sc = $("#mpScroll"); if(!sc) return; z = Math.max(1, Math.min(6, z));
+  const r = z / mp.z; mp.z = z; mpRender(); sc.scrollLeft = cx * r - vx; sc.scrollTop = cy * r - vy; }
+// two-finger pinch (live preview with a CSS scale, then redraw sharp), ctrl/trackpad wheel, and double-tap to zoom
+function mpGestures(sc){
+  let p = null, tap = 0, tx = 0, ty = 0;
+  const T = e => [...e.touches].map(t => [t.clientX, t.clientY]);
+  const dist = t => Math.hypot(t[0][0] - t[1][0], t[0][1] - t[1][1]);
+  sc.addEventListener("touchstart", e => {
+    if(e.touches.length !== 2) return; e.preventDefault();
+    const t = T(e), r = sc.getBoundingClientRect(), vx = (t[0][0] + t[1][0]) / 2 - r.left, vy = (t[0][1] + t[1][1]) / 2 - r.top;
+    p = {d: dist(t), vx, vy, cx: sc.scrollLeft + vx, cy: sc.scrollTop + vy, k: 1};
+    const b = $("#mpBox"); b.style.transformOrigin = p.cx + "px " + p.cy + "px"; b.style.willChange = "transform"; }, {passive: false});
+  sc.addEventListener("touchmove", e => {
+    if(!p || e.touches.length !== 2) return; e.preventDefault();
+    p.k = Math.max(1 / mp.z, Math.min(6 / mp.z, dist(T(e)) / p.d)); $("#mpBox").style.transform = "scale(" + p.k + ")"; }, {passive: false});
+  const end = e => {
+    if(p){ if(e.touches.length) return; const q = p, b = $("#mpBox"); p = null; b.style.transform = ""; b.style.willChange = "";
+      if(Math.abs(q.k - 1) > .02) mpZoomAt(mp.z * q.k, q.cx, q.cy, q.vx, q.vy); tap = 0; return; }
+    // double-tap on the map (not on a pin) zooms in there
+    if(e.changedTouches.length !== 1 || e.target.closest(".mp-pin")) return;
+    const c = e.changedTouches[0], now = Date.now();
+    if(now - tap < 320 && Math.hypot(c.clientX - tx, c.clientY - ty) < 30){ tap = 0; e.preventDefault(); const r = sc.getBoundingClientRect(); mpZoom(mp.z * 2, sc.scrollLeft + c.clientX - r.left, sc.scrollTop + c.clientY - r.top); }
+    else { tap = now; tx = c.clientX; ty = c.clientY; } };
+  sc.addEventListener("touchend", end); sc.addEventListener("touchcancel", end);
+  sc.addEventListener("wheel", e => { if(!e.ctrlKey) return; e.preventDefault(); const r = sc.getBoundingClientRect();
+    mpZoom(mp.z * Math.exp(-e.deltaY / 120), sc.scrollLeft + e.clientX - r.left, sc.scrollTop + e.clientY - r.top); }, {passive: false});
+  sc.addEventListener("dblclick", e => { if(e.target.closest(".mp-pin")) return; const r = sc.getBoundingClientRect(); mpZoom(mp.z * 2, sc.scrollLeft + e.clientX - r.left, sc.scrollTop + e.clientY - r.top); });
+}
 function mpZoomTo(la, lo, z){ const sc = $("#mpScroll"); if(!sc) return; const V = mpV(mp.v); mp.z = z; mpRender();
   const B = mpBox(V), [x, y] = mpXY(V, la, lo), k = sc.clientWidth * mp.z / B[2]; sc.scrollLeft = (x - B[0]) * k - sc.clientWidth / 2; sc.scrollTop = (y - B[1]) * k - sc.clientHeight / 5; }
 function mpRender(by, nLand){
@@ -74,7 +105,7 @@ function mpRender(by, nLand){
     const stops = mp.v === "world" ? MAPD.paul.filter(id => MAPD.stops[id]).map(id => { const p = MAPD.stops[id], [x, y] = P(p[1], p[2]); return `<g class="mp-stop" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="${3.5 * u}"/><text y="${-7 * u}" style="font-size:${10.5 * u};stroke-width:${3 * u}">${p[0]}</text></g>`; }).join("") : "";
     route = `<path class="mp-route ${mp.v}" d="${d}" style="stroke-width:${2.6 * u};stroke-dasharray:${7 * u} ${6 * u}"/>${stops}`; }
   box.innerHTML = `<svg viewBox="${B.map(n => n.toFixed(1)).join(" ")}" class="mp-svg" role="img" aria-label="Map of Bible places">
-    <rect width="${V.W}" height="${V.H}" class="mp-sea"/><path d="${V.land}" class="mp-land" style="stroke-width:${1.2 * u}"/>${water}${route}${groups.map(pin).join("")}</svg>`;
+    <rect width="${V.W}" height="${V.H}" class="mp-sea"/><path d="${V.land}" class="mp-land" style="stroke-width:${1.2 * u}"/>${water}${S.mpB ? mpBorders(V, B, u) : ""}${route}${groups.map(pin).join("")}</svg>`;
   box.querySelectorAll(".mp-pin").forEach(g => g.onclick = () => { const ids = g.dataset.ids.split(",");
     if(ids[0] === "@land"){ mp.v = S.mpV = "land"; save(); mp.z = 1; mpDraw(); return; }
     if(ids.length > 1 && mp.z < 5){ const sc = $("#mpScroll"), r = sc.getBoundingClientRect(), e = g.getBoundingClientRect(); mpZoom(mp.z * 2, sc.scrollLeft + e.left + e.width / 2 - r.left, sc.scrollTop + e.top + e.height / 2 - r.top); return; }
@@ -91,4 +122,11 @@ function mpOpenSheet(ids){
   $("#mpShX").onclick = () => { sh.hidden = true; mp.sel = null; mpRender(); };
   sh.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = SCENES.find(x => x.id === b.dataset.s); if(!s) return;
     if(mp.ov.style.zIndex === "70"){ closeBibleMap(); closeWatch(); } playStory(s); });
+}
+
+// today's borders and country names, drawn under the pins when switched on
+function mpBorders(V, B, u){
+  const lb = (MAPD.nations[V.name] || []).map(([n, la, lo]) => { const [x, y] = mpXY(V, la, lo);
+    return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${(V.name === "land" ? 13 : 11.5) * u};stroke-width:${3 * u}">${esc(n)}</text>`; }).join("");
+  return `<g class="mp-nat"><path d="${V.borders}" style="stroke-width:${1.4 * u};stroke-dasharray:${5 * u} ${3 * u}"/>${lb}</g>`;
 }

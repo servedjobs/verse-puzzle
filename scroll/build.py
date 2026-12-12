@@ -25,7 +25,7 @@ def map_data():
     for k, v in at.items(): assert v in places.PL, (k, v)
     V = json.load(open('scenes/map_views.json'))
     return {'places': {k: list(v) for k, v in places.PL.items()}, 'at': at, 'stops': {k: list(v) for k, v in places.STOPS.items()},
-            'jesus': places.JESUS, 'paul': places.PAUL, 'water': places.WATER, 'views': V}
+            'nations': places.NATIONS, 'jesus': places.JESUS, 'paul': places.PAUL, 'water': places.WATER, 'views': V}
 p = 'www/index.html'; s = open(p, encoding='utf-8').read()
 # merged chapter notes
 N = {}
