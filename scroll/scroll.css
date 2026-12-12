@@ -184,7 +184,7 @@ i.ot{background:var(--mp-ot)} i.je{background:var(--mp-je)} i.ch{background:var(
 .mp-rt i{width:18px; height:0; border-top:2.5px dashed currentColor}
 .mp-rt.on{color:var(--mp-je); border-color:var(--mp-je)}
 .mp-wrap{position:relative; flex:1; min-height:0}
-.mp-scroll{position:absolute; inset:0; overflow:auto; touch-action:pan-x pan-y; background:var(--mp-sea); -webkit-overflow-scrolling:touch}
+.mp-scroll{position:absolute; inset:0; overflow:auto; touch-action:none; cursor:grab; background:var(--mp-sea); -webkit-overflow-scrolling:touch}
 .mp-svgbox{min-width:100%; min-height:100%; display:flex; align-items:center}
 .mp-svg{display:block; width:100%; height:auto}
 .mp-sea{fill:var(--mp-sea)} .mp-land{fill:var(--mp-land); stroke:var(--mp-coast)}
@@ -224,3 +224,4 @@ i.ot{background:var(--mp-ot)} i.je{background:var(--mp-je)} i.ch{background:var(
 .mp-nat text{fill:#6D28D9; font-weight:700; font-style:italic; text-anchor:middle; letter-spacing:.04em; text-transform:uppercase; paint-order:stroke; stroke:var(--mp-land); stroke-linejoin:round; font-family:var(--ui,system-ui); opacity:.9}
 :root[data-theme="dark"] .mp-nat text{fill:#C4B5FD} :root[data-theme="dark"] .mp-nat path{stroke:#A78BFA}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .mp-nat text{fill:#C4B5FD} :root:not([data-theme="light"]) .mp-nat path{stroke:#A78BFA} }
+.mp-scroll.drag{cursor:grabbing}

@@ -47,6 +47,21 @@ function mpZoomAt(z, cx, cy, vx, vy){ const sc = $("#mpScroll"); if(!sc) return;
 // two-finger pinch (live preview with a CSS scale, then redraw sharp), ctrl/trackpad wheel, and double-tap to zoom
 function mpGestures(sc){
   let p = null, tap = 0, tx = 0, ty = 0;
+  // one-finger (or mouse) drag pans the map in every direction, with a little glide after letting go
+  let d = null, raf = 0, wasMoved = false;
+  const glide = (vx, vy) => { cancelAnimationFrame(raf); const step = () => { vx *= .92; vy *= .92; if(Math.hypot(vx, vy) < .4) return; sc.scrollLeft -= vx; sc.scrollTop -= vy; raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+  const dStart = (x, y) => { cancelAnimationFrame(raf); d = {x, y, sl: sc.scrollLeft, st: sc.scrollTop, lx: x, ly: y, vx: 0, vy: 0, t: performance.now(), moved: false}; };
+  const dMove = (x, y) => { if(!d) return false; if(!d.moved && Math.hypot(x - d.x, y - d.y) < 6) return false; d.moved = true;
+    const now = performance.now(), dt = Math.max(1, now - d.t); d.vx = (x - d.lx) / dt * 16; d.vy = (y - d.ly) / dt * 16; d.lx = x; d.ly = y; d.t = now;
+    sc.scrollLeft = d.sl - (x - d.x); sc.scrollTop = d.st - (y - d.y); return true; };
+  const dEnd = () => { if(d && d.moved && performance.now() - d.t < 80) glide(d.vx, d.vy); const m = !!(d && d.moved); d = null; wasMoved = m; return m; };
+  sc.addEventListener("touchstart", e => { if(e.touches.length === 1) dStart(e.touches[0].clientX, e.touches[0].clientY); else d = null; }, {passive: true});
+  sc.addEventListener("touchmove", e => { if(e.touches.length === 1 && dMove(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault(); }, {passive: false});
+  sc.addEventListener("touchend", e => { if(!e.touches.length && dEnd()){ tap = 0; } });
+  sc.addEventListener("mousedown", e => { if(e.button) return; dStart(e.clientX, e.clientY);
+    const mv = ev => { if(dMove(ev.clientX, ev.clientY)) sc.classList.add("drag"); }, up = () => { sc.classList.remove("drag"); const m = dEnd(); removeEventListener("mousemove", mv); removeEventListener("mouseup", up);
+      if(m) sc.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); }, {capture: true, once: true}); };
+    addEventListener("mousemove", mv); addEventListener("mouseup", up); });
   const T = e => [...e.touches].map(t => [t.clientX, t.clientY]);
   const dist = t => Math.hypot(t[0][0] - t[1][0], t[0][1] - t[1][1]);
   sc.addEventListener("touchstart", e => {
@@ -61,6 +76,7 @@ function mpGestures(sc){
     if(p){ if(e.touches.length) return; const q = p, b = $("#mpBox"); p = null; b.style.transform = ""; b.style.willChange = "";
       if(Math.abs(q.k - 1) > .02) mpZoomAt(mp.z * q.k, q.cx, q.cy, q.vx, q.vy); tap = 0; return; }
     // double-tap on the map (not on a pin) zooms in there
+    if(wasMoved){ wasMoved = false; tap = 0; return; }
     if(e.changedTouches.length !== 1 || e.target.closest(".mp-pin")) return;
     const c = e.changedTouches[0], now = Date.now();
     if(now - tap < 320 && Math.hypot(c.clientX - tx, c.clientY - ty) < 30){ tap = 0; e.preventDefault(); const r = sc.getBoundingClientRect(); mpZoom(mp.z * 2, sc.scrollLeft + c.clientX - r.left, sc.scrollTop + c.clientY - r.top); }
