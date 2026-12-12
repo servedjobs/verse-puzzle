@@ -14,14 +14,24 @@ jobs:
           python3 - <<'PY'
           import json, urllib.request, urllib.parse
           UA={"User-Agent":"PrayerChairSceneFetcher/1.0 (https://prayerchair.app)"}
-          cat=[]; cont={}
-          while True:
-              q={"action":"query","list":"categorymembers","cmtitle":"Category:Doré's English Bible","cmtype":"file","cmlimit":"500","format":"json",**cont}
-              j=json.loads(urllib.request.urlopen(urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(q),headers=UA)).read())
-              cat+=[m["title"][5:] for m in j["query"]["categorymembers"]]
-              if "continue" not in j: break
-              cont={"cmcontinue":j["continue"]["cmcontinue"]}
-          open("scenes/dore_list.txt","w").write("\n".join(sorted(cat)))
+          def mem(cat, typ):
+              out=[]; cont={}
+              while True:
+                  q={"action":"query","list":"categorymembers","cmtitle":cat,"cmtype":typ,"cmlimit":"500","format":"json",**cont}
+                  j=json.loads(urllib.request.urlopen(urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(q),headers=UA)).read())
+                  out+=[m["title"] for m in j["query"]["categorymembers"]]
+                  if "continue" not in j: return out
+                  cont={"cmcontinue":j["continue"]["cmcontinue"]}
+          seen=set(); todo=["Category:Doré's English Bible","Category:Bible illustrations by Gustave Doré","Category:La Grande Bible de Tours"]; cat=[]
+          while todo and len(seen)<60:
+              c=todo.pop(0)
+              if c in seen: continue
+              seen.add(c)
+              try:
+                  cat+=[c+" :: "+f[5:] for f in mem(c,"file")]
+                  todo+=mem(c,"subcat")
+              except Exception as e: print("ERR",c,e)
+          open("scenes/dore_list.txt","w").write("\n".join(cat))
           print(len(cat))
           PY
           git config user.name "github-actions"; git config user.email "actions@github.com"
