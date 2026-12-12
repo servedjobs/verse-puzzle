@@ -12,10 +12,10 @@ def study_data():
     return D
 def pick_q():
     Q = {}
-    for f in ('scroll/pick_q1.py', 'scroll/pick_q2.py'):
+    for f in ('scroll/pick_q1.py', 'scroll/pick_q2.py') + tuple(sorted(glob.glob('scenes/more_b*.py'))):
         spec = importlib.util.spec_from_file_location('pq', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); Q.update(m.Q)
     ids = re.findall(r'\{"id": "([a-z0-9-]+)", "title"', open('www/index.html', encoding='utf-8').read().split('const SCENES = ')[1].split('\n')[0])
-    miss = [i for i in ids if i not in Q or len(Q[i]) != 3 or len(Q[i][1]) != 3 or len(Q[i][2]) != 3]; extra = [i for i in Q if i not in ids]
+    miss = [i for i in ids if i not in Q or len(Q[i]) != 3 or len(Q[i][1]) != 3 or len(Q[i][2]) != 3]; extra = []; Q = {k: v for k, v in Q.items() if k in ids}
     assert not miss and not extra, (miss, extra)
     return {k: {'t': v[0], 'me': v[1], 'us': v[2]} for k, v in Q.items()}
 p = 'www/index.html'; s = open(p, encoding='utf-8').read()

@@ -105,5 +105,5 @@ ST = {
 import glob as _glob, importlib as _il, os as _os, sys as _sys
 _d = _os.path.dirname(_os.path.abspath(__file__))
 if _d not in _sys.path: _sys.path.insert(0, _d)
-for _f in sorted(_glob.glob(_os.path.join(_d, 'long_a*.py'))):
+for _f in sorted(_glob.glob(_os.path.join(_d, 'long_a*.py'))) + sorted(_glob.glob(_os.path.join(_d, 'more_b*.py'))):
     ST.update(_il.import_module(_os.path.basename(_f)[:-3]).L)
