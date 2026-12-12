@@ -2,7 +2,7 @@
 # img "nt:ID" = a page of "Nowy Testament Pana naszego Jezusa Chrystusa 1892 (ID).jpg", cropped to the engraving.
 NEW = [
  ("magi", "nt:94130756", "The Wise Men Follow the Star", ("Matthew",2,9,11), "Strangers from far away came looking for a king, and found a child.", "bethlehem"),
- ("flight-egypt", "Dore - Flight into Egypt.jpg", "The Flight into Egypt", ("Matthew",2,13,15), "The Savior of the world became a refugee.", "egypt"),
+ ("flight-egypt", "crop:Dore - Flight into Egypt.jpg", "The Flight into Egypt", ("Matthew",2,13,15), "The Savior of the world became a refugee.", "egypt"),
  ("temptation", "nt:94130939", "Jesus Tempted in the Desert", ("Matthew",4,1,4), "Forty days hungry, and three lies he refused.", "judean-desert"),
  ("nazareth-synagogue", "nt:94131383", "Jesus in the Synagogue at Nazareth", ("Luke",4,16,21), "“Today this scripture is fulfilled in your hearing.”", "nazareth"),
  ("boat-preaching", "nt:94131400", "Jesus Teaches from a Boat", ("Luke",5,1,3), "The crowd pressed in, so he pushed out a little from shore.", "capernaum"),

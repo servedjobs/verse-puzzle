@@ -46,8 +46,9 @@ def crop(im):
     if box[2] - box[0] < W * .4 or box[3] - box[1] < H * .35: print("  crop looks wrong, keeping page"); return im
     return im.crop(box)
 for sid, img, *_ in todo:
-    name = img; nt = img.startswith("nt:")
-    if nt: name = f"Nowy Testament Pana naszego Jezusa Chrystusa 1892 ({img[3:]}).jpg"
+    name = img; nt = img.startswith(("nt:", "crop:"))
+    if img.startswith("crop:"): name = img[5:]
+    elif nt: name = f"Nowy Testament Pana naszego Jezusa Chrystusa 1892 ({img[3:]}).jpg"
     elif img.startswith("pfx:"):
         m = [c for c in cat if c.startswith(img[4:])]
         if not m: print("NO MATCH", sid, img); continue
