@@ -544,7 +544,7 @@ input{font:inherit; color:inherit}
 .ib-games b{color:#FBBF24; font-size:15px}
 .ib-games span{font-size:13px; line-height:1.35; color:#CBD5E1}
 .ib-list span{display:flex; gap:10px; align-items:center; font-size:15px}
-.tabbar{flex:none; display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); background:var(--surface);
+.tabbar{flex:none; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); background:var(--surface);
   padding:0 max(0px, env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px, env(safe-area-inset-left,0px))}
 .tab.dot{position:relative}.tab.dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#DC2626;box-shadow:0 0 0 2px var(--card,#fff)}
 .tab{border:0; background:none; height:var(--tab-h); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:var(--ink-4); font-size:11px; font-weight:600; padding:0; min-width:0}
@@ -801,7 +801,6 @@ html,body,button{touch-action:manipulation}
       <button class="tab" data-tab="bible"><svg class="ico" viewBox="0 0 24 24"><use href="#i-book"/></svg>Bible</button>
       <button class="tab" data-tab="pray"><svg class="ico" viewBox="0 0 24 24"><use href="#i-hands"/></svg>Pray</button>
       <button class="tab" data-tab="tog"><svg class="ico" viewBox="0 0 24 24"><use href="#i-people"/></svg>Together</button>
-      <button class="tab" data-tab="play"><svg class="ico" viewBox="0 0 24 24"><use href="#i-puzzle"/></svg>Games</button>
     </nav>
   </div>
 </div>
@@ -1412,7 +1411,7 @@ view.addEventListener("scroll", () => topbar.classList.toggle("scrolled", view.s
 
 function render(){
   view.onscroll = null;
-  const hiTab = tab === "saved" ? "bible" : tab;
+  const hiTab = tab === "saved" ? "bible" : tab === "play" ? "tog" : tab;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === hiTab));
   const playing = tab === "play";
   view.hidden = playing; playhost.hidden = !playing;
@@ -1495,11 +1494,6 @@ function renderToday(){
       <a href="https://www.instagram.com/prayerchairapp/" target="_blank" rel="noopener" aria-label="PrayerChair on Instagram"><svg viewBox="0 0 24 24" width="22" height="22"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#igg)"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="#fff"/></svg></a>
     </div>
 
-    <section class="card" style="display:flex; gap:14px; align-items:center">
-      <div class="logo-tile" style="width:44px; height:44px; border-radius:12px">${ic("puzzle")}</div>
-      <div style="flex:1; min-width:0"><h3>Word games</h3><p class="muted small" style="margin:2px 0 0">A daily crossword and verse puzzles from Scripture.</p></div>
-      <button class="btn dark sm" id="goPlay">Play</button>
-    </section>
   </div>`;
   $("#shuffle").onclick = () => { let n; do{ n = REFL[Math.floor(Math.random()*REFL.length)]; }while(n === vd.i && REFL.length > 1); votdPick = {i:n}; moreOpen = false; renderToday(); };
   if($("#saintCard")){ $("#saintCard").onclick = () => { const g = refGi(saint.ref); if(g != null) openChapter(ALL[g].book, ALL[g].ch, g); }; }
@@ -1513,7 +1507,6 @@ function renderToday(){
   }
   if($("#chgStatus")) $("#chgStatus").onclick = () => { S.status = null; save(); renderToday(); };
   view.querySelectorAll("#statusChips .chip").forEach(c => c.onclick = () => { S.status = c.dataset.s; save(); renderToday(); });
-  $("#goPlay").onclick = () => { tab = "play"; S.pane = "vp"; render(); };
   const day = new Date().toLocaleDateString(undefined,{weekday:"long", month:"long", day:"numeric"});
   const prTxt = () => `🙏 ${r.prayer.title}\n\n${personalPrayer(r.prayer.text, new Date()).join("\n\n")}`;
   const stepTxt = () => S.status ? `✅ One step for today\n${r[S.status]}` : "";
@@ -2317,7 +2310,7 @@ function stBind(){
 }
 
 /* ---- Together tab: everything you do with other people ---- */
-function togBadge(){ const t = document.querySelector('.tab[data-tab="tog"]'); if(t) t.classList.toggle("dot", (COM.unread || 0) > 0); }
+function togBadge(){ const t = document.querySelector('.tab[data-tab="tog"]'); if(t) t.classList.toggle("dot", (COM.unread || 0) > 0 || (typeof mpMyTurn === "function" && mpMyTurn().length > 0)); }
 function togPlay(kind){ tab = "play"; TV.kind = kind; S.pane = "tv"; save(); render(); }
 function togTurns(kind){ const me = S.mp && S.mp.id; if(!me) return 0;
   return TV.games.filter(g => g.kind === kind && g.status === "active" && g.turn === me).length + TV.groups.filter(g => grpKind(g.kind) === kind && g.status === "active" && !grpPlayed(g, me)).length; }
@@ -2335,10 +2328,12 @@ function renderTogether(keep){
     ${comCardHTML()}
     <span class="label">Play together</span>
     <div class="list card" style="padding:0">${row("trivia", "Play a friend or a group of 3 to 8")}${row("wordhunt", "Same letter board for everyone")}</div>
+    <button class="li card" id="togGames" style="padding:14px 16px"><div class="txt"><b>More Bible games</b><span class="sub">Daily cryptogram, crossword and verse puzzles</span></div>${ic("chev", "chev")}</button>
     <button class="btn quiet block" id="togInvite">${ic("share", "sm")} Invite a friend to PrayerChair</button></div>`;
   view.scrollTop = keep ? y : 0;
   $("#prStudy").onclick = studyOpen; $("#prPick").onclick = pickOpen; $("#prCom").onclick = comOpen; comBadge(); togBadge();
   view.querySelectorAll("[data-togp]").forEach(b => b.onclick = () => togPlay(b.dataset.togp));
+  $("#togGames").onclick = () => { tab = "play"; S.pane = "vp"; render(); };
   $("#togInvite").onclick = () => shareText(INVITE);
   if(MP_ON && Date.now() - (renderTogether.t || 0) > 60000){ renderTogether.t = Date.now(); mpRefresh().then(() => { if(tab === "tog" && !STU.on && !COM.on && !PK.on) renderTogether(true); }).catch(() => {}); }
 }
@@ -3113,7 +3108,7 @@ function grpShow(g){ const me = S.mp && S.mp.id, can = g.status === "active" && 
     const e = $("#grpEnd", sh); if(e) e.onclick = async () => { try{ await rpc("pc_group_end", {...mpArgs(), p_game: g.id}); close(); await mpRefresh(); renderTV(); }catch(err){ toast((err && err.message) || "Couldn’t end the game", "x"); } };
   });
 }
-function mpBadge(){ const t = document.querySelector('.tab[data-tab="play"]'); if(t) t.classList.toggle("dot", mpMyTurn().length > 0); }
+function mpBadge(){ if(typeof togBadge === "function") togBadge(); }
 async function mpAddFriend(code){
   try{ await mpMe(); const f = await rpc("pc_add_friend", {...mpArgs(), p_code: code}); toast(`You and ${f.name} are now friends`); await mpRefresh(); return f; }
   catch(e){ toast(/not found/.test(e.message) ? "That friend code wasn’t found" : "Couldn’t add that friend right now", "x"); return null; }
