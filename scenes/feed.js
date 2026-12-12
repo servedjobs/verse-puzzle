@@ -17,7 +17,7 @@ function scenesCardHTML(){
   const s = SCENES[scQueue()[0] ?? 0];
   return `<button class="scn-card" id="openScenes" aria-label="Open Bible Scenes">
     <img src="scenes/${s.id}.jpg" alt="" loading="lazy">
-    <span class="scn-card-txt"><span class="label">New · Bible Scenes</span><b>Swipe through the Bible in pictures</b><span class="sub">Genesis to Revelation</span></span>
+    <span class="scn-card-txt"><span class="label">Bible Stories</span><b>Swipe through the Bible in pictures</b><span class="sub">Genesis to Revelation</span></span>
     <span class="scn-play">${ic("arrow")}</span></button>`; }
 function slideHTML(k, i){ const s = SCENES[k], x = scText(s), g = scG(s);
   return `<section class="scn-slide" data-i="${i}" data-k="${k}">
@@ -118,7 +118,8 @@ function openWatch(s){
     const ov = document.createElement("div"); ov.className = "overlay scn-w";
     ov.innerHTML = `<div class="sw-art"><img src="scenes/${s.id}.jpg" alt=""></div><div class="sw-grain"></div><div class="sw-vig"></div>
       <div class="sw-top"><button class="icon-btn" id="swX" aria-label="Close">${ic("x")}</button><span>${esc(s.title)}</span></div>
-      <div class="sw-bar"><i id="swBar"></i></div><div class="sw-cap" id="swCap"></div>
+      <div class="sw-bar"><i id="swBar"></i></div>${swPeopleHTML(n)}<div class="sw-cap" id="swCap"></div>
+      <div class="scn-rail sw-rail"><button class="scn-act" id="swPause" aria-label="Pause">${SW_PAUSE}<span>Pause</span></button><button class="scn-act ${saved.has(scG(s)) ? "on" : ""}" id="swSave" aria-label="Save">${ic("heart")}<span>${saved.has(scG(s)) ? "Saved" : "Save"}</span></button><button class="scn-act" id="swShare" aria-label="Share">${ic("share")}<span>Share</span></button><button class="scn-act" id="swSkip" aria-label="Next story">${SW_NEXT}<span>Next</span></button></div>
       <button class="sw-play" id="swPlay" aria-label="Play"><b><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></b><p>Tap to play · sound on</p></button>`;
     app.appendChild(ov);
     const art = ov.querySelector(".sw-art img"), cap = ov.querySelector("#swCap"), bar = ov.querySelector("#swBar");
@@ -131,8 +132,9 @@ function openWatch(s){
       art.style.transform = tf(pv[0] + (c[0] - pv[0]) * e, pv[1] + (c[1] - pv[1]) * e, (pv[2] + (c[2] - pv[2]) * e) * (1 + .04 * p));
       if(k !== shown && t >= T[k][0] - .15){ shown = k; cap.innerHTML = n.lines[k].split(" ").map(w => "<span>" + esc(w) + "</span>").join(" "); spans = [...cap.children]; }
       if(shown === k){ const r = Math.min(1, (t - T[k][0]) / Math.max(.5, T[k][1] - T[k][0])); spans.forEach((x, j) => x.classList.toggle("on", j < Math.ceil(r * spans.length + .01))); }
-      if(a.ended){ cap.innerHTML = `<button class="btn primary" id="swNext">Next story ▶</button><button class="btn quiet" id="swAgain">Watch again</button><button class="btn quiet" id="swRead">Read the chapter</button>`; bar.style.width = "100%";
+      if(a.ended){ cap.innerHTML = `<button class="btn primary" id="swNext">Next story ▶</button><button class="btn sw-ghost" id="swStudy">Bible study on this story</button><button class="btn sw-ghost" id="swAgain">Watch again</button><button class="btn sw-ghost" id="swRead">Read the chapter</button>`; bar.style.width = "100%";
         cap.querySelector("#swNext").onclick = () => watchStep(s, 1);
+        cap.querySelector("#swStudy").onclick = () => { closeWatch(); closeScenes(true); pickStory(s.id); };
         cap.querySelector("#swAgain").onclick = () => { shown = -1; cap.innerHTML = ""; a.currentTime = 0; a.play(); raf = requestAnimationFrame(frame); };
         cap.querySelector("#swRead").onclick = () => { closeWatch(); closeScenes(true); openChapter(s.r[0], s.r[1], scG(s)); }; return; }
       raf = requestAnimationFrame(frame); };
@@ -144,6 +146,19 @@ function openWatch(s){
     ov.addEventListener("touchend", ev => { const dy = ev.changedTouches[0].clientY - y0; if(Math.abs(dy) > 70) watchStep(s, dy < 0 ? 1 : -1); }, {passive: true});
     ov.addEventListener("click", ev => { if(ev.target.closest("#swPlay,#swX,.btn")) return; if(a.paused && !a.ended && a.currentTime > 0){ a.play(); raf = requestAnimationFrame(frame); } else if(!a.paused){ a.pause(); cancelAnimationFrame(raf); } });
     ov.querySelector("#swX").onclick = () => closeWatch();
+    const pb = ov.querySelector("#swPause"), pUI = () => { const p = a.paused || a.ended; pb.innerHTML = (p ? SW_PLAY : SW_PAUSE) + `<span>${p ? "Play" : "Pause"}</span>`; pb.setAttribute("aria-label", p ? "Play" : "Pause"); };
+    a.addEventListener("play", pUI); a.addEventListener("pause", pUI); a.addEventListener("ended", pUI);
+    pb.onclick = ev => { ev.stopPropagation(); if(a.paused){ if(a.ended){ shown = -1; cap.innerHTML = ""; a.currentTime = 0; } a.play(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } else { a.pause(); cancelAnimationFrame(raf); } };
+    ov.querySelector("#swSave").onclick = ev => { ev.stopPropagation(); const g = scG(s); if(g == null) return; const on = toggleSave(g), b = ov.querySelector("#swSave"); b.classList.toggle("on", on); b.querySelector("span").textContent = on ? "Saved" : "Save"; };
+    ov.querySelector("#swShare").onclick = ev => { ev.stopPropagation(); const g = scG(s); if(g != null) shareVerse(g); };
+    ov.querySelector("#swSkip").onclick = ev => { ev.stopPropagation(); watchStep(s, 1); };
+    ov.querySelectorAll("[data-swp]").forEach(b => b.onclick = ev => { ev.stopPropagation(); a.pause(); cancelAnimationFrame(raf); openPerson(b.dataset.swp); const po = document.getElementById("person"); if(po) po.style.zIndex = 70; });
   }); }
-function watchStep(s, d){ const sl = [...document.querySelectorAll(".scn-slide")]; const i = sl.findIndex(e => SCENES[+e.dataset.k] === s); const nx = sl[i + d]; if(!nx || !WN[SCENES[+nx.dataset.k].id]) return; closeWatch(); nx.scrollIntoView(); openWatch(SCENES[+nx.dataset.k]); }
+const SW_PAUSE = `<svg class="ico" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>`;
+const SW_PLAY = `<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
+const SW_NEXT = `<svg class="ico" viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5z" fill="currentColor"/><rect x="16" y="5.5" width="2.6" height="13" rx="1" fill="currentColor"/></svg>`;
+function swPeopleHTML(n){ const c = {}, first = {}; (n.lines || []).join(" ").replace(P_RE, (m, nm, off) => { const id = P_ALIAS[nm]; if(PP[id]){ c[id] = (c[id] || 0) + 1; if(!(id in first)) first[id] = off; } return m; });
+  const top = Object.keys(c).sort((x, y) => c[y] - c[x] || first[x] - first[y]).slice(0, 3); if(!top.length) return "";
+  return `<div class="sw-ppl"><span>In this story</span>${top.map(id => `<button class="sw-pp" data-swp="${id}">${pMono(id)}<b>${esc(pName(id))}</b></button>`).join("")}</div>`; }
+function watchStep(s, d){ const sl = [...document.querySelectorAll(".scn-slide")]; if(!sl.length){ if(d < 0) return; const q = scQueue().map(k => SCENES[k]).filter(x => x.id !== s.id && WN[x.id]); if(!q.length) return; closeWatch(); playStory(q[0]); return; } const i = sl.findIndex(e => SCENES[+e.dataset.k] === s); const nx = sl[i + d]; if(!nx || !WN[SCENES[+nx.dataset.k].id]) return; closeWatch(); nx.scrollIntoView(); openWatch(SCENES[+nx.dataset.k]); }
 function closeWatch(){ if(!wn) return; wn.stop(); wn.ov.remove(); wn = null; }

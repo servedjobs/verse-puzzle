@@ -71,6 +71,18 @@
 .sw-cap{position:absolute; left:20px; right:20px; bottom:calc(36px + env(safe-area-inset-bottom,0px)); font:600 22px/1.45 "Source Serif 4",Georgia,serif; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.9); min-height:4.4em; z-index:3; display:flex; flex-wrap:wrap; align-content:flex-end; gap:0 .28em}
 .sw-cap span{opacity:.35; transition:opacity .15s}.sw-cap span.on{opacity:1}
 .sw-cap .btn{margin:6px 8px 0 0; font:600 16px var(--ui,system-ui)}
+.sw-cap{right:84px !important}
+.sw-rail{z-index:4; bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+.sw-ppl{position:absolute; left:16px; right:16px; top:calc(74px + env(safe-area-inset-top,0px)); z-index:3; display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.sw-ppl>span{width:100%; color:rgba(255,255,255,.8); font:700 11px var(--ui,system-ui); letter-spacing:.08em; text-transform:uppercase; text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.sw-pp{display:inline-flex; align-items:center; gap:7px; padding:4px 12px 4px 4px; border-radius:99px; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.5); color:#fff; font:600 14px var(--ui,system-ui); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.sw-pp .pp-av{width:28px; height:28px; font-size:13px}
+.sw-cap .sw-ghost{background:rgba(0,0,0,.6); color:#fff; border:1.5px solid rgba(255,255,255,.75); text-shadow:none; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.sw-cap .sw-ghost:active{background:rgba(0,0,0,.8)}
+.sw-save{margin-left:auto; display:inline-flex; align-items:center; gap:6px; border:1.5px solid rgba(255,255,255,.7); background:rgba(0,0,0,.45); color:#fff; border-radius:99px; padding:7px 13px; font:700 14px var(--ui,system-ui); letter-spacing:0; text-transform:none}
+.sw-save .ico{width:18px; height:18px}
+.sw-save.on{background:#F59E0B; border-color:#F59E0B; color:#1a1206}
+.sw-save.on .ico{fill:currentColor}
 .sw-play{position:absolute; inset:0; display:grid; place-items:end center; padding-bottom:34%; background:rgba(0,0,0,.35); border:0; color:#fff; cursor:pointer; z-index:5}
 .sw-play b{display:grid; place-items:center; width:84px; height:84px; border-radius:50%; background:#F59E0B; color:#1a1206; box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .sw-play b svg{width:38px; height:38px}
