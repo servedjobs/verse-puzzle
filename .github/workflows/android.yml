@@ -28,6 +28,8 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           YV_BIBLE_IDS: ${{ vars.YV_BIBLE_IDS }}
         run: node -e 'const e=process.env;let ids={};try{ids=JSON.parse(e.YV_BIBLE_IDS||"{}")}catch(x){};require("fs").writeFileSync("www/keys.js","window.PC_KEYS="+JSON.stringify({yv:e.YV_APP_KEY||"",esv:e.ESV_API_KEY||"",nlt:e.NLT_API_KEY||"",sb:e.SUPABASE_KEY||"",yvIds:ids})+";")'
+      - name: Stream Who's Who voices on Android (keeps the Play bundle under 200 MB)
+        run: rm -rf www/people/v && echo 'window.PC_PV="https://prayerchair.app/pv/";' >> www/keys.js
       - run: npx cap sync android
 
       - name: Test app (debug APK)

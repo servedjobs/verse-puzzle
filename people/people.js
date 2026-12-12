@@ -202,7 +202,7 @@ function openArticle(id, at, listen){
   const tick = () => { if(!pa) return; const t = pa.currentTime; let k = 0; for(let i = 0; i < N.times.length; i++) if(t >= N.times[i][0] - .05) k = i; const sc = N.sec[k];
     if(sc !== cur){ cur = sc; body.querySelectorAll(".art-sec").forEach(s => s.classList.toggle("cur", +s.dataset.s === sc)); if(!body._u) go(sc); }
     raf = requestAnimationFrame(tick); };
-  const play = () => { if(!N) return; if(!pa){ pa = new Audio("people/v/" + id + ".mp3"); pa.onended = stop; cur = -1; }
+  const play = () => { if(!N) return; if(!pa){ pa = new Audio((window.PC_PV || "people/v/") + id + ".mp3"); pa.onended = stop; pa.onerror = () => { stop(); pa = null; toast("Connect to the internet to hear this one"); }; cur = -1; }
     pa.play().catch(() => {}); lb.classList.add("on"); lb.querySelector("span").textContent = "Pause"; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
   lb.onclick = () => { if(pa && !pa.paused){ pa.pause(); cancelAnimationFrame(raf); lb.querySelector("span").textContent = "Listen"; lb.classList.remove("on"); } else play(); };
   body.addEventListener("touchstart", () => { body._u = 1; clearTimeout(body._ut); body._ut = setTimeout(() => body._u = 0, 4000); }, {passive: true});
