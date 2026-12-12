@@ -1,5 +1,8 @@
 name: List Dore plates
-on: workflow_dispatch
+on:
+  push:
+    branches: [prayerchair]
+    paths: [".github/workflows/dore-list.yml"]
 permissions:
   contents: write
 jobs:
