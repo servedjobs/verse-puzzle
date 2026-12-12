@@ -1,0 +1,25 @@
+name: List Dore plates
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          UA={"User-Agent":"PrayerChairSceneFetcher/1.0 (https://prayerchair.app)"}
+          cat=[]; cont={}
+          while True:
+              q={"action":"query","list":"categorymembers","cmtitle":"Category:Doré's English Bible","cmtype":"file","cmlimit":"500","format":"json",**cont}
+              j=json.loads(urllib.request.urlopen(urllib.request.Request("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(q),headers=UA)).read())
+              cat+=[m["title"][5:] for m in j["query"]["categorymembers"]]
+              if "continue" not in j: break
+              cont={"cmcontinue":j["continue"]["cmcontinue"]}
+          open("scenes/dore_list.txt","w").write("\n".join(sorted(cat)))
+          print(len(cat))
+          PY
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add scenes/dore_list.txt && git commit -m "Dore plate list [skip ci]" && git push
