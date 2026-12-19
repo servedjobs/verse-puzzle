@@ -1,5 +1,6 @@
 import json, sys, re, os
 sys.path.insert(0, os.path.dirname(__file__))
+from linear import linear
 import full_a, full_b, full_c, full_d, full_e, full_f, full_g  # noqa: registers categories in order
 from full_a import CATS
 from relations import EXTRA, REL
@@ -21,8 +22,7 @@ for c in CATS:
         x = LONG.get(pp["id"])
         if not x: continue
         if x.get("cards"): pp["cards"] = x["cards"]
-        pp["intro"] = [list(s) for s in x.get("intro", [])]
-        pp["outro"] = [list(s) for s in x.get("outro", [])]
+        pp["intro"], pp["outro"] = linear(pp["id"], x.get("intro", []), x.get("outro", []))
 ids = {p["id"] for c in CATS for p in c["people"]}
 for a, r, b in REL:
     for x in (a, b):

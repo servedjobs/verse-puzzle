@@ -1,3 +1,7 @@
+// Only one narration plays at a time anywhere in the app: starting one pauses any other.
+if(!HTMLMediaElement.prototype._pcSolo){ const _play = HTMLMediaElement.prototype.play; let _cur = null;
+  HTMLMediaElement.prototype.play = function(){ if(!/^data:/.test(this.src || "")){ if(_cur && _cur !== this && !_cur.paused) _cur.pause(); _cur = this; } return _play.apply(this, arguments); };
+  HTMLMediaElement.prototype._pcSolo = 1; }
 /* ---------- BIBLE PEOPLE + WHO'S WHO ---------- */
 const PCATS = __PCATS__, PEXTRA = __PEXTRA__, PREL = __PREL__, PLIN = __PLIN__;
 const PP = {}; PCATS.forEach(c => c.people.forEach(p => { p.cat = c.key; PP[p.id] = p; }));
@@ -202,7 +206,7 @@ function openArticle(id, at, listen){
   const tick = () => { if(!pa) return; const t = pa.currentTime; let k = 0; for(let i = 0; i < N.times.length; i++) if(t >= N.times[i][0] - .05) k = i; const sc = N.sec[k];
     if(sc !== cur){ cur = sc; body.querySelectorAll(".art-sec").forEach(s => s.classList.toggle("cur", +s.dataset.s === sc)); if(!body._u) go(sc); }
     raf = requestAnimationFrame(tick); };
-  const play = () => { if(!N) return; if(!pa){ pa = new Audio((window.PC_PV || "people/v/") + id + ".mp3"); pa.onended = stop; pa.onerror = () => { stop(); pa = null; toast("Connect to the internet to hear this one"); }; cur = -1; }
+  const play = () => { if(!N || !ov.isConnected) return; if(!pa){ pa = new Audio((window.PC_PV || "people/v/") + id + ".mp3"); pa.onended = stop; pa.onerror = () => { stop(); pa = null; toast("Connect to the internet to hear this one"); }; cur = -1; }
     pa.play().catch(() => {}); lb.classList.add("on"); lb.querySelector("span").textContent = "Pause"; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
   lb.onclick = () => { if(pa && !pa.paused){ pa.pause(); cancelAnimationFrame(raf); lb.querySelector("span").textContent = "Listen"; lb.classList.remove("on"); } else play(); };
   body.addEventListener("touchstart", () => { body._u = 1; clearTimeout(body._ut); body._ut = setTimeout(() => body._u = 0, 4000); }, {passive: true});

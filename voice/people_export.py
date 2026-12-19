@@ -1,5 +1,6 @@
 import sys, os, re, json
 sys.path.insert(0, 'people')
+from linear import linear
 import full_a, full_b, full_c, full_d, full_e, full_f, full_g
 from full_a import CATS
 from long_peter import LONG as L1
@@ -21,7 +22,8 @@ R = {}
 for c in CATS:
     for p in c['people']:
         x = LONG.get(p['id'], {}); cards = x.get('cards') or p['cards']
-        secs = [(s[0], s[1]) for s in x.get('intro', [])] + [(k['h'], (k['t'] + '\n\n' + k['more']) if p['id'] in full_g.GONE and k.get('more') else (k.get('more') or k['t'])) for k in cards] + [(s[0], s[1]) for s in x.get('outro', [])]
+        intro, outro = linear(p['id'], x.get('intro', []), x.get('outro', []))
+        secs = [(s[0], s[1]) for s in intro] + [(k['h'], (k['t'] + '\n\n' + k['more']) if p['id'] in full_g.GONE and k.get('more') else (k.get('more') or k['t'])) for k in cards] + [(s[0], s[1]) for s in outro]
         lines = []; sec = []
         for i, (h, t) in enumerate(secs):
             lines.append(h.rstrip('.') + '.'); sec.append(i)
