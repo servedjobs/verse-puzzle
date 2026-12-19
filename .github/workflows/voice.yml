@@ -17,7 +17,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile
+      - run: pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile
       - run: SHARD=${{ matrix.shard }} NSHARD=6 python voice/make.py
       - uses: actions/upload-artifact@v4
         with: { name: "shard-${{ matrix.shard }}", path: voice/out }
@@ -29,7 +29,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile
+      - run: pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile
       - run: python voice/make_people.py
       - uses: actions/upload-artifact@v4
         with: { name: "people", path: voice/pout }
