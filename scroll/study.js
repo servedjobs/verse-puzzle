@@ -56,11 +56,12 @@ function stArea(back, st){ const A = STUDY[STU.a];
 }
 function stWeek(back, st){ const A = STUDY[STU.a], W = A.weeks[STU.w], V = stVerse(W);
   return `<div class="stack">${back}<div class="hello"><h1>${esc(W.title)}</h1><p>${esc(A.title)} · week ${STU.w + 1} of 6${stDone(STU.a, STU.w) ? " · done" : ""}</p></div>
+    <button class="btn primary block" id="stBegin">${stDone(STU.a, STU.w) ? "Do this week again" : "Begin the session"}</button><p class="muted small" style="margin:0;text-align:center">About 30 minutes. The phone walks you through each step, with a timer you can pause or skip. Tap End anytime to stop.</p>
     <section class="card"><span class="ref">${esc(W.ref)}</span><p class="st-verse">${esc(V.t)}</p><p class="muted small" style="margin:6px 0 0">${esc(V.tr)}</p></section>
     <section class="card stack"><span class="label">What it means</span>${stP(W.mean)}<span class="label">${stS().mode === "group" ? "In your marriages" : "In your marriage"}</span>${stP(W.life)}</section>
     ${W.pray ? `<section class="card stack"><span class="label">${stS().mode === "solo" ? "A prayer for you" : "A prayer for you two"}</span><p class="prose st-pray" style="margin:0">${esc(W.pray)}</p></section>` : ""}
     <section class="card stack"><span class="label">Ask each other</span><ol class="st-ol">${W.q.map(q => `<li>${esc(q)}</li>`).join("")}</ol><span class="label">This week</span><ul class="st-ul">${W.act.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>
-    <button class="btn primary block" id="stBegin">Begin together</button><p class="muted small" style="margin:0;text-align:center">About 30 minutes. Every step has a timer you can pause or skip.</p></div>`;
+</div>`;
 }
 const stP = x => (Array.isArray(x) ? x : [x]).map((t, i) => `<p class="prose${i ? "" : " st-lead"}" style="margin:0">${esc(t)}</p>`).join("");
 function stPlan(){
