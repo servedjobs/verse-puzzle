@@ -24,15 +24,18 @@ jobs:
   people:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5] }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile
-      - run: python voice/make_people.py
+      - run: SHARD=${{ matrix.shard }} NSHARD=6 python voice/make_people.py
       - uses: actions/upload-artifact@v4
-        with: { name: "people", path: voice/pout }
+        with: { name: "people-${{ matrix.shard }}", path: voice/pout }
   merge:
     needs: [voice, people]
     runs-on: ubuntu-latest
@@ -42,7 +45,6 @@ jobs:
         with: { path: /tmp/art }
       - run: |
           mkdir -p voice/out/v voice/pout
-          cp -r /tmp/art/people/* voice/pout/
           python3 - <<'PY'
           import json,glob
           m={}
@@ -52,6 +54,12 @@ jobs:
               for sid in n: shutil.copy(d+'/v/'+sid+'.mp3','voice/out/v/'+sid+'.mp3')
           json.dump(m,open('voice/out/narr.json','w'),ensure_ascii=False)
           print(len(m))
+          p={}; os.makedirs('voice/pout/v',exist_ok=True)
+          for f in sorted(glob.glob('/tmp/art/people-*/narr_*.json')):
+              d=os.path.dirname(f); n=json.load(open(f)); p.update(n)
+              for sid in n: shutil.copy(d+'/v/'+sid+'.mp3','voice/pout/v/'+sid+'.mp3')
+          json.dump(p,open('voice/pout/narr.json','w'),ensure_ascii=False)
+          print(len(p))
           PY
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add voice/out voice/pout && git commit -m "Narration voices [skip ci]" && git pull --rebase -q && git push
