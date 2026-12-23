@@ -1,0 +1,27 @@
+# PrayerChair
+
+> PrayerChair is a free Bible and prayer app for iPhone and Android by Shortround Studio. Each day it gives a short Bible reading, a plain explanation of what it means, a prayer for your day and one small step to take. No ads, no account, no tracking.
+
+- Website: https://prayerchair.app/
+- iPhone (App Store): https://apps.apple.com/us/app/prayerchair-bible-prayer/id6833072608
+- Android (Google Play): https://play.google.com/store/apps/details?id=com.vandelaylabs.prayerchair
+- Support: prayerchairapp@gmail.com (https://prayerchair.app/support/)
+- Privacy policy: https://prayerchair.app/privacy/
+
+## What's in the app
+- Daily: a short reading, its meaning, a prayer and one small step, with daily reminders you set.
+- Bible: King James (KJV), NIV, ESV, NLT and Douay-Rheims (73 books); reading plans of 3 months, 6 months, 1 year or 2 years; search by reference or word; scroll the Bible one verse at a time.
+- Bible Stories: narrated, reel-style stories from Scripture in everyday English.
+- Bible People: cards and long reads on people of the Bible, with a Who's Who connection map.
+- Pray: how to pray, the Rosary, Daily Examen, Lectio Divina, the ACTS prayer, five quiet minutes, St. Bridget's 12-Year Prayer with a tracker.
+- Together: Bible study for couples or groups; Bible trivia for a friend or a group of 3 to 8; shared word game.
+- Games: Bible crossword, Verse Builder, cryptogram and word search.
+
+## FAQ
+- Is PrayerChair free? Yes. PrayerChair is free on iPhone and Android, with no ads and no account to create.
+- Which Bible translations does PrayerChair have? King James Version (KJV), New International Version (NIV), English Standard Version (ESV), New Living Translation (NLT) and the Douay-Rheims with all 73 books. You can switch Bibles anytime.
+- Does PrayerChair work offline? Yes. The daily reading, the King James and Douay-Rheims Bibles and the word games are built into the app. NIV, ESV and NLT load when you are online, and playing with friends needs a connection.
+- What do I get each day? A short Bible reading, a plain explanation of what it means, a prayer written for your day and the people you love, and one small step to take. You choose when your daily reminder comes.
+- Can I read the whole Bible with PrayerChair? Yes. Pick a 3-month, 6-month, 1-year or 2-year plan and PrayerChair gives you a few chapters each day and shows whether you are on track.
+- Can I use PrayerChair with my spouse or a group? Yes. The Together tab has a Bible study for couples or groups, Bible trivia for a friend or a group of 3 to 8, and a shared word game.
+- Does PrayerChair collect my data? No. PrayerChair has no ads, no analytics and no tracking. Everything you do stays on your phone. See the privacy policy for details.
