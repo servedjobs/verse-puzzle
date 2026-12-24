@@ -29,14 +29,14 @@ jobs:
           YV_BIBLE_IDS: ${{ vars.YV_BIBLE_IDS }}
         run: node -e 'const e=process.env;let ids={};try{ids=JSON.parse(e.YV_BIBLE_IDS||"{}")}catch(x){};require("fs").writeFileSync("www/keys.js","window.PC_KEYS="+JSON.stringify({yv:e.YV_APP_KEY||"",esv:e.ESV_API_KEY||"",nlt:e.NLT_API_KEY||"",sb:e.SUPABASE_KEY||"",yvIds:ids})+";")'
       - name: Stream Who's Who voices on Android (keeps the Play bundle under 200 MB)
-        run: rm -rf www/people/v && echo 'window.PC_PV="https://prayerchair.app/pv/";' >> www/keys.js
+        run: rm -rf www/people/v www/scenes/v && echo 'window.PC_PV="https://prayerchair.app/pv/"; window.PC_SV="https://prayerchair.app/sv/";' >> www/keys.js
       - run: npx cap sync android
 
       - name: Test app (debug APK)
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon -PversionCode=${{ github.run_number }} -PversionName=1.9 2>&1 | tee ../gradle-debug.log
+          ./gradlew assembleDebug --no-daemon -PversionCode=${{ github.run_number }} -PversionName=1.10 2>&1 | tee ../gradle-debug.log
           test ${PIPESTATUS[0]} -eq 0
 
       - name: Load upload key
@@ -56,7 +56,7 @@ jobs:
           KEY_ALIAS: upload
           KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          ./gradlew bundleRelease --no-daemon -PversionCode=${{ github.run_number }} -PversionName=1.9 2>&1 | tee ../gradle-release.log
+          ./gradlew bundleRelease --no-daemon -PversionCode=${{ github.run_number }} -PversionName=1.10 2>&1 | tee ../gradle-release.log
           test ${PIPESTATUS[0]} -eq 0
 
       - name: Name the outputs

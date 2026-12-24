@@ -50,7 +50,7 @@ function openScenes(){
   scA = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA="); scA.play().catch(() => {});
   const soundUI = () => feed.querySelectorAll('[data-act="sound"]').forEach(b => { b.classList.toggle("off", !!S.scnMute); b.querySelector("span").textContent = S.scnMute ? "Muted" : "Sound"; });
   const narrPlay = () => { const el = feed.querySelector(".scn-slide.on"); if(!el || isNaN(+el.dataset.k) || !WN) return; const id = SCENES[+el.dataset.k].id; if(!WN[id]) return;
-    if(S.scnMute){ scA.pause(); return; } scA.src = "scenes/v/" + id + ".mp3"; scA.currentTime = 0; scA.play().catch(() => {}); cancelAnimationFrame(scR); const T = WN[id].times, pvv = el.querySelector(".scn-verse"); let last = -1;
+    if(S.scnMute){ scA.pause(); return; } scA.src = (window.PC_SV || "scenes/v/") + id + ".mp3"; scA.currentTime = 0; scA.play().catch(() => {}); cancelAnimationFrame(scR); const T = WN[id].times, pvv = el.querySelector(".scn-verse"); let last = -1;
     const tick = () => { if(!scn || !el.classList.contains("on")) return; if(el._sp && el.dataset.mode !== "verse"){ const t = scA.currentTime; let k = 0; for(let i = 0; i < T.length; i++) if(t >= T[i][0] - .05) k = i; if(k !== last && !scA.paused){ last = k; el._sp.forEach((q, i) => q.classList.toggle("cur", i === k)); const q = el._sp[k]; if(q) pvv.scrollTo({top: Math.max(0, q.offsetTop - pvv.offsetTop - 8), behavior: "smooth"}); } } scR = requestAnimationFrame(tick); }; scR = requestAnimationFrame(tick); };
   scn_narr = narrPlay;
   wLoad().then(n => { if(n && scn){ feed.querySelectorAll(".scn-slide").forEach(el => { const k = +el.dataset.k; if(!isNaN(k) && n[SCENES[k].id]) el.querySelector('[data-act="sound"]').hidden = false; }); soundUI(); narrPlay(); } });
@@ -127,7 +127,7 @@ function openWatch(s){
     const picAt = k => Math.min(arts.length - 1, Math.floor(k * arts.length / Math.max(1, T.length)));
     const cap = ov.querySelector("#swCap"), bar = ov.querySelector("#swBar");
     const tf = (x, y, z) => `scale(${z}) translate(${(.5 - x) * 100 * (z - 1) / z * 1.6}%,${(.5 - y) * 100 * (z - 1) / z * 1.6}%)`;
-    const a = new Audio("scenes/v/" + s.id + ".mp3"); const T = n.times; let shown = -1, spans = [], raf = 0;
+    const a = new Audio((window.PC_SV || "scenes/v/") + s.id + ".mp3"); const T = n.times; let shown = -1, spans = [], raf = 0;
     const frame = () => { const t = a.currentTime, dur = a.duration || n.dur || 1; bar.style.width = (t / dur * 100) + "%";
       let k = T.findIndex((_, i) => t < (T[i + 1] ? T[i + 1][0] : 1e9)); if(k < 0) k = T.length - 1;
       const pi = picAt(k); if(pi !== cur && arts[pi] && arts[pi].isConnected){ arts[cur].classList.remove("on"); cur = pi; art = arts[pi]; art.classList.add("on"); }
