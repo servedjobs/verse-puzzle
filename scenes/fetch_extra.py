@@ -17,7 +17,8 @@ newids = set()
 for f in ("more_b5", "more_b6", "more_b7"):
     newids |= {x[0] for x in importlib.import_module(f).NEW}
 out = "www/scenes"; os.makedirs(f"{out}/x", exist_ok=True)
-man = json.load(open(f"{out}/manifest.json")); xm = json.load(open(f"{out}/x.json")) if os.path.exists(f"{out}/x.json") else {}
+man = json.load(open(f"{out}/manifest.json")); xm = {}
+for _f in glob.glob(f"{out}/x/*.jpg"): os.remove(_f)
 names = sorted({n for v in picks.values() for n in v})
 url = {}
 for i in range(0, len(names), 40):
@@ -34,7 +35,7 @@ def save(name, path):
     b = get(url[name]) if name in url else None
     if not b: print("MISSING", name); return None
     im = Image.open(io.BytesIO(b)).convert("RGB")
-    im = ImageOps.crop(im, border=int(min(im.size) * .015))
+    im = ImageOps.crop(im, border=int(min(im.size) * (.13 if name.startswith("Tissot Drawing") else .015)))
     im.thumbnail((900, 1200), Image.LANCZOS); im.save(path, "JPEG", quality=74, optimize=True, progressive=True); return im
 for sid, lst in picks.items():
     lst = [n for n in lst if n in url]

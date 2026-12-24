@@ -10,9 +10,9 @@ bre = "|".join(re.escape(b) for b in sorted(BOOKS, key=len, reverse=True))
 pat = re.compile(rf"\b({bre}) (\d+) (\d+)")
 junk = re.compile(r"Type of|Armenian|Ornament|Album|Sketch|Portrait|\.pdf|Street in|Typical Woman|Pape|Confessional|Judaic|RP-P|Opengeslagen|garden|Surrey|\(IA ", re.I)
 def kind(f):
-    if f.startswith("Tissot Drawing"): return 0
+    if f.startswith("Tissot Drawing"): return 9
     if f.startswith("Brooklyn Museum"): return 0
-    if "Medhurst" in f: return 2
+    if "Medhurst" in f: return 0
     return 1
 ref = {}
 for f in allf:
@@ -37,6 +37,8 @@ def ot_pick(book, ch, v1, v2):
         if d > 25: continue
         c.append((d, kind(f), f))
     c.sort()
+    if any(k != 9 for _, k, _ in c): c = [x for x in c if x[1] != 9]
+    else: c = c[:1]
     out, seen = [], set()
     for d, k, f in c:
         key = (ref[f][1], ref[f][2])
