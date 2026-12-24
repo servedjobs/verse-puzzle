@@ -34,7 +34,8 @@ print(len(url), "of", len(names), "found")
 def save(name, path):
     b = get(url[name]) if name in url else None
     if not b: print("MISSING", name); return None
-    im = Image.open(io.BytesIO(b)).convert("RGB")
+    im = Image.open(io.BytesIO(b)).convert("L")
+    im = ImageOps.autocontrast(im, cutoff=1)
     im = ImageOps.crop(im, border=int(min(im.size) * (.13 if name.startswith("Tissot Drawing") else .015)))
     im.thumbnail((900, 1200), Image.LANCZOS); im.save(path, "JPEG", quality=74, optimize=True, progressive=True); return im
 for sid, lst in picks.items():
