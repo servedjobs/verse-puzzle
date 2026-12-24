@@ -1,0 +1,16 @@
+name: Schnorr thumbs
+on:
+  push:
+    branches: [prayerchair]
+    paths: [".github/workflows/schnorr.yml", "scenes/fetch_schnorr.py"]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 scenes/fetch_schnorr.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add scenes/art/schnorr && git commit -m "Schnorr thumbs [skip ci]" && git pull --rebase -q && git push
