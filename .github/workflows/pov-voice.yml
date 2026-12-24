@@ -2,7 +2,9 @@ name: POV voice
 on:
   push:
     branches: [prayerchair]
-    paths: [".github/workflows/pov-voice.yml", "pov/*.json", "pov/make.py"]
+    paths: [".github/workflows/pov-voice.yml", "pov/peter.json", "pov/lines-*.json", "pov/make.py"]
+permissions:
+  contents: write
 jobs:
   tts:
     runs-on: ubuntu-latest
@@ -12,6 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile
-      - run: for f in pov/*.json; do python pov/make.py $f pov/out/$(basename $f .json); done
-      - uses: actions/upload-artifact@v4
-        with: { name: pov-audio, path: pov/out }
+      - run: for f in pov/peter.json; do python pov/make.py $f pov/out/$(basename $f .json); done
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add pov/out && git commit -m "POV audio [skip ci]" && git pull --rebase -q && git push
