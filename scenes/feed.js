@@ -116,17 +116,21 @@ function openWatch(s){
   wLoad().then(N => { const n = N && N[s.id]; if(!n) return; closeWatch();
     const sh = (i) => W_SHOTS[(i + (s.id.length * 3)) % W_SHOTS.length];
     const ov = document.createElement("div"); ov.className = "overlay scn-w";
-    ov.innerHTML = `<div class="sw-art"><img src="scenes/${s.id}.jpg" alt=""></div><div class="sw-grain"></div><div class="sw-vig"></div>
+    const pics = ["scenes/" + s.id + ".jpg"].concat(Array.from({length: s.x || 0}, (_, i) => "scenes/x/" + s.id + "-" + i + ".jpg"));
+    ov.innerHTML = `<div class="sw-art">${pics.map((u, i) => `<img src="${u}" alt=""${i ? "" : ' class="on"'}>`).join("")}</div><div class="sw-grain"></div><div class="sw-vig"></div>
       <div class="sw-top"><button class="icon-btn" id="swX" aria-label="Close">${ic("x")}</button><span>${esc(s.title)}</span>${swPlaceHTML(s)}</div>
       <div class="sw-bar"><i id="swBar"></i></div>${swPeopleHTML(n)}<div class="sw-cap" id="swCap"></div>
       <div class="scn-rail sw-rail"><button class="scn-act" id="swPause" aria-label="Pause">${SW_PAUSE}<span>Pause</span></button><button class="scn-act ${saved.has(scG(s)) ? "on" : ""}" id="swSave" aria-label="Save">${ic("heart")}<span>${saved.has(scG(s)) ? "Saved" : "Save"}</span></button><button class="scn-act" id="swShare" aria-label="Share">${ic("share")}<span>Share</span></button><button class="scn-act" id="swSkip" aria-label="Next story">${SW_NEXT}<span>Next</span></button></div>
       <button class="sw-play" id="swPlay" aria-label="Play"><b><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></b><p>Tap to play · sound on</p></button>`;
     app.appendChild(ov);
-    const art = ov.querySelector(".sw-art img"), cap = ov.querySelector("#swCap"), bar = ov.querySelector("#swBar");
+    const arts = [...ov.querySelectorAll(".sw-art img")]; let art = arts[0], cur = 0; arts.slice(1).forEach(im => im.onerror = () => im.remove());
+    const picAt = k => Math.min(arts.length - 1, Math.floor(k * arts.length / Math.max(1, T.length)));
+    const cap = ov.querySelector("#swCap"), bar = ov.querySelector("#swBar");
     const tf = (x, y, z) => `scale(${z}) translate(${(.5 - x) * 100 * (z - 1) / z * 1.6}%,${(.5 - y) * 100 * (z - 1) / z * 1.6}%)`;
     const a = new Audio("scenes/v/" + s.id + ".mp3"); const T = n.times; let shown = -1, spans = [], raf = 0;
     const frame = () => { const t = a.currentTime, dur = a.duration || n.dur || 1; bar.style.width = (t / dur * 100) + "%";
       let k = T.findIndex((_, i) => t < (T[i + 1] ? T[i + 1][0] : 1e9)); if(k < 0) k = T.length - 1;
+      const pi = picAt(k); if(pi !== cur && arts[pi] && arts[pi].isConnected){ arts[cur].classList.remove("on"); cur = pi; art = arts[pi]; art.classList.add("on"); }
       const c = sh(k), pv = sh(Math.max(0, k - 1)), q = Math.min(1, Math.max(0, (t - T[k][0]) / 1.3)), e = q * q * (3 - 2 * q);
       const b = T[k + 1] ? T[k + 1][0] : dur, p = Math.min(1, Math.max(0, (t - T[k][0]) / (b - T[k][0])));
       art.style.transform = tf(pv[0] + (c[0] - pv[0]) * e, pv[1] + (c[1] - pv[1]) * e, (pv[2] + (c[2] - pv[2]) * e) * (1 + .04 * p));
