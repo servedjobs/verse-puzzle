@@ -8,11 +8,9 @@ NEW = [
  ("david-dances", "pfx:070.", "David Dances Before the Lord", ("2 Samuel",6,14,16), "The king danced with all his might, and his wife was ashamed of him.", "jerusalem"),
  ("nathan", "pfx:084.", "\u201cYou Are the Man\u201d", ("2 Samuel",12,1,7), "A prophet told the king a story, and the king judged himself.", "jerusalem"),
  ("solomon-wisdom", "pfx:084.", "Solomon Asks for Wisdom", ("1 Kings",3,5,10), "God said, ask for anything. He asked for wisdom.", "gibeon"),
+ ("elijah-cloud", "pfx:091.", "A Cloud Like a Man\u2019s Hand", ("1 Kings",18,41,45), "Seven times he sent his servant to look. Then a tiny cloud.", "carmel"),
  ("ravens", "pfx:091.", "Elijah Fed by Ravens", ("1 Kings",17,2,6), "In the drought, birds brought him bread and meat.", "cherith"),
  ("still-voice", "pfx:091.", "The Still Small Voice", ("1 Kings",19,11,13), "Not in the wind, the earthquake or the fire, but in a whisper.", "sinai"),
- ("widows-oil", "pfx:095.", "The Widow's Oil", ("2 Kings",4,1,7), "One jar of oil kept pouring until every jar was full.", "samaria"),
- ("naaman", "pfx:095.", "Naaman Washes in the Jordan", ("2 Kings",5,10,14), "A proud general, a muddy river, and skin like a child's.", "jordan"),
- ("horses-fire", "pfx:095.", "Horses and Chariots of Fire", ("2 Kings",6,15,17), "\u201cThose who are with us are more than those with them.\u201d", "dothan"),
  ("josiah", "pfx:114.", "King Josiah Finds the Law", ("2 Kings",22,8,13), "A lost book was found in the temple, and a young king wept.", "jerusalem"),
  ("jeremiah-cistern", "pfx:123.", "Jeremiah in the Pit", ("Jeremiah",38,6,13), "They lowered the prophet into the mud and left him there.", "jerusalem"),
  ("daniel-food", "pfx:128.", "Daniel Refuses the King's Food", ("Daniel",1,8,15), "Ten days of vegetables and water, and a quiet stand for God.", "babylon"),
@@ -174,6 +172,27 @@ Why does this matter? While the land dried up and King Ahab searched everywhere 
 What happened after? Eventually the brook dried up too, because there was no rain. God then sent Elijah to a widow in the town of Zarephath, who fed him from a jar of flour and a jug of oil that never ran out.
 
 What does this mean for us today? God may provide for us in ways we would never expect, through people or means we would never choose. And sometimes he hides us for a season before he uses us. A quiet, hidden time is not a wasted time."""
+L["elijah-cloud"] = """It had not rained in Israel for three and a half years. The ground was cracked, crops had failed, and animals were dying. Then on Mount Carmel, fire fell from heaven on Elijah's altar, and the people fell on their faces and cried out, the Lord, he is God.
+
+Right after that, Elijah said to King Ahab, go, eat and drink, for there is the sound of a heavy rain. But there wasn't a cloud in the sky.
+
+Elijah climbed to the top of Carmel. He bent down to the ground and put his face between his knees, and he prayed.
+
+He said to his servant, go and look toward the sea. The servant went up, looked, and came back. There is nothing there.
+
+Seven times Elijah said, go back. And seven times the servant went to look.
+
+The seventh time the servant reported, a cloud as small as a man's hand is rising from the sea.
+
+That was all Elijah needed. He said, go and tell Ahab, hitch up your chariot and go down before the rain stops you.
+
+Meanwhile the sky grew black with clouds, the wind rose, and a heavy rain came on. Ahab rode off to Jezreel. And the power of the Lord came on Elijah. He tucked his cloak into his belt and ran ahead of Ahab's chariot all the way to Jezreel, about seventeen miles.
+
+The letter of James in the New Testament points back to this moment. Elijah was a man just like us. He prayed earnestly that it would not rain, and it did not rain for three and a half years. Then he prayed again, and the heavens gave rain.
+
+Why does this matter? God had promised the rain. Elijah still prayed for it, and kept praying, and kept looking, even when nothing was there.
+
+What does this mean for us today? Sometimes we pray once and give up when we see nothing. Elijah prayed seven times. And when the answer came, it started small, a cloud the size of a hand. Don't despise small beginnings. Keep praying, and keep looking."""
 L["still-voice"] = """Elijah had just won the biggest victory of his life. On Mount Carmel, fire had fallen from heaven, the people had shouted, the Lord, he is God, and the prophets of Baal were defeated. Then the rain came after years of drought.
 
 But Queen Jezebel sent Elijah a message. By this time tomorrow, I will kill you. And Elijah ran. He went a day's journey into the desert, sat under a broom tree, and prayed that he might die. It is enough, Lord. Take my life.
@@ -193,57 +212,6 @@ God gently gave him new work to do, and told him he was not alone. There were se
 Why does this matter? Even a great prophet can fall into exhaustion and despair. God met him with food, rest, a quiet voice and a new purpose.
 
 What does this mean for us today? We often look for God in big, dramatic moments. But he often speaks in the quiet. When you are worn out, rest, eat, and listen."""
-L["widows-oil"] = """A man who had belonged to a group of prophets died, leaving his wife and two sons with debts they could not pay. In those days a creditor could take children as slaves to pay off what was owed. The widow cried out to the prophet Elisha. Your servant my husband is dead, and you know that he feared the Lord. Now the creditor is coming to take my two boys as his slaves.
-
-Elisha asked her, how can I help you? Tell me, what do you have in your house?
-
-She said, your servant has nothing there at all, except a small jar of oil.
-
-Elisha said, go around and ask all your neighbors for empty jars. Don't ask for just a few. Then go inside and shut the door behind you and your sons. Pour oil into all the jars, and as each is filled, set it aside.
-
-She did exactly that. She shut the door behind her and her sons. They kept bringing jars to her, and she kept pouring. When all the jars were full, she said to her son, bring me another one. He said, there are no more. And the oil stopped flowing.
-
-She went and told Elisha, the man of God. He said, go, sell the oil and pay your debts. You and your sons can live on what is left.
-
-Notice two things. God started with what she already had, a small jar. And the miracle was as big as her faith in gathering jars. When the jars ran out, the oil stopped.
-
-Why does this matter? This story shows God's care for widows and orphans, people who had no one to protect them. Throughout the Bible, God calls himself the defender of the widow and the father of the fatherless.
-
-What does this mean for us today? When you feel you have nothing, God asks, what do you have? He often starts with the little we can offer. And it is worth making room for God to fill, with more empty jars than we think we need."""
-L["naaman"] = """Naaman was the commander of the army of Aram, a powerful nation north of Israel. He was a great man, highly respected, a mighty warrior. But he had leprosy, a skin disease that had no cure.
-
-In Naaman's house there was a young Israelite girl who had been captured in a raid and now served his wife. She said, if only my master would go to the prophet in Samaria. He would cure him of his leprosy.
-
-So Naaman went, with horses, chariots, silver, gold and fine clothes, and stopped at the door of Elisha's house. Elisha didn't even come out. He sent a messenger. Go and wash yourself seven times in the Jordan, and your flesh will be restored, and you will be clean.
-
-Naaman was furious. I thought he would at least come out, stand there, call on the name of his God, wave his hand over the spot and cure me. Aren't the rivers of Damascus better than all the waters of Israel? Couldn't I wash in them and be clean? And he turned and went off in a rage.
-
-His servants came to him and said, my father, if the prophet had told you to do some great thing, wouldn't you have done it? How much more, then, when he tells you, wash and be clean?
-
-So Naaman went down and dipped himself in the Jordan seven times, as the man of God had told him. And his flesh was restored and became clean like that of a young boy.
-
-Naaman went back to Elisha and said, now I know that there is no God in all the world except in Israel.
-
-Why does this matter? Healing came to a foreign enemy commander through the faith of a captured servant girl. Jesus later mentioned Naaman to show that God's mercy reaches beyond Israel to all nations.
-
-What does this mean for us today? Pride can keep us from what God wants to give us. Sometimes his way seems too simple or too humbling. And never underestimate one small voice, like that servant girl, pointing someone to God."""
-L["horses-fire"] = """The king of Aram was at war with Israel. Every time he planned an ambush, the prophet Elisha warned the king of Israel exactly where the Aramean army would be. This happened again and again.
-
-The king of Aram was furious and thought there was a traitor among his officers. One of them said, none of us, my lord. Elisha, the prophet in Israel, tells the king of Israel the very words you speak in your bedroom.
-
-So the king found out that Elisha was in the town of Dothan, and he sent horses and chariots and a strong force. They went by night and surrounded the city.
-
-Early the next morning, Elisha's servant got up and went outside. An army with horses and chariots had surrounded the city. He ran to Elisha. Oh no, my lord, what shall we do?
-
-Elisha answered, do not be afraid. Those who are with us are more than those who are with them.
-
-Then Elisha prayed, Lord, open his eyes so he may see. And the Lord opened the servant's eyes, and he looked and saw the hills full of horses and chariots of fire all around Elisha.
-
-As the enemy came down toward him, Elisha prayed again, and God struck the soldiers with blindness. Elisha led them right into Samaria, the capital of Israel. When their eyes were opened, they were surrounded. The king of Israel wanted to kill them, but Elisha said no, give them food and water and send them home. So the king prepared a great feast for them and sent them back. And the raiders stopped coming into Israel's territory.
-
-Why does this matter? This story pulls back the curtain and shows that God's protection is real even when we can't see it.
-
-What does this mean for us today? When fear surrounds us, we usually see only the problem. Elisha's prayer is a good one for us: Lord, open my eyes. And notice how the story ends, not with revenge, but with a meal for the enemy."""
 L["josiah"] = """Josiah became king of Judah when he was only eight years old. His father and grandfather had been some of the worst kings in Judah's history. They had filled the land with idols, and his grandfather had even sacrificed his own son to a false god.
 
 But the Bible says Josiah did what was right in the eyes of the Lord and did not turn aside to the right or to the left. When he was sixteen, he began to seek God.
@@ -338,18 +306,12 @@ Q = {
 "ravens": ("God may provide in ways we'd never choose, and a hidden season is not a wasted one.",
  ["How has God provided for you in unexpected ways?", "Are you in a quiet, hidden season? What might God be preparing you for?", "Who might God be sending to help you that you wouldn't expect?"],
  ["How has God provided for our family in ways we didn't expect?", "How do we handle seasons when it feels like nothing is happening?", "How can we be 'ravens' for someone in need?"]),
+"elijah-cloud": ("Keep praying and keep looking. God's answers often start small.",
+ ["Is there a prayer you've given up on after a few tries?", "What 'small cloud' might God be showing you right now?", "What would it look like to keep praying with persistence this week?"],
+ ["What do we keep praying for together?", "How do we encourage each other not to give up in prayer?", "Can we see small signs of God at work in our family?"]),
 "still-voice": ("When you're worn out, rest, eat and listen. God often speaks in the quiet.",
  ["Have you ever crashed right after a big high? What helped?", "Where do you expect God to speak, and where might he actually be speaking?", "What would quiet, listening time look like for you this week?"],
  ["How do we care for each other when one of us is burned out?", "Is our home too noisy to hear God?", "How can we make room for rest together?"]),
-"widows-oil": ("God starts with what you have. Make room for him to fill.",
- ["What small thing do you have that God could use?", "What 'empty jars' could you bring to God in faith?", "Where do you feel you have nothing to give?"],
- ["What resources do we have that we've overlooked?", "How do we face money worries together?", "How could our family help a widow or a family in need?"]),
-"naaman": ("Pride can keep us from what God wants to give. Sometimes his way is simple and humbling.",
- ["Is there a simple step of obedience you're resisting because it seems too small?", "Where does pride get in your way?", "Who is a 'servant girl' in your life who pointed you to God?"],
- ["Is pride keeping either of us from doing something simple God asks?", "Do we listen to each other's advice, like Naaman listened to his servants?", "How can we point others to God in small ways?"]),
-"horses-fire": ("God's protection is real even when we can't see it. Pray, 'Lord, open my eyes.'",
- ["What are you afraid of right now?", "How would it change things if you could see God's protection around you?", "Is there an 'enemy' you could show kindness to?"],
- ["What fears are we facing as a family?", "How can we remind each other that God is with us?", "How do we respond to people who oppose us?"]),
 "josiah": ("God's word can be lost in a house where it's never opened. Let it reach your heart.",
  ["Is there a Bible in your house that rarely gets opened?", "When was the last time Scripture moved you deeply?", "What one step could you take to read God's word more?"],
  ["How often do we read the Bible together?", "Is there anything in our home that needs 'cleaning out'?", "How can we build a habit of reading Scripture as a family?"]),
@@ -364,6 +326,6 @@ Q = {
  ["What are we building our family's future on?", "How can we keep our focus on what lasts?", "Who are the friends we pray with when trouble comes?"]),
 }
 AFTER = {"gideon-fleece":"deborah-jael","hannah":"ruth-boaz","samuel-called":"hannah","david-anointed":"samuel-saul",
- "david-harp":"david-anointed","david-dances":"witch-endor","nathan":"david-dances","solomon-wisdom":"absalom","ravens":"sheba",
- "still-voice":"elijah-angel","widows-oil":"chariot","naaman":"widows-oil","horses-fire":"naaman","josiah":"sennacherib",
+ "david-harp":"david-anointed","david-dances":"witch-endor","nathan":"david-dances","solomon-wisdom":"absalom","elijah-cloud":"carmel","ravens":"sheba",
+ "still-voice":"elijah-angel","josiah":"sennacherib",
  "jeremiah-cistern":"jeremiah","daniel-food":"dry-bones","statue-dream":"daniel-food"}

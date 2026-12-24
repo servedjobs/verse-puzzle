@@ -42,6 +42,7 @@ PL = {
  "samaria": ("Samaria", 32.276, 35.197, "Capital of the northern kingdom of Israel."),
  "ein-karem": ("Ein Karem", 31.768, 35.161, "The Bible doesn’t name the town, but tradition has placed Zechariah and Elizabeth’s home here."),
  "caesarea-philippi": ("Caesarea Philippi", 33.248, 35.694, "Town at the foot of Mount Hermon, near the springs of the Jordan."),
+ "nain": ("Nain", 32.63, 35.35, "Village in Galilee where Jesus raised a widow’s only son."),
  "zarephath": ("Zarephath", 33.45, 35.30, "Coastal town where Elijah stayed with a widow."),
  "carmel": ("Mount Carmel", 32.73, 35.05, "Where fire fell for Elijah."),
  "susa": ("Susa", 32.19, 48.26, "Capital of Persia in the time of Esther."),

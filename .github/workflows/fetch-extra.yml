@@ -1,0 +1,19 @@
+name: Fetch extra story art
+on:
+  push:
+    branches: [prayerchair]
+    paths: [".github/workflows/fetch-extra.yml", "scenes/fetch_extra.py", "scenes/art/picks.json", "scenes/art/override.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q pillow numpy
+      - run: python scenes/fetch_extra.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add www/scenes scenes/art && git commit -m "Extra story art [skip ci]" && git pull --rebase -q && git push

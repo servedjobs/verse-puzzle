@@ -6,6 +6,8 @@ NEW = [
  ("simeon", "nt:0001", "Simeon Holds the Baby", ("Luke",2,25,32), "He had waited his whole life to see this child.", "jerusalem"),
  ("matthew-called", "nt:0001", "Jesus Calls Matthew", ("Matthew",9,9,13), "A tax collector got up from his table and followed.", "capernaum"),
  ("roof-paralytic", "nt:0001", "Through the Roof", ("Mark",2,3,5), "Four friends who wouldn't take no for an answer.", "capernaum"),
+ ("nain", "nt:0001", "The Widow's Son at Nain", ("Luke",7,11,16), "A funeral procession met Jesus at the town gate.", "nain"),
+ ("siloam", "nt:0001", "The Man Born Blind", ("John",9,1,7), "Mud, spit, a pool, and a man who saw for the first time.", "jerusalem"),
  ("hem", "nt:0001", "The Woman Who Touched His Cloak", ("Mark",5,25,34), "Twelve years of suffering, and one touch in a crowd.", "galilee"),
  ("peter-confession", "nt:0001", "\u201cYou Are the Christ\u201d", ("Matthew",16,13,18), "\u201cWho do you say that I am?\u201d", "caesarea-philippi"),
  ("sower", "nt:0001", "The Parable of the Sower", ("Matthew",13,3,9), "Same seed, four kinds of soil.", "galilee"),
@@ -125,6 +127,48 @@ And the man got up, picked up his mat, and walked out in full view of them all. 
 Why does this matter? Jesus healed the man's body, but first he dealt with something deeper, his sin. And by doing it, he claimed the authority that belongs only to God.
 
 What does this mean for us today? Some people can't get to Jesus on their own. They need friends who will carry them, and maybe tear through a roof. Who could you carry to Jesus in prayer, or in kindness, this week?"""
+L["nain"] = """Jesus went to a town called Nain, in Galilee, a few miles south of Nazareth. His disciples and a large crowd went with him.
+
+As he came near the town gate, a funeral procession was coming out. A dead man was being carried out, the only son of his mother, and she was a widow. A large crowd from the town was with her.
+
+Think about what that meant in those days. She had already lost her husband. Now she had lost her only son. With no husband or son, a widow often had no one to provide for her or protect her. She was facing grief, and possibly poverty and loneliness for the rest of her life.
+
+When the Lord saw her, his heart went out to her, and he said, don't cry.
+
+No one asked him for anything. She didn't call out to him. He simply saw her and was moved with compassion.
+
+Then he went up and touched the open coffin, the bier they were carrying him on, and the men carrying it stood still. Under the law, touching the dead made a person unclean. Jesus touched it anyway.
+
+He said, young man, I say to you, get up!
+
+The dead man sat up and began to talk, and Jesus gave him back to his mother.
+
+They were all filled with awe and praised God. A great prophet has appeared among us, they said. God has come to help his people. And this news about Jesus spread throughout Judea and the surrounding country.
+
+Why does this matter? This is one of three times the Gospels record Jesus raising the dead, along with Jairus's daughter and Lazarus. Long before, the prophet Elijah had raised a widow's son, not far from here. Now someone greater than Elijah had come.
+
+What does this mean for us today? Jesus sees our grief before we say a word. His heart goes out to people who are hurting. And one day he will speak the same words over everyone who belongs to him: get up."""
+L["siloam"] = """As Jesus walked along in Jerusalem, he saw a man who had been blind from birth. His disciples asked him, Rabbi, who sinned, this man or his parents, that he was born blind?
+
+People then often assumed that suffering was a punishment for someone's sin.
+
+Jesus answered, neither this man nor his parents sinned. This happened so that the works of God might be displayed in him. While I am in the world, I am the light of the world.
+
+Then he spit on the ground, made some mud with the saliva, and put it on the man's eyes. Go, he told him, wash in the Pool of Siloam. Siloam means sent.
+
+So the man went and washed, and came home seeing.
+
+His neighbors couldn't believe it. Isn't this the man who used to sit and beg? Some said yes. Others said no, he only looks like him. But he kept saying, I am the man.
+
+The religious leaders questioned him, then questioned his parents, then questioned him again. It had happened on the Sabbath, and they were angry. They said, we know this man Jesus is a sinner.
+
+The man answered with one of the best lines in the Bible. Whether he is a sinner or not, I don't know. One thing I do know. I was blind, but now I see.
+
+They threw him out. When Jesus heard, he went looking for him and asked, do you believe in the Son of Man? Who is he, sir? Jesus said, you have now seen him. In fact, he is the one speaking with you. The man said, Lord, I believe, and he worshiped him.
+
+Why does this matter? This man went from blindness to sight in his eyes, and then from not knowing who Jesus was to worshiping him. Meanwhile the religious leaders, who could see perfectly well, refused to see the truth.
+
+What does this mean for us today? We don't need to explain everything to tell what Jesus has done. One thing I do know: I was blind, but now I see. And suffering is not always a punishment. God can show his work in the middle of it."""
 L["hem"] = """A synagogue leader named Jairus had begged Jesus to come heal his dying twelve-year-old daughter. Jesus went with him, and a huge crowd followed, pressing in on every side.
 
 In that crowd was a woman who had been bleeding for twelve years. She had suffered a great deal under many doctors and had spent everything she had, and instead of getting better, she grew worse. Under the law of Moses, a woman with this condition was considered unclean. Anyone she touched became unclean too. For twelve years she had been cut off, unable to worship with others and avoided by everyone.
@@ -423,6 +467,12 @@ Q = {
 "roof-paralytic": ("Some people need friends to carry them to Jesus.",
  ["Who has 'carried' you to Jesus when you couldn't get there yourself?", "Who could you carry to Jesus in prayer this week?", "What obstacle might you need to 'dig through' to help someone?"],
  ["Who are the friends who carry our family in prayer?", "Who could we carry together?", "How can we be the kind of friends who don't give up on people?"]),
+"nain": ("Jesus sees our grief before we say a word, and his heart goes out to us.",
+ ["When have you felt alone in your grief?", "How does it help to know Jesus is moved by your pain?", "Who do you know who is grieving that you could comfort?"],
+ ["How do we care for each other when one of us is grieving?", "Who in our lives is alone and needs our help?", "What hope do we hold on to when we lose someone?"]),
+"siloam": ("You don't have to explain everything to tell what Jesus has done.",
+ ["What is one thing you know Jesus has done for you?", "Have you ever thought suffering meant God was punishing someone?", "Where are you 'blind' and need Jesus to open your eyes?"],
+ ["What has Jesus done in our family that we can tell others?", "How do we respond to people's hard questions about suffering?", "How can we help each other see God's work in hard times?"]),
 "hem": ("No one is too forgotten to reach out to Jesus, and he calls us his own.",
  ["Is there a long struggle you've stopped bringing to Jesus?", "Do you ever feel invisible or unwelcome? How does Jesus see you?", "How could you notice someone who feels left out?"],
  ["Are there long struggles we carry as a family?", "How do we make people who feel 'unclean' or unwelcome feel loved?", "How can we keep reaching out to Jesus together?"]),
@@ -464,6 +514,6 @@ Q = {
  ["Who could we read the Bible with?", "How do we explain our faith to people who ask?", "Is God putting someone in our path we should talk to?"]),
 }
 AFTER = {"zechariah":"tobias","visitation":"annunciation","shepherds":"nativity","simeon":"shepherds","matthew-called":"fishers",
- "roof-paralytic":"matthew-called","hem":"jairus","peter-confession":"hem","sower":"tempest","children":"demoniac-boy",
+ "roof-paralytic":"matthew-called","nain":"leper","siloam":"adulteress","hem":"jairus","peter-confession":"hem","sower":"tempest","children":"demoniac-boy",
  "lost-sheep":"good-samaritan","bartimaeus":"publican","zacchaeus":"bartimaeus","foot-washing":"widows-mite",
  "thief-cross":"nailed","mary-garden":"empty-tomb","thomas":"emmaus","peter-restored":"thomas","ethiopian":"stephen"}

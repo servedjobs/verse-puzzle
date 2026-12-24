@@ -319,6 +319,11 @@
   "Tissot Drawing 340 Elijah from Mount Carmel sees a cloud 1 Kings 18 44 for Brunoff 312 Élie sur le Mont Carmel voit un nuage.jpg",
   "Tissot Drawing 341 Elijah runs Before the chariot of Ahab 1 Kings 18 46 for Brunoff 313 Élie court devant le char.jpg"
  ],
+ "elijah-cloud": [
+  "Tissot Drawing 340 Elijah from Mount Carmel sees a cloud 1 Kings 18 44 for Brunoff 312 Élie sur le Mont Carmel voit un nuage.jpg",
+  "Tissot Drawing 341 Elijah runs Before the chariot of Ahab 1 Kings 18 46 for Brunoff 313 Élie court devant le char.jpg",
+  "Tissot Drawing 338 Fire from heaven consumes the sacrifice 1 Kings 18 38 for Brunoff 311 Le feu d'en haut vient incendier l'autel.jpg"
+ ],
  "elijah-angel": [
   "Tissot Drawing 342 Elijah dwells in a cave 1 Kings 19 9 for Brunoff 314 Élie dans la grotte.jpg"
  ],
@@ -330,9 +335,6 @@
   "Tissot Drawing 347 Elijah ascends in a chariot of fire 2 Kings 2 14 for Brunoff 319 Élie mont au ciel.jpg",
   "Tissot Drawing 348 The children devoured by bears 2 Kings 2 24 for Brunoff 320 Les enfants dévorés par les ours.jpg"
  ],
- "widows-oil": [],
- "naaman": [],
- "horses-fire": [],
  "sennacherib": [
   "Tissot Drawing 355 The slaying of the Assyrians 2 Kings 19 35 for Brunoff 327 Le massacre des Assyriens.jpg"
  ],
@@ -484,12 +486,17 @@
   "Brooklyn Museum - Healing of the Lepers at Capernaum (Guérison des lépreux à Capernaum) - James Tissot - overall.jpg",
   "Brooklyn Museum - The Healing of Ten Lepers (Guérison de dix lépreux) - James Tissot - overall.jpg"
  ],
+ "nain": [
+  "Brooklyn Museum - The Resurrection of the Widow's Son at Nain (La résurrection du fils de la veuve de Naïm) - James Tissot - overall.jpg"
+ ],
  "healing-sick": [
   "Brooklyn Museum - He Did No Miracles But He Healed Them (Il ne fit pas des miracles mais il guérit) - James Tissot.jpg",
   "Brooklyn Museum - The Healed Blind Man Tells His Story to the Jews (L'aveugle-né guéri s'explique avec les Juifs) - James Tissot.jpg",
   "Brooklyn Museum - Healing of the Lepers at Capernaum (Guérison des lépreux à Capernaum) - James Tissot - overall.jpg"
  ],
- "samaritan-woman": [],
+ "samaritan-woman": [
+  "Brooklyn Museum - The Woman of Samaria at the Well (La Samaritaine à la fontaine) - James Tissot - overall.jpg"
+ ],
  "tempest": [
   "Brooklyn Museum - Jesus Sleeping During the Tempest (Jésus dormant pendant la tempête) - James Tissot - overall.jpg",
   "Brooklyn Museum - Jesus Stilling the Tempest (Jésus calmant la tempête) - James Tissot - overall.jpg"
@@ -526,6 +533,10 @@
  "adulteress": [
   "Brooklyn Museum - The Adulterous Woman Alone with Jesus (La femme adultère seule avec Jésus) - James Tissot.jpg",
   "Brooklyn Museum - The Adulterous Woman--Christ Writing upon the Ground (La femme adultère--Christ écrit par terre) - James Tissot.jpg"
+ ],
+ "siloam": [
+  "Brooklyn Museum - The Blind Man Washes in the Pool of Siloam (Le aveugle-né se lave à la piscine de Siloë) - James Tissot.jpg",
+  "Brooklyn Museum - The Healed Blind Man Tells His Story to the Jews (L'aveugle-né guéri s'explique avec les Juifs) - James Tissot.jpg"
  ],
  "good-samaritan": [
   "Brooklyn Museum - The Good Samaritan (Le bon samaritain) - James Tissot.jpg"
