@@ -1,0 +1,17 @@
+name: POV voice
+on:
+  push:
+    branches: [prayerchair]
+    paths: [".github/workflows/pov-voice.yml", "pov/*.json", "pov/make.py"]
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile
+      - run: for f in pov/*.json; do python pov/make.py $f pov/out/$(basename $f .json); done
+      - uses: actions/upload-artifact@v4
+        with: { name: pov-audio, path: pov/out }
