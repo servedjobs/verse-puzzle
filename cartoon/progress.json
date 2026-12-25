@@ -1,0 +1,8 @@
+{
+ "next_story": 1,
+ "next_shot": 1,
+ "clips_per_day": 3,
+ "log": [
+  {"date": "2026-12-25", "note": "Test clip of shot 5 made in landscape (walks-on-water-test-landscape.mp4); Erik chose vertical 9:16, so shot 5 is remade vertical."}
+ ]
+}

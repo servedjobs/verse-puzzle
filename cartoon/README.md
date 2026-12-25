@@ -1,0 +1,28 @@
+# PrayerChair Cartoon Stories
+
+150 stories (list in `stories.json`, in this order), each about 90 seconds = 9 clips of 10 seconds.
+Made in Erik's Gemini (Videos, Veo) on his free daily allowance: 3 clips a day, about one story every 3 days.
+Format: **vertical 9:16 (Portrait)**. Clips are saved on Erik's Mac in `~/Downloads/PrayerChair Cartoons/` as `<story-id>-NN.mp4`.
+
+## Style line (start every prompt with this, word for word)
+
+3D animated family film, cinematic and warm, reverent tone, soft painterly lighting, vertical 9:16 framing, natural ancient Middle East setting, consistent characters, gentle orchestral score, no text or captions on screen.
+
+## Characters (paste the description of everyone who is in the shot)
+
+- **Jesus**: man in his early 30s, shoulder-length wavy dark brown hair, short dark beard, warm brown eyes, kind face, cream-white robe with a light blue sash over one shoulder, sandals.
+- **Peter**: strong fisherman in his 40s, short curly black-and-grey hair, full black-and-grey beard, brown wool tunic with rope belt.
+- **Disciples (group)**: men in plain brown, tan and grey tunics, some with head cloths; one is a young beardless man (John).
+- New characters: write their description the first time they appear in `shots/<id>.json` under `"cast"`, and reuse it word for word in every shot.
+
+## Content rules (from Erik, always)
+
+- State what the Bible says; never "Christians believe". Where the Bible is silent: "The Bible doesn't say exactly, but tradition has said…"
+- Spoken lines follow Scripture closely, in plain modern English.
+- Respectful and reverent: no gore (the Passion is shown with restraint), no humor at holy moments.
+
+## Files
+
+- `stories.json`: the 150 stories, in production order.
+- `shots/<id>.json`: the 9 shot prompts for a story (`"done"` true once its clip is saved).
+- `progress.json`: the next story and shot to make, plus a log of each day's run.
