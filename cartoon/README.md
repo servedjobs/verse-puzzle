@@ -1,7 +1,8 @@
 # PrayerChair Cartoon Stories
 
-150 stories (list in `stories.json`, in this order), each about 90 seconds = 9 clips of 10 seconds.
-Made in Erik's Gemini (Videos, Veo) on his free daily allowance: 3 clips a day, about one story every 3 days.
+ONE 30-second cartoon a day, made for that day's Daily story in the app: 3 clips of 10 seconds.
+The story for each date is in `stories.json` ("day"), starting 2026-12-26 and following the 150 stories in order.
+Made in Erik's Gemini (Videos, Veo) on his free daily allowance of 3 clips. Each night the job makes the NEXT day's video.
 Format: **vertical 9:16 (Portrait)**. Clips are saved on Erik's Mac in `~/Downloads/PrayerChair Cartoons/` as `<story-id>-NN.mp4`.
 
 ## Style line (start every prompt with this, word for word)
@@ -24,5 +25,5 @@ Format: **vertical 9:16 (Portrait)**. Clips are saved on Erik's Mac in `~/Downlo
 ## Files
 
 - `stories.json`: the 150 stories, in production order.
-- `shots/<id>.json`: the 9 shot prompts for a story (`"done"` true once its clip is saved).
+- `shots/<id>.json`: the 3 shot prompts for a story (one 10-second moment each: setup, the key moment, the outcome) (`"done"` true once its clip is saved).
 - `progress.json`: the next story and shot to make, plus a log of each day's run.

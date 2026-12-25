@@ -2,16 +2,26 @@
  "id": "walks-on-water",
  "title": "Jesus Walks on the Sea",
  "ref": "Matthew 14:22-33",
- "cast": ["Jesus", "Peter", "Disciples (group)"],
+ "cast": [
+  "Jesus",
+  "Peter",
+  "Disciples (group)"
+ ],
  "shots": [
-  {"n": 1, "done": false, "prompt": "Golden sunset on the shore of the Sea of Galilee. A large crowd slowly walks away up the hills. Jesus gently helps his disciples push a small wooden fishing boat into the water and waves them off, then turns and walks alone up a grassy mountain path. Slow camera rise."},
-  {"n": 2, "done": false, "prompt": "Night on a rocky mountainside above the lake. Jesus kneels alone in prayer under the stars, wind moving his hair and robe. Far below, dark storm clouds roll over the lake and a tiny boat is tossed on the water. Slow push-in on his peaceful face."},
-  {"n": 3, "done": false, "prompt": "Storm at night on the Sea of Galilee. Inside the small wooden boat the disciples row hard against the wind, waves crash over the side, rain lashes their faces. Peter shouts orders and pulls an oar. Handheld close camera, flashes of lightning."},
-  {"n": 4, "done": false, "prompt": "Just before dawn in the storm. Through drifting mist a glowing figure is seen walking on top of the waves toward the boat. The disciples freeze in terror, one points and screams, \"It's a ghost!\" Camera behind the disciples looking out at the figure."},
-  {"n": 5, "done": false, "prompt": "Jesus stands calmly on the rough water close to the boat, moonlight breaking through clouds behind him. He stretches out his hand and says gently, \"Take courage. It is I. Do not be afraid.\" Frightened disciples stare up at him from the boat. Slow push-in."},
-  {"n": 6, "done": false, "prompt": "Peter grips the side of the rocking boat and calls out, \"Lord, if it's you, tell me to come to you on the water.\" Jesus smiles and answers, \"Come.\" Peter swings one leg over the side while the other disciples try to hold him back."},
-  {"n": 7, "done": false, "prompt": "Peter steps off the boat and walks on top of the water toward Jesus, arms out for balance, eyes wide with amazement, waves rolling around his feet. Jesus waits with an open hand. Low camera at water level following Peter."},
-  {"n": 8, "done": false, "prompt": "A huge wave rises and the wind howls. Peter looks at the wave, panics and begins to sink, water up to his chest, crying, \"Lord, save me!\" Jesus immediately reaches out, grabs his hand and lifts him, saying, \"You of little faith, why did you doubt?\""},
-  {"n": 9, "done": false, "prompt": "Jesus helps Peter climb back into the boat. The moment Jesus steps in, the wind stops and the sea turns perfectly calm under a pink dawn sky. The disciples fall to their knees in the boat and say, \"Truly you are the Son of God.\" Slow camera pull-back over the still lake."}
+  {
+   "n": 1,
+   "done": false,
+   "prompt": "Night storm on the Sea of Galilee. In a small wooden fishing boat the disciples row hard against wind and crashing waves. Through the mist a figure walks toward them on top of the water. They freeze in terror and one cries out, \"It's a ghost!\""
+  },
+  {
+   "n": 2,
+   "done": false,
+   "prompt": "Jesus stands calmly on the rough water beside the boat, moonlight behind him, and says gently, \"Take courage. It is I. Do not be afraid.\" Peter calls, \"Lord, if it's you, tell me to come.\" Jesus says, \"Come.\" Peter climbs over the side and takes his first amazed steps on the water."
+  },
+  {
+   "n": 3,
+   "done": false,
+   "prompt": "A big wave rises; Peter looks at it, panics and starts to sink, crying, \"Lord, save me!\" Jesus catches his hand and lifts him up. They step into the boat, the wind stops, the sea turns calm under a pink dawn, and the disciples kneel and say, \"Truly you are the Son of God.\""
+  }
  ]
 }
