@@ -1,0 +1,31 @@
+{
+ "id": "creation-light",
+ "title": "Let There Be Light",
+ "ref": "Genesis 1:1-5",
+ "passage": "Genesis 1:1-5",
+ "kjv": "1 In the beginning God created the heaven and the earth. 2 And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters. 3 And God said, Let there be light: and there was light. 4 And God saw the light, that it was good: and God divided the light from the darkness. 5 And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.",
+ "cast": [],
+ "shots": [
+  {
+   "n": 1,
+   "verses": "1-2",
+   "done": false,
+   "mode": "new",
+   "prompt": "Total darkness over a vast, empty, formless ocean with no land, no sky, no stars. A gentle wind moves across the face of the dark waters, rippling them. Slow camera glide just above the water. A deep, calm narrator voice says: \"In the beginning God created the heaven and the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.\""
+  },
+  {
+   "n": 2,
+   "verses": "3-4",
+   "done": false,
+   "mode": "extend",
+   "prompt": "Continue the same shot. A powerful, gentle voice says: \"Let there be light.\" Brilliant warm light bursts out across the dark waters, filling the sky. The camera rises as the light spreads. The narrator says: \"And there was light. And God saw the light, that it was good: and God divided the light from the darkness.\""
+  },
+  {
+   "n": 3,
+   "verses": "5",
+   "done": false,
+   "mode": "extend",
+   "prompt": "Continue the same shot. The light and the darkness part across the sky into day on one side and night on the other, then the glow slowly fades to evening and rises again as morning over the waters. The narrator says: \"And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.\""
+  }
+ ]
+}

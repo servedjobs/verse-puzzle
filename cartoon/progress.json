@@ -18,6 +18,10 @@
   {
    "date": "2026-12-26",
    "note": "Shot 3 made at 7:33 AM PT (limit had reopened). Finished walks-on-water.mp4 (29.8 s, 1080x1920) = clip 02 (20 s; it already contains clip 01 plus Gemini's 10 s extension) + clip 03, 0.3 s crossfade. Saved to finished/ and sent to Erik. Tip: Gemini's extend gives the next 10 s with the same characters."
+  },
+  {
+   "date": "2026-12-26",
+   "note": "Erik: walks-on-water video is terrible, do NOT post it: it didn't match the Bible and jumped around. New rules in README (one passage, exact KJV words, one continuous scene using Extend). walks-on-water to be remade later as Matthew 14:25-27 (or 28-31) under the new rules."
   }
  ]
 }

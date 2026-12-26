@@ -27,3 +27,12 @@ Format: **vertical 9:16 (Portrait)**. Clips are saved on Erik's Mac in `~/Downlo
 - `stories.json`: the 150 stories, in production order.
 - `shots/<id>.json`: the 3 shot prompts for a story (one 10-second moment each: setup, the key moment, the outcome) (`"done"` true once its clip is saved).
 - `progress.json`: the next story and shot to make, plus a log of each day's run.
+
+## Matching the Bible (Erik, 12/26: the first video "didn't match the Bible and jumps around")
+
+- Each daily video tells ONE passage of 2-5 verses (the heart of that day's story), exactly in order: nothing added, nothing skipped inside the passage, no invented scenes or lines.
+- It is ONE continuous scene: clip 1 is made new, then clips 2 and 3 are made with Gemini's **Extend** on the previous clip, so the camera and characters carry on with no jumps.
+- Every spoken word is quoted from the passage in the King James Version (public domain), either by the person speaking it in the Bible or by a calm narrator voice. Nobody says anything the verses don't say.
+- God the Father is never shown as a person. Show His word through light, wind or a voice, as the text describes.
+- Before saving a clip, compare it with the verses. If it shows anything the passage doesn't say, or leaves out an action the passage includes, reject it and make it again.
+- `shots/<id>.json` gets `"passage"` (the reference) and `"kjv"` (the exact verse text), and each shot gets `"verses"`.
