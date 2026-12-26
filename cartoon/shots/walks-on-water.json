@@ -10,13 +10,16 @@
  "shots": [
   {
    "n": 1,
-   "done": false,
-   "prompt": "Night storm on the Sea of Galilee. In a small wooden fishing boat the disciples row hard against wind and crashing waves. Through the mist a figure walks toward them on top of the water. They freeze in terror and one cries out, \"It's a ghost!\""
+   "done": true,
+   "prompt": "Night storm on the Sea of Galilee. In a small wooden fishing boat the disciples row hard against wind and crashing waves. Through the mist a figure walks toward them on top of the water. They freeze in terror and one cries out, \"It's a ghost!\"",
+   "file": "walks-on-water-01.mp4"
   },
   {
    "n": 2,
-   "done": false,
-   "prompt": "Jesus stands calmly on the rough water beside the boat, moonlight behind him, and says gently, \"Take courage. It is I. Do not be afraid.\" Peter calls, \"Lord, if it's you, tell me to come.\" Jesus says, \"Come.\" Peter climbs over the side and takes his first amazed steps on the water."
+   "done": true,
+   "prompt": "Jesus stands calmly on the rough water beside the boat, moonlight behind him, and says gently, \"Take courage. It is I. Do not be afraid.\" Peter calls, \"Lord, if it's you, tell me to come.\" Jesus says, \"Come.\" Peter climbs over the side and takes his first amazed steps on the water.",
+   "file": "walks-on-water-02.mp4",
+   "note": "Gemini extended clip 01 in the same chat: -02 is 20 s; seconds 0-10 repeat clip 01, use seconds 10-20 for shot 2."
   },
   {
    "n": 3,

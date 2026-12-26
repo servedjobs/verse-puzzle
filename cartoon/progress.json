@@ -1,6 +1,6 @@
 {
  "next_story": 1,
- "next_shot": 1,
+ "next_shot": 3,
  "clips_per_day": 3,
  "log": [
   {
@@ -10,6 +10,10 @@
   {
    "date": "2026-12-25",
    "note": "Erik changed the plan: one 30-second video per day (3 clips of 10 s) matching that day's Daily story; stories follow the calendar in stories.json starting 2026-12-26. Two vertical tries of shot 1 errored in Gemini (likely today's limit)."
+  },
+  {
+   "date": "2026-12-25",
+   "note": "Run for 2026-12-26 (walks-on-water): shot 1 made (first try errored, shorter prompt worked) and passed; shot 2 made as a 10 s extension of shot 1 (file is 20 s, use 10-20 s) and passed. Shot 3 hit 'You're out of videos for now - available again Dec 25 at 9:25 PM' (the limit looks rolling, not midnight); shorter retry also blocked. Video not finished; next run finishes shot 3 first."
   }
  ]
 }
