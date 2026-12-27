@@ -1,6 +1,6 @@
 {
- "next_story": 2,
- "next_shot": 2,
+ "next_story": 3,
+ "next_shot": 1,
  "clips_per_day": 3,
  "log": [
   {
@@ -26,6 +26,10 @@
   {
    "date": "2026-12-26",
    "note": "Run for 2026-12-27 (creation-light, Genesis 1:1-5): shot 1 (v1-2) first try errored, shorter prompt worked; 10 s, 720x1280 portrait, dark formless waters with wind, passed (narration audio present; words not machine-checked). Shot 2 (v3-4) made as a follow-up extension (20 s file) but REJECTED: it shows a sun disc, clouds and a few stars, and Genesis puts sun and stars on day 4 (vv14-16); kept as creation-light-02-rejected-sun.mp4. Shot 2/3 prompts now say no sun, moon, stars or clouds. Branched the chat at clip 1 to remake shot 2, then hit 'You're out of videos for now - available again on Dec 26 at 9:25 PM'. Video not finished; next run makes shots 2 and 3 from the branch chat."
+  },
+  {
+   "date": "2026-12-26",
+   "note": "9:35 PM PT follow-up: limit had reopened. Shot 2 remade from the clip-1 branch with 'no sun, moon, stars or clouds': soft sourceless glow, passed (creation-light-02.mp4, 20 s). Shot 3 first try REJECTED (stars at night, sun disc at morning; kept as creation-light-03-rejected-stars-sun.mp4). Branched at clip 2 and remade with a stricter prompt: morning glow fine but faint stars still at about 21-26 s, so removed them in editing with a median filter on the sky from 19.5-27 s only. Finished creation-light.mp4 = clip 03 (30.0 s, already holds clips 1-2), 1080x1920, its own audio, saved to finished/ and sent to Erik. Narration has sound throughout; words not machine-checked. Tip: Veo keeps adding sun/stars to creation scenes; check every sky."
   }
  ]
 }

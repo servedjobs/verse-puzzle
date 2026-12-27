@@ -17,17 +17,20 @@
   {
    "n": 2,
    "verses": "3-4",
-   "done": false,
+   "done": true,
    "mode": "extend",
-   "prompt": "Extend this video: continue the same shot over the same dark waters, no cut, no text on screen. No sun, no moon, no stars, no clouds: the light has no visible source. A powerful, gentle voice says: \"Let there be light.\" Brilliant warm light floods out across the dark waters and fills the empty sky as the camera rises. The calm narrator says: \"And there was light. And God saw the light, that it was good: and God divided the light from the darkness.\""
+   "prompt": "Extend this video: continue the same shot over the same dark waters, no cut, no text on screen. No sun, no moon, no stars, no clouds: the light has no visible source. A powerful, gentle voice says: \"Let there be light.\" Brilliant warm light floods out across the dark waters and fills the empty sky as the camera rises. The calm narrator says: \"And there was light. And God saw the light, that it was good: and God divided the light from the darkness.\"",
+   "file": "creation-light-02.mp4 (20 s, contains clip 1)"
   },
   {
    "n": 3,
    "verses": "5",
-   "done": false,
+   "done": true,
    "mode": "extend",
-   "prompt": "Continue the same shot. No sun, moon, stars or clouds. The light and the darkness part across the sky into day on one side and night on the other, then the glow slowly fades to evening and rises again as morning over the waters. The narrator says: \"And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.\""
+   "prompt": "Extend this video: continue the same shot, no cut, no text on screen. The sky stays completely empty: absolutely no stars, no sun disc, no moon, no clouds. The soft sourceless glow dims to a plain, starless blue-black night over the waters, then a soft even glow returns across the whole sky as morning, with no sun. The calm narrator says: \"And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.\"",
+   "file": "creation-light-03.mp4 (30 s, whole video)"
   }
  ],
- "gemini_chat": "Branch of \"Creation of Earth\" (gemini.google.com/app/2fe47dfdb4cbfc7f) holds clip 1 only; extend from there."
+ "gemini_chat": "Final chain: \"Branch • Branch • Creation of Earth\" (gemini.google.com/app/cc09b9578d92ebde).",
+ "finished": "finished/creation-light.mp4"
 }
