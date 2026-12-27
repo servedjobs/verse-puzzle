@@ -2029,6 +2029,8 @@ function renderAdvent(){
 }
 
 /* ---- Advent calendar tracker ---- */
+// Advent and Christmas cards show from Nov 1 through Jan 10 (around the Baptism of the Lord), then hide until next Advent.
+function advSeason(){ const d = new Date(), m = d.getMonth() + 1; return m >= 11 || (m === 1 && d.getDate() <= 10); }
 const ADC_START = "2026-11-29";
 const ADC = [["Isaiah",40,3],["Isaiah",2,5],["Romans",13,11],["Isaiah",64,8],["Isaiah",35,4],["Isaiah",7,14],["Micah",5,2],["Isaiah",9,2],["Zephaniah",3,17],["Isaiah",40,5],["Malachi",3,1],["Isaiah",11,1],["Isaiah",52,7],["1 Thessalonians",5,16],["Isaiah",61,1],["Jeremiah",33,15],["Titus",2,11],["Isaiah",60,1],["Luke",1,30],["Luke",1,35],["Luke",1,38],["Luke",1,46],["Luke",1,78],["Matthew",1,23],["Isaiah",9,6],["Luke",2,10]];
 let ADD = {days: {}}; try{ ADD = Object.assign(ADD, JSON.parse(localStorage.getItem("pc_adc") || "{}")); }catch(e){}
@@ -2084,14 +2086,14 @@ function renderPray(){
   view.innerHTML = `<div class="stack"><div class="hello"><h1>Pray</h1><p>Sit in your chair. Pick one.</p></div>
     ${prHowCardHTML()}
     ${prBrigCardHTML()}
-    <button class="card pr-opt adv-card" id="prAdv"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("sun")}</div><div style="flex:1;min-width:0"><span class="label">Advent and Christmas</span><h3>Advent prayer plan</h3><p class="muted small" style="margin:2px 0 0">6 weeks, from Fr. Gregg. ${ad ? "Up next: " + esc(ad.lab) + "." : "All 18 sessions done."}</p></div></button>
-    ${adcHTML()}
+    ${advSeason() ? `<button class="card pr-opt adv-card" id="prAdv"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic("sun")}</div><div style="flex:1;min-width:0"><span class="label">Advent and Christmas</span><h3>Advent prayer plan</h3><p class="muted small" style="margin:2px 0 0">6 weeks, from Fr. Gregg. ${ad ? "Up next: " + esc(ad.lab) + "." : "All 18 sessions done."}</p></div></button>` : ""}
+    ${advSeason() ? adcHTML() : ""}
     ${Object.keys(PR_LIST).map(k => `<button class="card pr-opt ${k === prSel ? "sel" : ""}" data-p="${k}"><div class="logo-tile" style="width:44px;height:44px;border-radius:12px">${ic(PR_LIST[k][2])}</div><div style="flex:1;min-width:0"><h3>${esc(PR_LIST[k][0])}</h3><p class="muted small" style="margin:2px 0 0">${k === "rosary" ? esc(MYST[prMyst()][0]) + " today. " : ""}${esc(PR_LIST[k][1])}</p></div></button>`).join("")}
     <button class="btn primary block" id="prBegin">Begin</button>
     <p class="muted small" style="text-align:center;margin:0">Finishing a prayer counts as your day.</p></div>`;
   view.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { prSel = b.dataset.p; renderPray(); });
   view.querySelectorAll("[data-adc]").forEach(b => b.onclick = () => { const i = +b.dataset.adc; if(todayKey(adcDate(i)) > todayKey()) return; adcOpen = adcOpen === i ? null : i; renderPray(); });
-  $("#prAdv").onclick = () => { prAdvOn = true; advSel = null; renderPray(); };
+  if($("#prAdv")) $("#prAdv").onclick = () => { prAdvOn = true; advSel = null; renderPray(); };
   $("#prBegin").onclick = prStart;
   $("#prHow").onclick = () => { prHowOn = true; renderPray(); };
   $("#prBrig").onclick = () => { prBrigOn = true; renderPray(); };
