@@ -14,6 +14,8 @@ Format: **vertical 9:16 (Portrait)**. Clips are saved on Erik's Mac in `~/Downlo
 - **Jesus**: man in his early 30s, shoulder-length wavy dark brown hair, short dark beard, warm brown eyes, kind face, cream-white robe with a light blue sash over one shoulder, sandals.
 - **Peter**: strong fisherman in his 40s, short curly black-and-grey hair, full black-and-grey beard, brown wool tunic with rope belt.
 - **Disciples (group)**: men in plain brown, tan and grey tunics, some with head cloths; one is a young beardless man (John).
+- **Adam**: young man about 25, olive skin, short dark curly hair, short dark beard, kind brown eyes, strong build, modestly covered by leaves.
+- **Eve**: young woman about 22, olive skin, long dark wavy hair to her waist, warm brown eyes, gentle smile, modestly covered by her long hair and leaves.
 - New characters: write their description the first time they appear in `shots/<id>.json` under `"cast"`, and reuse it word for word in every shot.
 
 ## Content rules (from Erik, always)
@@ -36,3 +38,10 @@ Format: **vertical 9:16 (Portrait)**. Clips are saved on Erik's Mac in `~/Downlo
 - God the Father is never shown as a person. Show His word through light, wind or a voice, as the text describes.
 - Before saving a clip, compare it with the verses. If it shows anything the passage doesn't say, or leaves out an action the passage includes, reject it and make it again.
 - `shots/<id>.json` gets `"passage"` (the reference) and `"kjv"` (the exact verse text), and each shot gets `"verses"`.
+
+## People on screen (Erik, 12/27: "Terribly boring video - we need people in the video")
+
+- Every video must show the story's people on screen nearly the whole time: faces, emotion, actions, and their own Bible words.
+- Choose a passage where people act and speak. Never choose a passage with no people (like Genesis 1 days 1-5).
+- Frame it like a film: close-ups on faces when someone speaks, medium shots for action, and real movement.
+- Adam and Eve are always shown modestly: framed from the shoulders up or covered by long hair and leaves.

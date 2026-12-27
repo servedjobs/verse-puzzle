@@ -30,6 +30,10 @@
   {
    "date": "2026-12-26",
    "note": "9:35 PM PT follow-up: limit had reopened. Shot 2 remade from the clip-1 branch with 'no sun, moon, stars or clouds': soft sourceless glow, passed (creation-light-02.mp4, 20 s). Shot 3 first try REJECTED (stars at night, sun disc at morning; kept as creation-light-03-rejected-stars-sun.mp4). Branched at clip 2 and remade with a stricter prompt: morning glow fine but faint stars still at about 21-26 s, so removed them in editing with a median filter on the sky from 19.5-27 s only. Finished creation-light.mp4 = clip 03 (30.0 s, already holds clips 1-2), 1080x1920, its own audio, saved to finished/ and sent to Erik. Narration has sound throughout; words not machine-checked. Tip: Veo keeps adding sun/stars to creation scenes; check every sky."
+  },
+  {
+   "date": "2026-12-27",
+   "note": "Erik on creation-light: 'terribly boring - we need people in the video'. Do not use creation-light. New rule: people on screen nearly the whole time; passages with no people are not used. Cast added: Adam, Eve. creation-eve (Genesis 2:21-23) written for tonight."
   }
  ]
 }
