@@ -1,6 +1,6 @@
 {
  "next_story": 2,
- "next_shot": 1,
+ "next_shot": 2,
  "clips_per_day": 3,
  "log": [
   {
@@ -22,6 +22,10 @@
   {
    "date": "2026-12-26",
    "note": "Erik: walks-on-water video is terrible, do NOT post it: it didn't match the Bible and jumped around. New rules in README (one passage, exact KJV words, one continuous scene using Extend). walks-on-water to be remade later as Matthew 14:25-27 (or 28-31) under the new rules."
+  },
+  {
+   "date": "2026-12-26",
+   "note": "Run for 2026-12-27 (creation-light, Genesis 1:1-5): shot 1 (v1-2) first try errored, shorter prompt worked; 10 s, 720x1280 portrait, dark formless waters with wind, passed (narration audio present; words not machine-checked). Shot 2 (v3-4) made as a follow-up extension (20 s file) but REJECTED: it shows a sun disc, clouds and a few stars, and Genesis puts sun and stars on day 4 (vv14-16); kept as creation-light-02-rejected-sun.mp4. Shot 2/3 prompts now say no sun, moon, stars or clouds. Branched the chat at clip 1 to remake shot 2, then hit 'You're out of videos for now - available again on Dec 26 at 9:25 PM'. Video not finished; next run makes shots 2 and 3 from the branch chat."
   }
  ]
 }
