@@ -12,21 +12,22 @@
   {
    "n": 1,
    "verses": "21",
-   "done": false,
+   "done": true,
    "mode": "new",
    "prompt": "Lush garden of Eden at golden hour. Adam lies down beneath a great tree and his eyes close in a deep, peaceful sleep. A soft warm light from above rests gently over his side. Close-up of his calm sleeping face, then a slow pull back. Narrator: \"And the LORD God caused a deep sleep to fall upon Adam, and he slept: and he took one of his ribs, and closed up the flesh instead thereof.\""
   },
   {
    "n": 2,
    "verses": "22",
-   "done": false,
+   "done": true,
    "mode": "extend",
-   "prompt": "Continue the same shot. Beside the sleeping Adam the light glows brighter and a woman, Eve, appears within it and rises to her feet, looking around in wonder. The light gently leads her toward Adam as he begins to wake. Narrator: \"And the rib, which the LORD God had taken from the man, made he a woman, and brought her unto the man.\""
+   "prompt": "Extend this video: same shot. A soft glow beside the sleeping Adam brightens, and a young woman, Eve, appears in it: long dark wavy hair, warm brown eyes, gentle smile, wearing a simple long dress woven of green leaves. She looks around in wonder, and the light gently leads her toward Adam. Calm narrator: \"And the rib, which the LORD God had taken from the man, made he a woman, and brought her unto the man.\" No text.",
+   "note": "First wording ('modestly covered by her long hair and leaves') was refused by Gemini as 'sexual situations'; the take that worked dresses Eve in 'a simple long dress woven of green leaves'."
   },
   {
    "n": 3,
    "verses": "23",
-   "done": false,
+   "done": true,
    "mode": "extend",
    "prompt": "Continue the same shot. Adam sits up, sees Eve, and his face fills with joy and amazement. He stands, takes both her hands, and says warmly, \"This is now bone of my bones, and flesh of my flesh: she shall be called Woman, because she was taken out of Man.\" Close-up of Eve smiling back at him."
   }
