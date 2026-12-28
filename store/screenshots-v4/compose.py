@@ -54,5 +54,6 @@ def make(W,H,out,scale):
         im.paste(frame,(x,y),fm)
         im.save(f'{out}/{n}-{src}.png',optimize=False)
 make(1290,2796,'out/ios',1.0)
-make(1080,2160,'out/play',0.82)
+make(1080,1920,'out/play',0.82)
+make(1206,2622,'out/ios1206',0.935)
 print('ok')
