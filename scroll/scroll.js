@@ -235,7 +235,7 @@ function renderAdvent(){
 
 /* ---- Advent calendar tracker ---- */
 // Advent and Christmas cards show from Nov 1 through Jan 10 (around the Baptism of the Lord), then hide until next Advent.
-function advSeason(){ const d = new Date(), m = d.getMonth() + 1; return m >= 11 || (m === 1 && d.getDate() <= 10); }
+function advSeason(){ const d = new Date(), m = d.getMonth() + 1, day = d.getDate(); return (m === 11 && day >= 13) || (m === 12 && day <= 24); } // Advent cards show only from 6 weeks before Christmas to Christmas Eve
 const ADC_START = "2026-11-29";
 const ADC = [["Isaiah",40,3],["Isaiah",2,5],["Romans",13,11],["Isaiah",64,8],["Isaiah",35,4],["Isaiah",7,14],["Micah",5,2],["Isaiah",9,2],["Zephaniah",3,17],["Isaiah",40,5],["Malachi",3,1],["Isaiah",11,1],["Isaiah",52,7],["1 Thessalonians",5,16],["Isaiah",61,1],["Jeremiah",33,15],["Titus",2,11],["Isaiah",60,1],["Luke",1,30],["Luke",1,35],["Luke",1,38],["Luke",1,46],["Luke",1,78],["Matthew",1,23],["Isaiah",9,6],["Luke",2,10]];
 let ADD = {days: {}}; try{ ADD = Object.assign(ADD, JSON.parse(localStorage.getItem("pc_adc") || "{}")); }catch(e){}
