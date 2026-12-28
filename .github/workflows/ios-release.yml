@@ -4,11 +4,15 @@ name: iOS release (App Store Connect upload)
 # Run: Actions > iOS release > Run workflow (pick the branch), or push a tag starting with ios-.
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Mac runner label'
+        default: 'macos-26'
   push:
     tags: ['ios-*']
 jobs:
   upload:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
