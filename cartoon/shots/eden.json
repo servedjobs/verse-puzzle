@@ -1,0 +1,35 @@
+{
+ "id": "eden",
+ "title": "Driven out of Eden",
+ "ref": "Genesis 3",
+ "passage": "Genesis 3:11-13",
+ "kjv": "11 And he said, Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat? 12 And the man said, The woman whom thou gavest to be with me, she gave me of the tree, and I did eat. 13 And the LORD God said unto the woman, What is this that thou hast done? And the woman said, The serpent beguiled me, and I did eat.",
+ "cast": [
+  "Adam",
+  "Eve"
+ ],
+ "note": "Chosen over 3:23-24 (the expulsion itself) because 3:11-13 has Adam and Eve on screen speaking their own words; 3:23-24 has no lines for them. Adam and Eve wear the fig-leaf clothing of 3:7 (the cast's leaf clothing). God is only a voice and warm light among the trees.",
+ "shots": [
+  {
+   "n": 1,
+   "verses": "11",
+   "mode": "new",
+   "done": false,
+   "prompt": "Garden of Eden in the cool of the day, among tall trees. Adam and Eve, both wearing simple clothing woven of green leaves, step slowly out from behind the trees, heads bowed, ashamed and afraid. A warm light shines through the branches and a deep calm voice speaks from it: \"Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat?\" Close-up of Adam's worried face. No sun or stars visible."
+  },
+  {
+   "n": 2,
+   "verses": "12",
+   "mode": "extend",
+   "done": false,
+   "prompt": "Extend this video: same shot. Adam looks up toward the light, then turns and points at Eve beside him. Close-up of Adam as he says, \"The woman whom thou gavest to be with me, she gave me of the tree, and I did eat.\" Eve lowers her eyes, hurt."
+  },
+  {
+   "n": 3,
+   "verses": "13",
+   "mode": "extend",
+   "done": false,
+   "prompt": "Extend this video: same shot. The warm light turns toward Eve and the deep calm voice asks, \"What is this that thou hast done?\" Close-up of Eve, tears in her eyes, as she answers softly, \"The serpent beguiled me, and I did eat.\" Adam and Eve stand together in sorrow."
+  }
+ ]
+}
