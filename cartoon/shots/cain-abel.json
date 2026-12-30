@@ -1,0 +1,35 @@
+{
+ "id": "cain-abel",
+ "title": "Cain and Abel",
+ "ref": "Genesis 4",
+ "passage": "Genesis 4:8-10",
+ "kjv": "8 And Cain talked with Abel his brother: and it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him. 9 And the LORD said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother's keeper? 10 And he said, What hast thou done? the voice of thy brother's blood crieth unto me from the ground.",
+ "cast": {
+  "Cain": "Cain: man about 30, olive skin, thick black hair tied back, heavy black beard, deep-set dark eyes, broad shoulders, rough brown wool tunic with a leather belt, a farmer's dusty hands.",
+  "Abel": "Abel: man about 26, olive skin, short wavy light-brown hair, short light-brown beard, gentle hazel eyes, slim build, cream wool tunic with a sheepskin over one shoulder, holding a wooden shepherd's staff."
+ },
+ "note": "Chosen over 4:3-5 (the offerings) because 4:8-10 has Cain speaking his own words. The killing is shown with restraint (no blood, no weapon, no gore): Cain rises against Abel, Abel falls out of frame. God is only a deep voice and wind over the field.",
+ "shots": [
+  {
+   "n": 1,
+   "verses": "8",
+   "mode": "new",
+   "done": false,
+   "prompt": "An open grassy field at dusk. Cain and Abel walk side by side, talking; Abel smiles gently, Cain's face is dark and angry. A calm narrator says: \"And Cain talked with Abel his brother: and it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him.\" Cain suddenly turns and rises up against Abel; Abel falls into the tall grass out of frame. No blood, no weapon. Close-up of Cain's shocked face. No sun or stars visible."
+  },
+  {
+   "n": 2,
+   "verses": "9",
+   "mode": "extend",
+   "done": false,
+   "prompt": "Extend this video: same shot. Cain stands alone in the field. Wind stirs the grass and a deep calm voice speaks from above: \"Where is Abel thy brother?\" Cain looks up, afraid, then turns away. Close-up of Cain as he answers coldly, \"I know not: Am I my brother's keeper?\""
+  },
+  {
+   "n": 3,
+   "verses": "10",
+   "mode": "extend",
+   "done": false,
+   "prompt": "Extend this video: same shot. The wind grows stronger and the deep calm voice says, \"What hast thou done? the voice of thy brother's blood crieth unto me from the ground.\" Close-up of Cain's face as guilt and horror fill it; he falls to his knees in the grass and covers his face with his hands. No blood shown."
+  }
+ ]
+}

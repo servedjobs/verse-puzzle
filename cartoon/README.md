@@ -16,6 +16,8 @@ Format: **vertical 9:16 (Portrait)**. Clips are saved on Erik's Mac in `~/Downlo
 - **Disciples (group)**: men in plain brown, tan and grey tunics, some with head cloths; one is a young beardless man (John).
 - **Adam**: young man about 25, olive skin, short dark curly hair, short dark beard, kind brown eyes, strong build, modestly covered by leaves.
 - **Eve**: young woman about 22, olive skin, long dark wavy hair to her waist, warm brown eyes, gentle smile, wearing a simple long dress woven of green leaves. (Gemini refuses "covered by her long hair and leaves".)
+- **Cain**: man about 30, olive skin, thick black hair tied back, heavy black beard, deep-set dark eyes, broad shoulders, rough brown wool tunic with a leather belt, a farmer's dusty hands.
+- **Abel**: man about 26, olive skin, short wavy light-brown hair, short light-brown beard, gentle hazel eyes, slim build, cream wool tunic with a sheepskin over one shoulder, holding a wooden shepherd's staff.
 - New characters: write their description the first time they appear in `shots/<id>.json` under `"cast"`, and reuse it word for word in every shot.
 
 ## Content rules (from Erik, always)
