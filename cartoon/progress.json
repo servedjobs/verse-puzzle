@@ -58,6 +58,10 @@
   {
    "date": "2026-12-29",
    "note": "9:35 PM PT follow-up (cain-abel, Genesis 4:8-10): shot 1 made new in Gemini chat 'Cain and Abel' (10 s, 720x1280) and PASSED: both brothers on screen, they walk and talk, Cain turns on Abel with no blood or weapon, ends on Cain's stunned close-up; faint dusk stars in the last 2 s (not against Genesis 4). Saved cain-abel-01.mp4. No Extend button again; shot 2 sent as 'Extend this video:' follow-up, which ran ~20 min then failed with 'experiencing unusually high traffic ... at full capacity'. Shorter retry failed with 'I seem to be encountering an error'. No quota banner, so Gemini gave no return time. Video not finished; next run extends from clip 1 in the same chat (shots 2-3)."
+  },
+  {
+   "date": "2026-12-30",
+   "note": "6:15 AM PT retry (cain-abel): in the same 'Cain and Abel' chat, shot 2 full prompt hit 'at full capacity' again; shorter follow-up ('Extend this video: a deep voice from above asks Cain, ...') worked (20 s) and passed: Cain alone, light rays from above, no figure, close-up answer. Shot 3 full prompt errored; shorter follow-up worked (30 s) and passed: voice from the light, Cain's guilty close-up, kneels and covers his face, no blood. Finished cain-abel.mp4 = clip 03 scaled to 1080x1920 with its own audio, 30.0 s, saved to finished/ and sent to Erik. Faint dusk stars in the sky (not against Genesis 4). Spoken words not machine-checked. Tip: when Gemini says 'full capacity', a shorter follow-up in the same chat often goes through."
   }
  ]
 }
