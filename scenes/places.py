@@ -21,6 +21,7 @@ PL = {
  "edom": ("The wilderness by Edom", 30.6, 35.45, "Where the bronze serpent was lifted up."),
  "moab": ("Plains of Moab", 31.82, 35.66, "East of the Jordan, across from Jericho."),
  "jordan": ("The Jordan River", 31.84, 35.55, "Israel crossed here, Elijah was taken up, and Jesus was baptized."),
+ "machaerus": ("Machaerus", 31.567, 35.624, "Herod’s fortress by the Dead Sea, where an early historian says John was held."),
  "jericho": ("Jericho", 31.87, 35.44, "Ancient city by the Jordan."),
  "gibeon": ("Gibeon", 31.85, 35.18, "Where the sun stood still for Joshua."),
  "tabor": ("Mount Tabor", 32.687, 35.39, "Deborah’s battle began here, and tradition says Jesus was transfigured here."),
