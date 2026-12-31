@@ -1,8 +1,6 @@
 name: Fetch extra story art
 on:
-  push:
-    branches: [prayerchair]
-    paths: [".github/workflows/fetch-extra.yml", "scenes/fetch_extra.py", "scenes/art/picks.json", "scenes/art/override.json"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

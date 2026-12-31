@@ -105,12 +105,12 @@ S = [
  ("new-jerusalem", "Dore nwe jeruzalem grt.jpg", "The New Jerusalem", ("Revelation",21,4,4), "No more tears. No more death. No more pain."),
 ]
 
-# 50 more stories (scenes/more_b*.py): each placed right after the story named in its AFTER map.
+# 50 more stories (scenes/more_[bc]*.py): each placed right after the story named in its AFTER map.
 import glob as _g, importlib as _il, os as _o, sys as _s
 _d = _o.path.dirname(_o.path.abspath(__file__))
 if _d not in _s.path: _s.path.insert(0, _d)
 PLACE = {}
-for _f in sorted(_g.glob(_o.path.join(_d, 'more_b*.py'))):
+for _f in sorted(_g.glob(_o.path.join(_d, 'more_[bc]*.py'))):
     _m = _il.import_module(_o.path.basename(_f)[:-3])
     for _sid, _img, _t, _r, _h, _pl in _m.NEW:
         _ids = [x[0] for x in S]; _i = _ids.index(_m.AFTER[_sid]) + 1

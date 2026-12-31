@@ -14,11 +14,11 @@ picks = json.load(open("scenes/art/picks.json"))
 over = json.load(open("scenes/art/override.json")) if os.path.exists("scenes/art/override.json") else {}
 picks.update(over)
 newids = set()
-for f in ("more_b5", "more_b6", "more_b7"):
+for f in ("more_b5", "more_b6", "more_b7", *sorted(os.path.basename(x)[:-3] for x in glob.glob("scenes/more_c*.py"))):
     newids |= {x[0] for x in importlib.import_module(f).NEW}
 out = "www/scenes"; os.makedirs(f"{out}/x", exist_ok=True)
-man = json.load(open(f"{out}/manifest.json")); xm = {}
-for _f in glob.glob(f"{out}/x/*.jpg"): os.remove(_f)
+man = json.load(open(f"{out}/manifest.json")); xm = json.load(open(f"{out}/x.json"))
+if not os.environ.get("ALL"): picks = {k: v for k, v in picks.items() if k not in man or not os.path.exists(f"{out}/{k}.jpg")}  # only stories with no picture yet
 names = sorted({n for v in picks.values() for n in v})
 url = {}
 for i in range(0, len(names), 40):
@@ -62,5 +62,5 @@ for p in range(0, len(ids), 24):
         fs = [f"{out}/{sid}.jpg"] + [f"{out}/x/{sid}-{i}.jpg" for i in range(xm.get(sid, 0))]
         for c, f in enumerate(fs[:4]):
             t = Image.open(f); t.thumbnail((cw - 4, chh - 4)); sh.paste(t, (c * cw + 2, r * chh + 2))
-    sh.save(f"scenes/art/sheet_{p // 24:02d}.jpg", quality=60)
+    sh.save(f"scenes/art/newsheet_{p // 24:02d}.jpg", quality=60)
 print("done")

@@ -1,0 +1,26 @@
+name: New stories (pictures and narration)
+on:
+  push:
+    branches: [prayerchair]
+    paths: ["scenes/more_c*.py", "voice/make_new.py", ".github/workflows/new-stories.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: new-stories
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q pillow numpy && python scenes/fetch_extra.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add www/scenes scenes/art && (git diff --cached --quiet || git commit -m "New story pictures [skip ci]") && git pull --rebase -q && git push
+      - run: pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile
+      - run: python voice/make_new.py
+      - run: |
+          git add www/scenes && (git diff --cached --quiet || git commit -m "New story narration [skip ci]") && git pull --rebase -q && git push
