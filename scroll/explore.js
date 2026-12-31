@@ -1,7 +1,6 @@
 /* ---- Bible tab "Explore": a big Bible stories card, then a list. Plus "Today's Bible story" on Daily ---- */
-function storyToday(){ const k = todayKey(); S.scnDay = S.scnDay || {};
-  if(S.scnDay.d !== k || !SCENES.find(s => s.id === S.scnDay.id)){ const q = scQueue(); S.scnDay = {d: k, id: SCENES[q.length ? q[0] : Math.floor(Math.random() * SCENES.length)].id}; save(); }
-  return SCENES.find(s => s.id === S.scnDay.id); }
+function storyToday(){ return storyFor(new Date()); }
+function storyNext(){ const t = storyToday(), q = scQueue().map(k => SCENES[k]).filter(x => x.id !== t.id); return q[0] || t; }
 const storyMins = s => WN && WN[s.id] ? Math.max(1, Math.round(WN[s.id].dur / 60)) : 4;
 function playStory(s){ wLoad().then(() => { S.scn = S.scn || {}; const h = S.scn.heard || (S.scn.heard = []); if(!h.includes(s.id)){ h.push(s.id); save(); } openWatch(s); }); }
 function exploreHTML(){ const s = storyToday(), g = (S.vs && S.vs.g) || 0, heard = ((S.scn && S.scn.heard) || []).includes(s.id);
@@ -16,7 +15,7 @@ function exploreHTML(){ const s = storyToday(), g = (S.vs && S.vs.g) || 0, heard
       ${row("openBibleMap", "jordan", "Bible map", "Where Jesus traveled and where every story happened")}
     </div>`; }
 function bindExplore(){ const s = storyToday(), heard = ((S.scn && S.scn.heard) || []).includes(s.id);
-  const p = $("#exPlay"); if(p) p.onclick = () => { if(heard){ const q = scQueue(); S.scnDay.id = SCENES[q.length ? q[0] : 0].id; save(); } playStory(storyToday()); };
+  const p = $("#exPlay"); if(p) p.onclick = () => { playStory(heard ? storyNext() : s); };
   const a = $("#exAll"); if(a) a.onclick = openScenes;
   const m = $("#openBibleMap"); if(m) m.onclick = () => openBibleMap(); }
 function storyTodayHTML(){ const s = storyToday(), heard = ((S.scn && S.scn.heard) || []).includes(s.id);

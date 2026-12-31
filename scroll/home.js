@@ -10,7 +10,7 @@ const WITH_IC = {
   users: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5M15 15.5c2.5 0 4.5 1.5 5.5 4.5"/>'};
 const wIc = k => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WITH_IC[k]}</svg>`;
 const withMode = k => k === "spouse" ? "couple" : k === "solo" ? "solo" : "group";
-function withSet(k){ S.with = k; const st = stS(); st.mode = withMode(k); if(S.name && !st.names[st.mode][0]) st.names[st.mode][0] = S.name; save(); }
+function withSet(k){ S.with = k; if(k === "spouse" && !S.status) S.status = "couple"; const st = stS(); st.mode = withMode(k); if(S.name && !st.names[st.mode][0]) st.names[st.mode][0] = S.name; save(); }
 function homeNames(){ if(S.with !== "spouse") return S.name || ""; const n = (stS().names.couple || []).map(x => String(x || "").trim()).filter(Boolean); return n.length === 2 ? n.join(" and ") : (S.name || n[0] || ""); }
 
 function askWith(force){
