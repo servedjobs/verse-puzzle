@@ -62,6 +62,10 @@
   {
    "date": "2026-12-30",
    "note": "6:15 AM PT retry (cain-abel): in the same 'Cain and Abel' chat, shot 2 full prompt hit 'at full capacity' again; shorter follow-up ('Extend this video: a deep voice from above asks Cain, ...') worked (20 s) and passed: Cain alone, light rays from above, no figure, close-up answer. Shot 3 full prompt errored; shorter follow-up worked (30 s) and passed: voice from the light, Cain's guilty close-up, kneels and covers his face, no blood. Finished cain-abel.mp4 = clip 03 scaled to 1080x1920 with its own audio, 30.0 s, saved to finished/ and sent to Erik. Faint dusk stars in the sky (not against Genesis 4). Spoken words not machine-checked. Tip: when Gemini says 'full capacity', a shorter follow-up in the same chat often goes through."
+  },
+  {
+   "date": "2026-12-30",
+   "note": "7:34 PM PT run for 2026-12-31 (noah-ark): wrote shots/noah-ark.json, Genesis 6:13-14 (God's command to Noah to make the ark; Noah never speaks in Gen 6-8, so Noah is on screen in close-ups reacting while God is only a voice and light). Added Noah to README cast. Gemini in Chrome was signed out and Google asked Erik to sign in again ('Verify it's you'). No one was there to sign in, so no clips were made. Next run makes all 3 shots once Erik signs in."
   }
  ]
 }
