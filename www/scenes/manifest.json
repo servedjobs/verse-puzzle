@@ -1441,8 +1441,8 @@
  },
  "brothers-bow": {
   "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 041.png",
-  "w": 945,
-  "h": 777
+  "w": 900,
+  "h": 712
  },
  "benjamin-cup": {
   "file": "La coupe retrouvée (Genesis 44 12) • invenit James Tissot • pinxit James Tissot • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
@@ -1553,5 +1553,195 @@
   "file": "Ruth emporte le blé (Ruth 3 15) • invenit James Tissot • pinxit Auguste-François Gorguet • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
   "w": 788,
   "h": 1100
+ },
+ "samson-birth": {
+  "file": "L'ange monte vers le ciel (Judges 13 20) • invenit James Tissot • pinxit James Tissot • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 859,
+  "h": 1200
+ },
+ "psalm-23": {
+  "file": "David chantant (Psalm 57 7) • invenit James Tissot • pinxit Michel Simonidy • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 787,
+  "h": 1200
+ },
+ "ark-captured": {
+  "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 088.png",
+  "w": 900,
+  "h": 705
+ },
+ "ebenezer": {
+  "file": "070.The Ark Is Returned to Beth-shemesh.jpg",
+  "w": 900,
+  "h": 708
+ },
+ "wants-king": {
+  "file": "Samuel à Ramatha (1 Samuel 8 4) • invenit James Tissot • pinxit Charles Hoffbauer • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 900,
+  "h": 788
+ },
+ "jonathan-climb": {
+  "file": "Jonathas à l'assaut du camp des Philistines (1 Samuel 14 11) • invenit James Tissot • pinxit Michel Simonidy • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 750,
+  "h": 1200
+ },
+ "saul-rejected": {
+  "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 091.png",
+  "w": 900,
+  "h": 731
+ },
+ "jonathan-arrow": {
+  "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 094.png",
+  "w": 900,
+  "h": 718
+ },
+ "abigail": {
+  "file": "Abigail se prosterne devant David (1 Samuel 25 23) • invenit James Tissot • pinxit James Tissot et alia • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 900,
+  "h": 701
+ },
+ "spear-jug": {
+  "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 095.png",
+  "w": 900,
+  "h": 760
+ },
+ "ziklag": {
+  "file": "Les femmes de Siceleg emmenées en captivité (1 Samuel 30 2) • invenit James Tissot • pinxit Louis de Parys • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 900,
+  "h": 621
+ },
+ "mephibosheth": {
+  "file": "And David said unto him.jpg",
+  "w": 900,
+  "h": 821
+ },
+ "bethlehem-water": {
+  "file": "Trois des braves de David (1 Chronicles 11 15) • invenit James Tissot • pinxit Georges Bertin Scott • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 900,
+  "h": 903
+ },
+ "araunah": {
+  "file": "Un ange apparut (1 Chronicles 21 16) • invenit James Tissot • pinxit Georges Bertin Scott • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 610,
+  "h": 1200
+ },
+ "glory-temple": {
+  "file": "La dédicace par Salomon du temple (1 Kings 10 2) • invenit James Tissot • pinxit Michel Simonidy • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 872,
+  "h": 1200
+ },
+ "elisha-called": {
+  "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 119.png",
+  "w": 876,
+  "h": 725
+ },
+ "naboth": {
+  "file": "Jézabel conseille son mari (1 Kings 21 7) • invenit James Tissot • pinxit Charles Hoffbauer • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 885,
+  "h": 1200
+ },
+ "jehoshaphat": {
+  "file": "103.The Ammonite and Moabite Armies Are Destroyed.jpg",
+  "w": 900,
+  "h": 1131
+ },
+ "widows-oil": {
+  "file": "Op advies van Elisa vult de weduwe geleende kruiken met olie, RP-P-OB-45.900.jpg",
+  "w": 900,
+  "h": 676
+ },
+ "shunammite": {
+  "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 120.png",
+  "w": 900,
+  "h": 734
+ },
+ "naaman": {
+  "file": "Pieter Fransz. de Grebber - Elisha Refusing Gifts from Naaman - WGA10388.jpg",
+  "w": 900,
+  "h": 608
+ },
+ "floating-axe": {
+  "file": "Syria from the saddle (1896) (14590815038).jpg",
+  "w": 900,
+  "h": 639
+ },
+ "chariots-around": {
+  "file": "148.The Army Appears in the Heavens.jpg",
+  "w": 900,
+  "h": 715
+ },
+ "four-lepers": {
+  "file": "096.A Famine in Samaria.jpg",
+  "w": 900,
+  "h": 1155
+ },
+ "hidden-prince": {
+  "file": "Athalie et Joas (2 Kings 11 14) • invenit James Tissot • pinxit Charles Hoffbauer • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 900,
+  "h": 938
+ },
+ "hezekiah-tears": {
+  "file": "David priant la nuit (Psalm 77 6) • invenit James Tissot • pinxit Michel Simonidy • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 900,
+  "h": 808
+ },
+ "manasseh": {
+  "file": "Koning Manasse in de gevangenis Boetedoening en berouw in het Oude Testament en het Nieuwe Testament (serietitel) Typus Divinae indulgentiae atqz misericordiae, erga eos quibus ex toto corde transgressionum poeni tet e, RP-P-1980-19.jpg",
+  "w": 900,
+  "h": 730
+ },
+ "jerusalem-falls": {
+  "file": "124.People Mourn over the Destruction of Jerusalem.jpg",
+  "w": 900,
+  "h": 1125
+ },
+ "new-foundation": {
+  "file": "105.The Rebuilding of the Temple Is Begun.jpg",
+  "w": 900,
+  "h": 1141
+ },
+ "wall-finished": {
+  "file": "La procession sur les murs (Nehemiah 12 36) • invenit James Tissot • pinxit Michel Simonidy • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 900,
+  "h": 1049
+ },
+ "haman-end": {
+  "file": "117.Esther Accuses Haman.jpg",
+  "w": 900,
+  "h": 1140
+ },
+ "job-answered": {
+  "file": "When the Morning Stars Sang Together Butts set.jpg",
+  "w": 800,
+  "h": 1200
+ },
+ "job-restored": {
+  "file": "359.3 402 Job rétabli dans sa prospérité (Job 42 12) • invenit James Tissot • pinxit Michel Simonidy • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 900,
+  "h": 854
+ },
+ "hosea": {
+  "file": "Hosea by James Tissot.jpg",
+  "w": 397,
+  "h": 818
+ },
+ "micah": {
+  "file": "139.Micah Exhorts the Israelites to Repent.jpg",
+  "w": 900,
+  "h": 713
+ },
+ "potter": {
+  "file": "Jéremie (Jeremiah 19 11) • invenit James Tissot • pinxit Charles Hoffbauer • excudit Maurice de Brunoff apud Philip de Vere • praesentat Phillip Medhurst.jpg",
+  "w": 538,
+  "h": 1200
+ },
+ "burned-scroll": {
+  "file": "Jojakim verbrandt de rol met de profetiën van Jeremia, RP-P-OB-45.913.jpg",
+  "w": 900,
+  "h": 666
+ },
+ "jonah-vine": {
+  "file": "Jonah under his booth.jpg",
+  "w": 900,
+  "h": 656
  }
 }
