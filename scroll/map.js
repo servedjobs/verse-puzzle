@@ -133,7 +133,7 @@ function mpOpenSheet(ids){
   const head = ids.length === 1 ? MAPD.places[ids[0]][0] : ids.map(id => MAPD.places[id][0].replace(/ \(.*\)/, "")).join(" · ");
   sh.innerHTML = `<div class="mp-grab"></div><div class="mp-sh-h"><div><b>${esc(head)}</b><span>${all.length} ${all.length === 1 ? "story" : "stories"}</span></div><button class="icon-btn" id="mpShX" aria-label="Close">${ic("x")}</button></div>
     <div class="mp-sh-list">${ids.map(id => `${ids.length > 1 ? `<h4>${esc(MAPD.places[id][0])}</h4>` : ""}<p class="mp-note">${esc(MAPD.places[id][3])}</p>
-      ${(by[id] || []).map(s => `<button class="mp-st" data-s="${s.id}"><img src="scenes/${s.id}.jpg" alt=""><span><b>${esc(s.title)}</b><small><i class="${mpEra(s)}"></i>${esc(s.r[0])} ${s.r[1]}${typeof storyMins === "function" ? " · " + storyMins(s) + " min" : ""}</small></span><em><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></em></button>`).join("")}`).join("")}</div>`;
+      ${(by[id] || []).map(s => `<button class="mp-st" data-s="${s.id}"><img src="scenes/${s.id}.jpg" alt=""><span><b>${esc(s.title)}</b><small><i class="${mpEra(s)}"></i>${esc(srLbl(s))}${typeof storyMins === "function" ? " · " + storyMins(s) + " min" : ""}</small></span><em><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></em></button>`).join("")}`).join("")}</div>`;
   sh.hidden = false;
   $("#mpShX").onclick = () => { sh.hidden = true; mp.sel = null; mpRender(); };
   sh.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = SCENES.find(x => x.id === b.dataset.s); if(!s) return;

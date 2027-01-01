@@ -19,3 +19,6 @@ function storyDay(d){ // the verse of the day, taken from the day's story; same 
   const p2 = ps.slice(i).filter(p => !/^That is why this story/.test(p)).join(" ").replace(/^What does this mean[^?]*\?\s*/, "");
   return {ref, text: T.map(t => t.t).join(" "), g: gs[0], season: seasonFor(d), story: s, r: {p1: (PICK_Q[s.id] || {}).t || s.hook, p2: p2.charAt(0).toUpperCase() + p2.slice(1), sources: null, prayer: {title: X[1], text: X[2]}, couple: X[4], single_male: X[3], single_female: X[3]}};
 }
+
+/* "Psalm 23", using the chosen Bible's own psalm number */
+function srLbl(s){ return s.r[0] === "Psalms" ? "Psalm " + vsCh("Psalms", s.r[1]) : s.r[0] + " " + s.r[1]; }

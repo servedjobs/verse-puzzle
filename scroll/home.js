@@ -41,7 +41,7 @@ function homeTopHTML(){
   const who = S.with === "spouse" ? "you two" : S.with === "family" ? "your family" : "your group";
   return `<div class="hm-story">
       <button class="hm-img" id="hmPlayImg" aria-label="Listen to ${esc(s.title)}"><img src="scenes/${s.id}.jpg" alt=""></button>
-      <div class="hm-body"><span class="hm-k">TODAY’S STORY · ${esc((s.r[0] === "Psalms" ? "PSALM" : s.r[0].toUpperCase()) + " " + s.r[1])}</span>
+      <div class="hm-body"><span class="hm-k">TODAY’S STORY · ${esc(srLbl(s).toUpperCase())}</span>
         <b class="hm-t">${esc(s.title)}</b>
         <div class="hm-btns"><button class="hm-listen" id="hmPlay"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>${heard ? "Listen again" : "Listen · " + storyMins(s) + " min"}</button><button class="hm-share" id="hmShare">${ic("share", "sm")}Share</button></div></div></div>
     ${tg ? `<button class="hm-tog" id="hmTog"><span class="hm-tic">${wIc(S.with === "spouse" ? "heart" : "users")}</span><span style="flex:1;min-width:0"><b>${tdone ? "Done together tonight" : "Tonight together"}</b><small>${tdone ? "Tap to do it again" : `Listen, talk, pray. 10 minutes for ${who}.`}</small></span>${ic("chev", "sm")}</button>` : ""}

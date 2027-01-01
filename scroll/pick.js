@@ -50,7 +50,7 @@ function renderPick(keep){
       <button class="btn quiet block" id="pkAny">Surprise me with a story</button>
       <span class="label">Listen to a Bible story</span>
       <div class="segctl" role="group" aria-label="Testament"><button data-pkt="ot" class="${nt ? "" : "on"}">Old Testament</button><button data-pkt="nt" class="${nt ? "on" : ""}">New Testament</button></div>
-      <div class="pk-grid">${L.map(s => `<button class="pk-tile" data-pks="${s.id}"><img src="scenes/${s.id}.jpg" alt="" loading="lazy"><span><b>${esc(s.title)}</b><small>${esc(s.r[0])} ${s.r[1]}${st.done["s:" + s.id] ? " · done" : ""}</small></span></button>`).join("")}</div>
+      <div class="pk-grid">${L.map(s => `<button class="pk-tile" data-pks="${s.id}"><img src="scenes/${s.id}.jpg" alt="" loading="lazy"><span><b>${esc(s.title)}</b><small>${esc(srLbl(s))}${st.done["s:" + s.id] ? " · done" : ""}</small></span></button>`).join("")}</div>
       <span class="label">Or read any chapter</span>
       <section class="card stack"><select id="pkBook" class="pk-sel" aria-label="Book">${books.map(b => `<option${b === PK.pb ? " selected" : ""}>${esc(b)}</option>`).join("")}</select>
         <div class="grid-ch">${BIBLE[PK.pb].map((_, i) => `<button class="pk-ch${st.done["c:" + PK.pb + ":" + (i + 1)] ? " ok" : ""}" data-pkc="${i + 1}">${i + 1}</button>`).join("")}</div></section></div>`;
