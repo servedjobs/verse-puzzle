@@ -1121,33 +1121,33 @@
  },
  "john-named": {
   "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 164.png",
-  "w": 900,
+  "w": 873,
   "h": 715
  },
  "anna": {
   "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 168.png",
-  "w": 900,
+  "w": 885,
   "h": 719
  },
  "innocents": {
   "file": "Brooklyn Museum - The Magi in the House of Herod (Les rois mages chez Hérode) - James Tissot.jpg",
-  "w": 750,
+  "w": 730,
   "h": 598
  },
  "andrew": {
   "file": "Brooklyn Museum - The Calling of Saint John and Saint Andrew (Vocation de Saint Jean et de Saint André) - James Tissot - overall.jpg",
-  "w": 494,
-  "h": 754
+  "w": 448,
+  "h": 738
  },
  "peters-mother": {
   "file": "Brooklyn Museum - The Healing of Peter's Mother-in-law (La guérison de la belle-mère de Pierre) - James Tissot - overall.jpg",
-  "w": 750,
-  "h": 625
+  "w": 714,
+  "h": 603
  },
  "twelve": {
   "file": "Brooklyn Museum - Ordaining of the Twelve Apostles (Election des douze apôtres) - James Tissot.jpg",
-  "w": 754,
-  "h": 491
+  "w": 726,
+  "h": 454
  },
  "lilies": {
   "file": "Schnorr von Carolsfeld Bibel in Bildern 1860 186.png",
@@ -1156,38 +1156,38 @@
  },
  "two-builders": {
   "file": "Het huis op de rots Vierentwintig scènes uit het Nieuwe Testament (serietitel), RP-P-OB-44.079.jpg",
-  "w": 665,
-  "h": 1200
+  "w": 654,
+  "h": 1120
  },
  "john-doubts": {
   "file": "Giovanni di Paolo - Saint John the Baptist in Prison Visited by Two Disciples - Google Art Project.jpg",
   "w": 681,
-  "h": 1200
+  "h": 1079
  },
  "weeds": {
   "file": "Brooklyn Museum - The Enemy Who Sows (L'Ennemi qui sème) - James Tissot.jpg",
-  "w": 541,
-  "h": 752
+  "w": 515,
+  "h": 729
  },
  "mustard-seed": {
   "file": "Twee mannen beschouwen een struik, opgegroeid uit mosterdzaad, RP-P-OB-45.982.jpg",
-  "w": 900,
-  "h": 690
+  "w": 876,
+  "h": 663
  },
  "john-beheaded": {
   "file": "Brooklyn Museum - The Daughter of Herodias Dancing (Hérodiade dansant) - James Tissot - overall.jpg",
   "w": 584,
-  "h": 750
+  "h": 736
  },
  "deaf-man": {
   "file": "Christus geneest een doofstomme man, RP-P-OB-45.999.jpg",
-  "w": 900,
-  "h": 688
+  "w": 879,
+  "h": 665
  },
  "blind-bethsaida": {
   "file": "Christus geneest een blinde man, RP-P-OB-46.000.jpg",
-  "w": 900,
-  "h": 687
+  "w": 877,
+  "h": 661
  },
  "coin-fish": {
   "file": "Peter Paul Rubens - Peter Finding the Coin in the Mouth of the Fish.jpg",
@@ -1196,13 +1196,13 @@
  },
  "who-greatest": {
   "file": "Brooklyn Museum - Jesus and the Little Child (Jésus et le petit enfant) - James Tissot - overall.jpg",
-  "w": 754,
-  "h": 514
+  "w": 742,
+  "h": 453
  },
  "unforgiving": {
   "file": "The Unmerciful Servant (The Parables of Our Lord and Saviour Jesus Christ) MET DP835790.jpg",
-  "w": 900,
-  "h": 1164
+  "w": 857,
+  "h": 1107
  },
  "good-shepherd": {
   "file": "Brooklyn Museum - The Good Shepherd (Le bon pasteur) - James Tissot - overall.jpg",
@@ -1216,32 +1216,32 @@
  },
  "widow-judge": {
   "file": "The Unjust Judge and the Importunate Widow (The Parables of Our Lord and Saviour Jesus Christ) MET DP835791.jpg",
-  "w": 900,
-  "h": 1169
+  "w": 858,
+  "h": 1109
  },
  "vineyard-workers": {
   "file": "The Labourers in the Vineyard (The Parables of Our Lord and Saviour Jesus Christ) MET DP835785.jpg",
-  "w": 900,
-  "h": 1130
+  "w": 835,
+  "h": 1077
  },
  "weeps-jerusalem": {
   "file": "Brooklyn Museum - The Lord Wept (Le Seigneur pleura) - James Tissot.jpg",
-  "w": 504,
-  "h": 754
+  "w": 476,
+  "h": 740
  },
  "wheat-grain": {
   "file": "Brooklyn Museum - The Gentiles Ask to See Jesus (Les gentils demandent à voir Jésus) - James Tissot.jpg",
-  "w": 754,
-  "h": 480
+  "w": 741,
+  "h": 458
  },
  "talents": {
   "file": "Man geeft talenten aan zijn dienaren Gelijkenis van de talenten (serietitel), RP-P-OB-2370.jpg",
-  "w": 900,
-  "h": 699
+  "w": 775,
+  "h": 495
  },
  "sheep-goats": {
   "file": "Spijzen van de hongerigen Zeven werken van barmhartigheid (serietitel) Icones operum misericordiae quae ad corpus pertinent (serietitel), RP-P-1907-1973.jpg",
-  "w": 900,
-  "h": 1162
+  "w": 785,
+  "h": 935
  }
 }
