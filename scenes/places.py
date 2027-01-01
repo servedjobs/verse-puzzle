@@ -71,6 +71,10 @@ PL = {
  "thessalonica": ("Thessalonica", 40.64, 22.94, "Paul preached here on his second journey."),
  "ephesus": ("Ephesus", 37.94, 27.34, "Great city where Paul stayed more than two years."),
  "malta": ("Malta", 35.95, 14.42, "Where Paul was shipwrecked on the way to Rome."),
+ "athens": ("Athens", 37.97, 23.73, "Where Paul found the altar to an unknown god."),
+ "troas": ("Troas", 39.75, 26.16, "Port where a young man fell from a window while Paul was preaching."),
+ "laodicea": ("Laodicea", 37.836, 29.108, "Rich city that received the last of the seven letters in Revelation."),
+ "rome": ("Rome", 41.90, 12.50, "Where Paul was held for two years. The Bible doesn’t say exactly, but tradition has said he wrote to Philemon from here."),
  "patmos": ("Patmos", 37.31, 26.55, "Island where John received the Book of Revelation."),
 }
 # the first 99 stories
