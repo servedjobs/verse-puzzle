@@ -39,13 +39,13 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           YV_BIBLE_IDS: ${{ vars.YV_BIBLE_IDS }}
         run: node -e 'const e=process.env;let ids={};try{ids=JSON.parse(e.YV_BIBLE_IDS||"{}")}catch(x){};require("fs").writeFileSync("www/keys.js","window.PC_KEYS="+JSON.stringify({yv:e.YV_APP_KEY||"",esv:e.ESV_API_KEY||"",nlt:e.NLT_API_KEY||"",sb:e.SUPABASE_KEY||"",yvIds:ids})+";")'
-      - name: Stream story audio (keeps the iPhone download small)
+      - name: Stream story and Who's Who audio (keeps the iPhone download small)
         run: |
           # Every recording must already be on prayerchair.app before the app stops carrying it
-          M=$(ls www/scenes/v | xargs -P 12 -I{} sh -c 'c=$(curl -sIL -m 30 --retry 3 -o /dev/null -w "%{http_code}" https://prayerchair.app/sv/{}); [ "$c" = 200 ] || echo {}:$c')
-          [ -z "$M" ] || { echo "::error::Not on prayerchair.app/sv yet: $M"; exit 1; }
-          echo "All $(ls www/scenes/v | wc -l) recordings are live"
-          rm -rf www/scenes/v && echo 'window.PC_SV="https://prayerchair.app/sv/";' >> www/keys.js
+          M=$( { ls www/scenes/v | sed 's#^#sv/#'; ls www/people/v | sed 's#^#pv/#'; } | xargs -P 12 -I{} sh -c 'c=$(curl -sIL -m 30 --retry 3 -o /dev/null -w "%{http_code}" https://prayerchair.app/{}); [ "$c" = 200 ] || echo {}:$c')
+          [ -z "$M" ] || { echo "::error::Not on prayerchair.app yet: $M"; exit 1; }
+          echo "Recordings live: $(ls www/scenes/v | wc -l) stories, $(ls www/people/v | wc -l) people"
+          rm -rf www/scenes/v www/people/v && echo 'window.PC_PV="https://prayerchair.app/pv/"; window.PC_SV="https://prayerchair.app/sv/";' >> www/keys.js
           du -sm www
       - run: npx cap sync ios
       - name: Write API key
