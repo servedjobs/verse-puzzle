@@ -19,6 +19,9 @@ Format: **vertical 9:16 (Portrait)**. Clips are saved on Erik's Mac in `~/Downlo
 - **Cain**: man about 30, olive skin, thick black hair tied back, heavy black beard, deep-set dark eyes, broad shoulders, rough brown wool tunic with a leather belt, a farmer's dusty hands.
 - **Abel**: man about 26, olive skin, short wavy light-brown hair, short light-brown beard, gentle hazel eyes, slim build, cream wool tunic with a sheepskin over one shoulder, holding a wooden shepherd's staff.
 - **Noah**: old man, weathered olive skin, long white-grey hair and a long white-grey beard, kind deep-set brown eyes, tall and strong, undyed wool robe with a dark brown cloak and a rope belt, holding a wooden walking staff.
+- **Noah's wife**: old woman, olive skin, long grey hair under a cream head-cloth, kind brown eyes, deep-red wool robe.
+- **Noah's sons**: grown men, olive skin, dark beards, brown, grey and tan wool tunics.
+- **Sons' wives**: young women, olive skin, dark hair under blue, green and tan head-cloths, long wool robes.
 - New characters: write their description the first time they appear in `shots/<id>.json` under `"cast"`, and reuse it word for word in every shot.
 
 ## Content rules (from Erik, always)

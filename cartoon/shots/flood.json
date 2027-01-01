@@ -1,0 +1,37 @@
+{
+ "id": "flood",
+ "title": "The Great Flood",
+ "ref": "Genesis 7",
+ "passage": "Genesis 7:7-9",
+ "kjv": "7 And Noah went in, and his sons, and his wife, and his sons' wives with him, into the ark, because of the waters of the flood. 8 Of clean beasts, and of beasts that are not clean, and of fowls, and of every thing that creepeth upon the earth, 9 There went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah.",
+ "cast": {
+  "Noah": "Noah: old man, weathered olive skin, long white-grey hair and a long white-grey beard, kind deep-set brown eyes, tall and strong, undyed wool robe with a dark brown cloak and a rope belt, holding a wooden walking staff.",
+  "Noah's wife": "Noah's wife: old woman, olive skin, long grey hair under a cream head-cloth, kind brown eyes, deep-red wool robe.",
+  "Noah's sons": "Noah's three sons (Shem, Ham, Japheth): grown men, olive skin, dark beards, brown, grey and tan wool tunics.",
+  "Sons' wives": "The sons' three wives: young women, olive skin, dark hair under blue, green and tan head-cloths, long wool robes."
+ },
+ "note": "Chosen because Noah's whole family and the animals act on screen (going into the ark). Nobody speaks in Genesis 7; a calm narrator reads the verses. The rain starts only in v10-12, so no rain yet; grey clouds are fine ('because of the waters of the flood'). No figure in the sky, no sun disc, moon or stars.",
+ "shots": [
+  {
+   "n": 1,
+   "verses": "7",
+   "mode": "new",
+   "done": true,
+   "prompt": "Day beside a huge finished wooden ark with an open side door and ramp, grey clouds, no rain yet, no sun or stars. Noah leads his wife, his three sons and their three wives up the ramp and in through the door; close-ups of their solemn faces as they glance back. A calm narrator says: \"And Noah went in, and his sons, and his wife, and his sons' wives with him, into the ark, because of the waters of the flood.\""
+  },
+  {
+   "n": 2,
+   "verses": "8",
+   "mode": "extend",
+   "done": true,
+   "prompt": "Extend this video: one continuous shot, no cuts or dissolves. Noah's family stays inside the ark, looking out of the open door. Noah stands in the doorway as animals come up the ramp toward him: cattle, sheep, goats, camels, lions, deer, birds flying in, and lizards and tortoises creeping. Close-up of Noah's face in wonder. A calm narrator says: \"Of clean beasts, and of beasts that are not clean, and of fowls, and of every thing that creepeth upon the earth,\""
+  },
+  {
+   "n": 3,
+   "verses": "9",
+   "mode": "extend",
+   "done": false,
+   "prompt": "Extend this video: one continuous shot, no cuts or dissolves, same people. The animals go in two and two, a male and a female of each kind, past Noah into the ark. Noah welcomes them with his staff, then looks up with quiet trust; close-up of his face. A calm narrator says: \"There went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah.\" No rain yet, no figure in the sky, no sun, no text."
+  }
+ ]
+}

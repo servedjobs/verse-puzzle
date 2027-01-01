@@ -66,6 +66,10 @@
   {
    "date": "2026-12-30",
    "note": "7:34 PM PT run for 2026-12-31 (noah-ark): wrote shots/noah-ark.json, Genesis 6:13-14 (God's command to Noah to make the ark; Noah never speaks in Gen 6-8, so Noah is on screen in close-ups reacting while God is only a voice and light). Added Noah to README cast. Gemini in Chrome was signed out and Google asked Erik to sign in again ('Verify it's you'). No one was there to sign in, so no clips were made. Next run makes all 3 shots once Erik signs in."
+  },
+  {
+   "date": "2026-12-31",
+   "note": "7:34 PM PT run for 2027-01-01 (flood): Gemini signed in again. Wrote shots/flood.json, Genesis 7:7-9 (Noah's family goes into the ark, then the animals come two and two; narrator only, nobody speaks in Gen 7; no rain yet since it starts in v10). Added Noah's wife, sons and sons' wives to README cast. Chat 'Entering the Ark'. Shot 1 (10 s) PASSED: family walks up the ramp into the ark, grey clouds, no sun, no text. Shot 2 (no Extend button; 'Extend this video:' follow-up) first try REJECTED: at 10-12 s the family walks back OUT of the ark, with a dissolve cut (kept as flood-02-rejected-walks-out.mp4). Edited the prompt (branch at clip 1) with 'one continuous shot, no cuts or dissolves; family stays inside the ark': PASSED (20 s), Noah at the door, animals and birds coming, wives watching from the deck. Shot 3 got 'You're out of videos for now - available again on Dec 31 at 9:25 PM'. Follow-up set for 9:35 PM PT to make shot 3 and finish. Tip: say 'one continuous shot, no cuts or dissolves' in every extend prompt."
   }
  ]
 }
