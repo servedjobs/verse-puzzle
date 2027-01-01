@@ -1,64 +1,30 @@
 {
- "acta": [
-  "Acta Apostolorum serietitel",
-  "Handelingen van de apostelen Petrus",
-  "Handelingen van de apostelen Paulus Silas",
-  "Handelingen apostelen Paulus Barnabas"
- ],
- "three-thousand": [
-  "Masolino Saint Peter Preaching",
-  "Petrus preekt menigte"
- ],
- "peter-council": [
-  "Peter and John healing beggar Rembrandt",
-  "Petrus Johannes Sanhedrin Heemskerck"
- ],
  "sharing": [
-  "Masaccio distribution of alms Ananias",
-  "Saint Peter distributing alms",
-  "Death of Ananias Raphael"
+  "Masaccio Brancacci chapel alms",
+  "Brancacci Masaccio Verteilung der Almosen",
+  "Masaccio distribuzione elemosina",
+  "Barnabas apostel prent"
  ],
  "ananias-saul": [
-  "Ananias Saul sight",
-  "Ananias Paulus blind",
-  "Ananias restoring sight Saint Paul"
+  "Pietro da Cortona Ananias",
+  "Ananias geneest Paulus",
+  "Saulus Ananias Handelingen",
+  "Ananias heals Saul",
+  "Doop van Paulus"
  ],
  "dorcas": [
-  "Tabitha Saint Peter",
-  "Petrus Tabita",
-  "raising of Tabitha"
+  "Masolino Tabitha",
+  "Petrus wekt Tabita",
+  "Opwekking van Tabita",
+  "Tabitha Petrus",
+  "Saint Peter raising Tabitha",
+  "Resurrection of Tabitha"
+ ],
+ "eutychus": [
+  "Eutychus"
  ],
  "lydia": [
-  "Paul Lydia Philippi"
- ],
- "jailer": [
-  "Paulus Silas gevangenis",
-  "Paul and Silas prison",
-  "conversion of the jailer"
- ],
- "athens": [
-  "Paul preaching Athens Raphael",
-  "Paulus Areopagus",
-  "Saint Paul Areopagus"
- ],
- "malta": [
-  "Paulus Malta slang",
-  "Saint Paul viper",
-  "Saint Paul Malta snake"
- ],
- "onesimus": [
-  "Saint Paul writing epistles",
-  "Rembrandt Saint Paul prison",
-  "Paulus schrijft brief"
- ],
- "door-knock": [
-  "Light of the World Holman Hunt",
-  "Christ at the door knocking",
-  "Christus klopt deur hart"
- ],
- "vine": [
-  "Jesus Last Discourse Tissot",
-  "Christ True Vine icon",
-  "wijnstok wijngaard prent"
+  "Lydia Paulus doop",
+  "Lydia of Thyatira"
  ]
 }
