@@ -125,6 +125,8 @@
 .sw-top>span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .sw-place{margin-left:auto; flex:none; display:flex; align-items:center; gap:5px; max-width:45%; padding:6px 11px 6px 8px; border-radius:99px; border:0; background:rgba(0,0,0,.45); color:#fff; font:600 12.5px var(--ui,system-ui); letter-spacing:0; text-transform:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .sw-place svg{width:15px; height:15px; flex:none; color:#FBBF24}
+
+.sw-off{margin:0 0 10px}.sw-cap.words{display:block; top:calc(150px + env(safe-area-inset-top,0px)); max-height:none; padding:16px; border-radius:16px; background:rgba(0,0,0,.72)}.sw-words{font-size:18px; line-height:1.55}.sw-play.load b{visibility:hidden}.sw-words p{margin:0 0 .8em}
 /* scenes-css:end */
 /* people-css:start */
 /* Bible People */
@@ -1708,6 +1710,7 @@ function openScenes(){
   const narrPlay = () => { const el = feed.querySelector(".scn-slide.on"); if(!el || isNaN(+el.dataset.k) || !WN) return; const id = SCENES[+el.dataset.k].id; if(!WN[id]) return;
     if(S.scnMute){ scA.pause(); return; } scA.src = (window.PC_SV || "scenes/v/") + id + ".mp3"; scA.currentTime = 0; scA.play().catch(() => {}); cancelAnimationFrame(scR); const T = WN[id].times, pvv = el.querySelector(".scn-verse"); let last = -1;
     const tick = () => { if(!scn || !el.classList.contains("on")) return; if(el._sp && el.dataset.mode !== "verse"){ const t = scA.currentTime; let k = 0; for(let i = 0; i < T.length; i++) if(t >= T[i][0] - .05) k = i; if(k !== last && !scA.paused){ last = k; el._sp.forEach((q, i) => q.classList.toggle("cur", i === k)); const q = el._sp[k]; if(q) pvv.scrollTo({top: Math.max(0, q.offsetTop - pvv.offsetTop - 8), behavior: "smooth"}); } } scR = requestAnimationFrame(tick); }; scR = requestAnimationFrame(tick); };
+  let scOff = 0; scA.onerror = () => { if(window.PC_SV && scn && /\.mp3$/.test(scA.src) && Date.now() - scOff > 60000){ scOff = Date.now(); toast("Connect to the internet to listen"); } };
   scn_narr = narrPlay;
   wLoad().then(n => { if(n && scn){ feed.querySelectorAll(".scn-slide").forEach(el => { const k = +el.dataset.k; if(!isNaN(k) && n[SCENES[k].id]) el.querySelector('[data-act="sound"]').hidden = false; }); soundUI(); narrPlay(); } });
   scn = {ov, order};
@@ -1800,7 +1803,14 @@ function openWatch(s){
       raf = requestAnimationFrame(frame); };
     wn = {ov, a, stop: () => { cancelAnimationFrame(raf); a.pause(); }};
     art.style.transform = tf(.5, .5, 1.06);
-    const go = () => a.play().then(() => { const b = ov.querySelector("#swPlay"); if(b) b.remove(); raf = requestAnimationFrame(frame); }).catch(() => {});
+    const go = () => a.play().then(() => { const b = ov.querySelector("#swPlay"); if(b) b.remove(); raf = requestAnimationFrame(frame); }).catch(() => { const b = ov.querySelector("#swPlay"); if(b){ b.classList.remove("load"); b.querySelector("p").textContent = "Tap to play · sound on"; } });
+    // Stories stream, so say so while one is loading, and offer the words when there is no internet
+    const pTxt = t => { const q = ov.querySelector("#swPlay p"); if(q) q.textContent = t; };
+    if(window.PC_SV){ const pb0 = ov.querySelector("#swPlay"); pb0.classList.add("load"); pTxt("Loading the story…"); const ready = () => { pb0.classList.remove("load"); pTxt("Tap to play · sound on"); }; a.addEventListener("canplay", ready, {once: true}); }
+    a.onerror = () => { cancelAnimationFrame(raf); const b = ov.querySelector("#swPlay"); if(b) b.remove();
+      cap.innerHTML = `<p class="sw-off">Connect to the internet to listen. You can still read it.</p><button class="btn primary" id="swOffRead">Read the story</button><button class="btn sw-ghost" id="swRetry">Try again</button>`;
+      cap.querySelector("#swOffRead").onclick = ev => { ev.stopPropagation(); cap.innerHTML = `<div class="sw-words">${n.lines.map(x => `<p>${esc(x)}</p>`).join("")}</div>`; cap.classList.add("words"); cap.scrollTop = 0; };
+      cap.querySelector("#swRetry").onclick = ev => { ev.stopPropagation(); openWatch(s); }; };
     ov.querySelector("#swPlay").onclick = go; go();
     let y0 = 0; ov.addEventListener("touchstart", ev => { y0 = ev.touches[0].clientY; }, {passive: true});
     ov.addEventListener("touchend", ev => { const dy = ev.changedTouches[0].clientY - y0; if(Math.abs(dy) > 70) watchStep(s, dy < 0 ? 1 : -1); }, {passive: true});

@@ -17,4 +17,4 @@ Samson's birth Jgs 13:18; ark captured 1 Sm 4:11; Ebenezer 1 Sm 7:12; Israel wan
 
 ## Notes
 Tools: scenes/find_art.py (+ art/find.json) searches Commons; scenes/sheet.py makes a contact sheet; scenes/trim.py cuts page edges and captions. Schnorr plates by number are in scenes/art/schnorr/. Skip Schnorr 1-7, 12, 17, 24, 26, 32, 47, 236 (God the Father shown) and nude ones.
-Before the next Android release: copy the new www/scenes/v/*.mp3 to prayerchair.app/sv/ (Android streams story audio from there).
+Before the next Android release: copy the new www/scenes/v/*.mp3 to prayerchair.app/sv/ (Android and iPhone both stream story audio from there; the site files are on the gh-pages branch, folder sv). Done for all 349 on Dec 31, 2026.
